@@ -31,7 +31,8 @@
 
 /* Container Style Queries styling nested descendants without JS classes */
 @container service-card style(--card-open: 1) {
-  .card-trigger {
+  .card-trigger,
+  .card-trigger:hover {
     background: var(--accent-blue);
     border-color: var(--accent-blue);
     color: #ffffff;
