@@ -11,7 +11,8 @@
     "build:change": "vite build --config vite.change.config.js",
     "build": "npm run build:baseline && npm run build:change",
     "preview:baseline": "vite preview --config vite.baseline.config.js --port 4173",
-    "preview:change": "vite preview --config vite.change.config.js --port 4174"
+    "preview:change": "vite preview --config vite.change.config.js --port 4174",
+    "measure:bundle": "node scripts/measure-bundle.js"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.7.0"
