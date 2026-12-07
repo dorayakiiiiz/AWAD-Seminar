@@ -51,3 +51,17 @@
   - Từ chối đo thời gian vòng ngoài `await page.click()` từ tiến trình Node của Playwright vì lẫn độ trễ giao tiếp CDP IPC.
   - Từ chối tái sử dụng cùng một `BrowserContext` qua nhiều runs hoặc chạy hết 5 runs Baseline rồi mới chạy 5 runs Change (tránh warm cache và nhiễu xung nhịp CPU theo thời gian).
   - Từ chối sửa đổi kịch bản để cố ép `p95 INP` của bản Native CSS thấp hơn bản JS (chẳng hạn gắn 200 vòng lặp `autoUpdate` chạy ngầm vô lý vào Baseline), giữ nguyên kết quả thực nghiệm trung thực theo đúng tinh thần đề bài.
+
+---
+
+## S03 — Kiểm chứng Browser Coverage (%) & Hoàn thiện `REPORT.md` (`docs/report-slides-ailog`)
+
+- **Thành viên thực hiện:** Lê Trung Thành Đạt (`23120228`) · **Công cụ AI:** Antigravity.
+- **Observed (Quan sát & Kiểm chứng thực tế):**
+  1. **Tránh gộp chung tỷ lệ hỗ trợ trình duyệt theo cảm tính:** Khi tổng hợp Browser Coverage cho tổ hợp 3 tính năng (`Popover API`, `CSS Container Style Queries`, `CSS Anchor Positioning`), nếu chỉ lấy mức cao nhất (`~93.95%` của Popover API) sẽ đánh giá quá lạc quan. Kiểm tra trực tiếp trên Can I Use (`2026-12-07`) cho thấy **CSS Anchor Positioning** mới là nút thắt cổ chai (`~87.95%` global, Firefox bản ổn định vẫn chưa bật mặc định), còn Safari iOS cần `18.3+` mới xử lý đầy đủ light-dismiss cho Popover API.
+  2. **Đối chiếu 100% số liệu `REPORT.md` với `results/`:** Đảm bảo mọi con số về bundle size (`17.89 KB` raw / `7.21 KB` gzip JS, `-25.26%` tổng payload gzip) và INP (`32 ms` vs `40 ms` p95 median, `31.2 ms` vs `36.8 ms` presentation delay) khớp tuyệt đối với `results/bundle-size.json` và `results/summary.json`, không làm tròn lệch đơn vị `KB`/`KiB`.
+- **Changed (Quyết định chỉnh sửa):**
+  - Viết `REPORT.md` (≤ 3 trang, dòng đầu tiên là link repo công khai) trình bày đầy đủ câu hỏi nghiên cứu, biến giữ cố định, bảng kết quả đối chiếu `results/`, phân tích Browser Coverage bị hy sinh (`~12.05%` do Anchor Positioning), khuyến nghị khi nào nên / không nên dùng, giới hạn phép đo và danh sách nguồn chính thức kèm ngày đọc `2026-12-07`.
+- **Rejected (Phương án đã từ chối):**
+  - Từ chối trích dẫn số liệu browser support ước lượng từ trí nhớ mô hình mà không đối chiếu Can I Use kèm ngày truy cập cụ thể.
+  - Từ chối bỏ qua phần giải thích nguyên nhân `p95 INP` tăng `+8 ms` ở bản Change, thay vào đó nêu rõ số liệu `p95PresentationDelayMs` từ `results/summary.json`.
