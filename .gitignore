@@ -1,0 +1,18 @@
+# Dependencies & build artifacts
+node_modules/
+**/dist/
+.vite/
+
+# Playwright temporary artifacts (keep results/ tracked!)
+playwright-report/
+test-results/
+
+# Local OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Internal team planning file (DO NOT push to repo)
+PHAN_CONG_CONG_VIEC.md
