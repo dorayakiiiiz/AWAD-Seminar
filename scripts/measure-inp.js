@@ -1,0 +1,417 @@
+import { createServer } from 'node:http';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { extname, join, normalize, resolve } from 'node:path';
+import { chromium } from 'playwright';
+import { ROOT_DIR } from './measure-bundle.js';
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+};
+
+function startStaticServer(rootDir) {
+  return new Promise((resolvePromise, rejectPromise) => {
+    const server = createServer((req, res) => {
+      const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
+      let pathname = decodeURIComponent(reqUrl.pathname);
+      if (pathname === '/') pathname = '/index.html';
+
+      const safeRel = normalize(pathname).replace(/^(\.\.[/\\])+/, '').replace(/^[/\\]+/, '');
+      const filePath = resolve(rootDir, safeRel);
+
+      if (!filePath.startsWith(rootDir) || !existsSync(filePath) || !statSync(filePath).isFile()) {
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Not Found');
+        return;
+      }
+
+      const ext = extname(filePath).toLowerCase();
+      const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+      const content = readFileSync(filePath);
+      res.writeHead(200, {
+        'Content-Type': contentType,
+        'Cache-Control': 'no-store, no-cache, must-revalidate',
+      });
+      res.end(content);
+    });
+
+    server.on('error', rejectPromise);
+    server.listen(0, '127.0.0.1', () => {
+      const address = server.address();
+      resolvePromise({
+        server,
+        url: `http://127.0.0.1:${address.port}/`,
+        close: () =>
+          new Promise((resClose) => {
+            server.close(() => resClose());
+          }),
+      });
+    });
+  });
+}
+
+export function computePercentile(sortedValues, percentile) {
+  if (sortedValues.length === 0) return 0;
+  if (sortedValues.length === 1) return sortedValues[0];
+  const rank = Math.ceil((percentile / 100) * sortedValues.length) - 1;
+  const clampedIndex = Math.max(0, Math.min(sortedValues.length - 1, rank));
+  return sortedValues[clampedIndex];
+}
+
+export function computeSummaryStats(values) {
+  if (!values || values.length === 0) {
+    return { count: 0, median: 0, min: 0, max: 0, spreadMinMax: 0, q1: 0, q3: 0, iqr: 0, mean: 0 };
+  }
+  const sorted = [...values].sort((a, b) => a - b);
+  const n = sorted.length;
+  const mid = Math.floor(n / 2);
+  const median = n % 2 === 1 ? sorted[mid] : Number(((sorted[mid - 1] + sorted[mid]) / 2).toFixed(2));
+  const q1 = computePercentile(sorted, 25);
+  const q3 = computePercentile(sorted, 75);
+  const min = sorted[0];
+  const max = sorted[n - 1];
+  const mean = Number((sorted.reduce((sum, v) => sum + v, 0) / n).toFixed(2));
+
+  return {
+    count: n,
+    median,
+    min,
+    max,
+    spreadMinMax: Number((max - min).toFixed(2)),
+    q1,
+    q3,
+    iqr: Number((q3 - q1).toFixed(2)),
+    mean,
+  };
+}
+
+const PHASE_A_CARDS = [
+  1, 5, 14, 25, 35, 48, 60, 72, 85, 96, 105, 118, 130, 142, 155, 165, 175, 184, 190, 195, 196, 197,
+  198, 199, 200,
+];
+const PHASE_B_ON_CARDS = [1, 5, 20, 40, 60, 80, 100, 120, 140, 160, 175, 185, 190, 195, 200];
+const PHASE_B_OFF_CARDS = [5, 60, 120, 175, 200];
+const PHASE_C_ESC_CARDS = [10, 55, 105, 155, 200];
+const PHASE_C_OUTSIDE_CARDS = [30, 170];
+
+async function runInteractionWorkload(page) {
+  let scriptedInteractions = 0;
+
+  // Phase A (25 interactions): Open & switch between popovers across all 200 components
+  for (const id of PHASE_A_CARDS) {
+    const trigger = page.locator(`[data-testid="trigger-${id}"]`);
+    await trigger.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(25);
+    await trigger.click();
+    scriptedInteractions += 1;
+    if (id === PHASE_A_CARDS[0] || id === PHASE_A_CARDS[PHASE_A_CARDS.length - 1]) {
+      const isVisible = await page.locator(`[data-testid="panel-${id}"]`).isVisible();
+      if (!isVisible) {
+        throw new Error(`Parity assertion failed: panel-${id} did not become visible after click`);
+      }
+    }
+    await page.waitForTimeout(25);
+  }
+
+  // Phase B (20 interactions): Toggle Flag Priority checkboxes (JS classList vs CSS :has + @container style)
+  for (const id of PHASE_B_ON_CARDS) {
+    const checkbox = page.locator(`[data-testid="priority-${id}"]`);
+    await checkbox.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(20);
+    await checkbox.click();
+    scriptedInteractions += 1;
+    await page.waitForTimeout(20);
+  }
+
+  for (const id of PHASE_B_OFF_CARDS) {
+    const checkbox = page.locator(`[data-testid="priority-${id}"]`);
+    await checkbox.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(20);
+    await checkbox.click();
+    scriptedInteractions += 1;
+    await page.waitForTimeout(20);
+  }
+
+  // Phase C (15 interactions): Open + Escape dismiss (10), Open + Click-outside dismiss (4), Final close/open (1)
+  for (const id of PHASE_C_ESC_CARDS) {
+    const trigger = page.locator(`[data-testid="trigger-${id}"]`);
+    await trigger.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(20);
+    await trigger.click();
+    scriptedInteractions += 1;
+    await page.waitForTimeout(25);
+
+    // Scroll slightly while popover is open to exercise anchor/autoUpdate repositioning
+    await page.mouse.wheel(0, 60);
+    await page.waitForTimeout(20);
+
+    await page.keyboard.press('Escape');
+    scriptedInteractions += 1;
+    if (id === PHASE_C_ESC_CARDS[0]) {
+      const stillVisible = await page.locator(`[data-testid="panel-${id}"]`).isVisible();
+      if (stillVisible) {
+        throw new Error(`Parity assertion failed: panel-${id} did not dismiss on Escape`);
+      }
+    }
+    await page.waitForTimeout(25);
+  }
+
+  for (const id of PHASE_C_OUTSIDE_CARDS) {
+    const trigger = page.locator(`[data-testid="trigger-${id}"]`);
+    await trigger.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(20);
+    await trigger.click();
+    scriptedInteractions += 1;
+    await page.waitForTimeout(25);
+
+    await page.locator('.app-header h1').click();
+    scriptedInteractions += 1;
+    await page.waitForTimeout(25);
+  }
+
+  // Final discrete interaction (#60)
+  const finalTrigger = page.locator('[data-testid="trigger-100"]');
+  await finalTrigger.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(20);
+  await finalTrigger.click();
+  scriptedInteractions += 1;
+
+  // Flush final painted frame so all Event Timing entries are delivered to PerformanceObserver
+  await page.evaluate(
+    () =>
+      new Promise((res) => {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            setTimeout(res, 120);
+          });
+        });
+      })
+  );
+
+  return scriptedInteractions;
+}
+
+async function measureSingleVariant(browser, variantName, baseUrl, cpuThrottleRate) {
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+  });
+  const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
+
+  await cdp.send('Network.enable');
+  await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+  if (cpuThrottleRate > 1) {
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuThrottleRate });
+  }
+
+  await page.addInitScript(() => {
+    window.__inpRecords = new Map();
+    window.__initialInteractionCount = 0;
+
+    const recordEntry = (entry) => {
+      if (!entry.interactionId || entry.interactionId === 0) return;
+      const existing = window.__inpRecords.get(entry.interactionId);
+      const inputDelay = Number(Math.max(0, entry.processingStart - entry.startTime).toFixed(2));
+      const processingTime = Number(
+        Math.max(0, entry.processingEnd - entry.processingStart).toFixed(2)
+      );
+      const presentationDelay = Number(
+        Math.max(0, entry.startTime + entry.duration - entry.processingEnd).toFixed(2)
+      );
+
+      if (!existing || entry.duration > existing.duration) {
+        window.__inpRecords.set(entry.interactionId, {
+          interactionId: entry.interactionId,
+          name: entry.name,
+          duration: entry.duration,
+          startTime: Number(entry.startTime.toFixed(2)),
+          inputDelay,
+          processingTime,
+          presentationDelay,
+        });
+      }
+    };
+
+    window.__inpObserver = new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        recordEntry(entry);
+      }
+    });
+
+    // Chromium Event Timing API clamps durationThreshold minimum to 16ms per W3C spec;
+    // passing 0 requests the lowest threshold supported by the engine.
+    window.__inpObserver.observe({ type: 'event', durationThreshold: 0, buffered: true });
+    window.__flushInpRecords = () => {
+      for (const entry of window.__inpObserver.takeRecords()) {
+        recordEntry(entry);
+      }
+      return {
+        initialInteractionCount: window.__initialInteractionCount,
+        finalInteractionCount: performance.interactionCount || 0,
+        entries: Array.from(window.__inpRecords.values()).sort((a, b) => a.startTime - b.startTime),
+      };
+    };
+  });
+
+  await page.goto(baseUrl, { waitUntil: 'networkidle' });
+
+  // Verify 200 cards exist and record initial interactionCount after load settle
+  const cardCount = await page.locator('.service-card').count();
+  if (cardCount !== 200) {
+    throw new Error(`Expected 200 .service-card elements in ${variantName}, found ${cardCount}`);
+  }
+
+  await page.evaluate(
+    () =>
+      new Promise((res) => {
+        requestAnimationFrame(() => {
+          window.__initialInteractionCount = performance.interactionCount || 0;
+          res();
+        });
+      })
+  );
+
+  const scriptedInteractions = await runInteractionWorkload(page);
+  const rawData = await page.evaluate(() => window.__flushInpRecords());
+
+  await cdp.detach().catch(() => {});
+  await page.close();
+  await context.close();
+
+  const browserCountedInteractions = Math.max(
+    scriptedInteractions,
+    rawData.finalInteractionCount - rawData.initialInteractionCount,
+    rawData.entries.length
+  );
+
+  const observedDurations = rawData.entries.map((e) => e.duration);
+  const subThresholdCount = Math.max(0, browserCountedInteractions - observedDurations.length);
+
+  // Per W3C Event Timing spec, durations are quantized to 8ms multiples and entries below the 16ms
+  // floor are sub-threshold (<16ms, i.e. <=8ms bucket). Including them in the denominator prevents
+  // upward percentile bias when computing p50/p95 across all user interactions.
+  const allInteractionDurations = [
+    ...Array(subThresholdCount).fill(8),
+    ...observedDurations,
+  ].sort((a, b) => a - b);
+
+  const observedSorted = [...observedDurations].sort((a, b) => a - b);
+  const processingTimesSorted = rawData.entries
+    .map((e) => e.processingTime)
+    .sort((a, b) => a - b);
+  const presentationDelaysSorted = rawData.entries
+    .map((e) => e.presentationDelay)
+    .sort((a, b) => a - b);
+  const inputDelaysSorted = rawData.entries.map((e) => e.inputDelay).sort((a, b) => a - b);
+  const avg = (arr) =>
+    arr.length === 0 ? 0 : Number((arr.reduce((s, v) => s + v, 0) / arr.length).toFixed(2));
+
+  // Official single-page Web Vitals INP selects the ~98th percentile interaction
+  // (for 50-99 interactions, index Math.floor(total / 50) from the highest = 2nd highest)
+  const webVitalsIndexFromTop = Math.floor(browserCountedInteractions / 50);
+  const descendingAll = [...allInteractionDurations].sort((a, b) => b - a);
+  const webVitalsPageInpMs = descendingAll[Math.min(webVitalsIndexFromTop, descendingAll.length - 1)] || 0;
+
+  return {
+    variant: variantName,
+    cpuThrottleRate,
+    scriptedInteractions,
+    browserCountedInteractions,
+    observedEntriesAboveFloor: observedDurations.length,
+    sub16msInteractionsCount: subThresholdCount,
+    p50InpMs: computePercentile(allInteractionDurations, 50),
+    p95InpMs: computePercentile(allInteractionDurations, 95),
+    maxInpMs: allInteractionDurations[allInteractionDurations.length - 1] || 0,
+    webVitalsPageInpMs,
+    observedOnlyP95Ms: computePercentile(observedSorted, 95),
+    phaseBreakdownMs: {
+      meanInputDelayMs: avg(inputDelaysSorted),
+      p95InputDelayMs: computePercentile(inputDelaysSorted, 95),
+      meanProcessingTimeMs: avg(processingTimesSorted),
+      p95ProcessingTimeMs: computePercentile(processingTimesSorted, 95),
+      meanPresentationDelayMs: avg(presentationDelaysSorted),
+      p95PresentationDelayMs: computePercentile(presentationDelaysSorted, 95),
+    },
+    allDurationsSortedMs: allInteractionDurations,
+    observedInteractions: rawData.entries,
+  };
+}
+
+export async function measureInpRuns({ runs = 5, cpuThrottleRate = 4, onRunComplete } = {}) {
+  const baselineDist = join(ROOT_DIR, 'dist', 'baseline');
+  const changeDist = join(ROOT_DIR, 'dist', 'change');
+
+  if (!existsSync(baselineDist) || !existsSync(changeDist)) {
+    throw new Error('Missing dist/baseline or dist/change. Run bundle build first.');
+  }
+
+  const baselineServer = await startStaticServer(baselineDist);
+  const changeServer = await startStaticServer(changeDist);
+  const browser = await chromium.launch({ headless: true });
+  const browserVersion = browser.version();
+
+  const runLogs = [];
+
+  try {
+    // Unrecorded warm-up check of Playwright browser process (1 quick load each, discarded)
+    // so run 1 does not pay cold Chromium binary startup jitter.
+    for (const url of [baselineServer.url, changeServer.url]) {
+      const warmupCtx = await browser.newContext();
+      const warmupPage = await warmupCtx.newPage();
+      await warmupPage.goto(url, { waitUntil: 'load' });
+      await warmupCtx.close();
+    }
+
+    for (let i = 0; i < runs; i += 1) {
+      const runNumber = i + 1;
+      const order = runNumber % 2 === 1 ? ['baseline', 'change'] : ['change', 'baseline'];
+      const startedAt = new Date().toISOString();
+      const pairResults = {};
+
+      for (const variant of order) {
+        const targetUrl = variant === 'baseline' ? baselineServer.url : changeServer.url;
+        pairResults[variant] = await measureSingleVariant(
+          browser,
+          variant,
+          targetUrl,
+          cpuThrottleRate
+        );
+      }
+
+      const runRecord = {
+        runNumber,
+        startedAt,
+        completedAt: new Date().toISOString(),
+        executionOrder: order,
+        cpuThrottleRate,
+        chromiumVersion: browserVersion,
+        baseline: pairResults.baseline,
+        change: pairResults.change,
+        deltaP95Ms: Number(
+          (pairResults.change.p95InpMs - pairResults.baseline.p95InpMs).toFixed(2)
+        ),
+      };
+
+      runLogs.push(runRecord);
+      if (onRunComplete) {
+        onRunComplete(runRecord);
+      }
+    }
+  } finally {
+    await browser.close();
+    await baselineServer.close();
+    await changeServer.close();
+  }
+
+  return {
+    chromiumVersion: browserVersion,
+    cpuThrottleRate,
+    runsCount: runs,
+    runLogs,
+  };
+}
