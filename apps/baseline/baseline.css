@@ -1,0 +1,45 @@
+/* Baseline variant: class-based positioning & state styling controlled by JS */
+
+.card-popover {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  margin: 0;
+}
+
+.card-popover[hidden] {
+  display: none;
+}
+
+/* Open state toggled by JS (.is-open) */
+.service-card.is-open {
+  border-color: var(--border-active);
+  box-shadow: 0 0 0 3px var(--accent-blue-soft);
+}
+
+.service-card.is-open .card-trigger {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+/* Priority state toggled by JS (.is-priority) */
+.service-card.is-priority {
+  border-color: var(--border-priority);
+  background-color: #fff5f5;
+}
+
+.service-card.is-priority .status-badge {
+  background: var(--accent-red-soft);
+  color: var(--accent-red);
+}
+
+.service-card.is-priority .card-popover {
+  border-color: var(--border-priority);
+}
+
+.service-card.is-priority .popover-state-pill {
+  background: var(--accent-red-soft);
+  color: var(--accent-red);
+}

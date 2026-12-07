@@ -1,0 +1,56 @@
+/* Change variant: 100% native CSS (Popover API + Anchor Positioning + Container Style Queries) */
+
+.service-card {
+  container-name: service-card;
+  --card-open: 0;
+  --card-priority: normal;
+}
+
+/* Native CSS Anchor Positioning for [popover] panels */
+.card-popover[popover] {
+  margin: 0;
+  inset: auto;
+  position: fixed;
+  position-area: block-end span-all;
+  margin-block: 8px;
+  position-try-fallbacks: flip-block, flip-inline;
+}
+
+/* Container state driven purely by native :popover-open and :checked */
+.service-card:has(.card-popover:popover-open) {
+  --card-open: 1;
+  border-color: var(--border-active);
+  box-shadow: 0 0 0 3px var(--accent-blue-soft);
+}
+
+.service-card:has(.priority-input:checked) {
+  --card-priority: high;
+  border-color: var(--border-priority);
+  background-color: #fff5f5;
+}
+
+/* Container Style Queries styling nested descendants without JS classes */
+@container service-card style(--card-open: 1) {
+  .card-trigger,
+  .card-trigger:hover {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: #ffffff;
+  }
+}
+
+@container service-card style(--card-priority: high) {
+  .status-badge {
+    background: var(--accent-red-soft);
+    color: var(--accent-red);
+  }
+
+  .card-popover {
+    border-color: var(--border-priority);
+  }
+
+  .popover-state-pill {
+    background: var(--accent-red-soft);
+    color: var(--accent-red);
+  }
+}
