@@ -1,0 +1,22 @@
+{
+  "name": "awad-seminar-css-vs-js",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AWAD Seminar (D2): Measuring JS bundle size, p95 INP, and browser coverage when replacing Floating UI + JS listeners with native CSS Popover API, Anchor Positioning, and Container Style Queries across 200 interactive components.",
+  "scripts": {
+    "dev:baseline": "vite --config vite.baseline.config.js --port 4173",
+    "dev:change": "vite --config vite.change.config.js --port 4174",
+    "build:baseline": "vite build --config vite.baseline.config.js",
+    "build:change": "vite build --config vite.change.config.js",
+    "build": "npm run build:baseline && npm run build:change",
+    "preview:baseline": "vite preview --config vite.baseline.config.js --port 4173",
+    "preview:change": "vite preview --config vite.change.config.js --port 4174"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.7.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
