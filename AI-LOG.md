@@ -10,7 +10,7 @@
 - **Lê Trung Thành Đạt** (`23120228`) — Kiểm chứng nguồn chính thức & Browser Coverage (%), viết `REPORT.md`, thiết kế `slides.pdf` và tổng hợp `AI-LOG.md`.
 
 **Công cụ AI đã sử dụng theo từng phần việc:**
-- **Antigravity (AI Coding Assistant):** Hỗ trợ khởi tạo khung dự án Vite, sinh mã nguồn dùng chung cho 200 components (`apps/shared/`), cài đặt hai phiên bản Baseline (`apps/baseline/`) và Change (`apps/change/`), và rà soát tính công bằng giữa hai biến thể ở `PR #1`.
+- **Antigravity (AI Coding Assistant):** Hỗ trợ khởi tạo khung dự án Vite, sinh mã nguồn dùng chung cho 200 components (`apps/shared/`), cài đặt hai phiên bản Baseline (`apps/baseline/`) và Change (`apps/change/`) ở `PR #1`; hỗ trợ thiết kế bộ đo tự động `npm run measure` (`scripts/`), kiểm chứng độ chính xác của phép đo Event Timing INP, thu thập raw logs 5 runs (`results/`) và viết `README.md` ở `PR #2`.
 
 ---
 
@@ -33,3 +33,21 @@
   - Từ chối dùng `!important` để đè trạng thái `:hover` trong `apps/change/change.css` vì che giấu bản chất lỗi specificity của `@container`.
   - Từ chối tạo 200 DOM card bằng JavaScript trong `apps/baseline/main.js` để không làm nhiễu biến đo giữa Baseline và Change.
   - Từ chối chỉ báo cáo duy nhất con số JS uncompressed (`17.89 kB`) mà bỏ qua kích thước gzip truyền thực tế (`7.21 kB` / `7.6 kB` over HTTP).
+
+---
+
+## S02 — Xây dựng Hệ thống Đo tự động 1 lệnh (`npm run measure`), Bẫy phân vị Event Timing API & Phân tích Pha Render (`feat/benchmark-and-results`)
+
+- **Thành viên thực hiện:** Huỳnh Đức Thịnh (`23120199`) · **Công cụ AI:** Antigravity.
+- **Observed (Quan sát, Bẫy đo lường phát hiện & Giải thích dữ liệu thực nghiệm):**
+  1. **Bẫy thu hẹp mẫu số phân vị `p95` do ngưỡng sàn `16 ms` của W3C Event Timing API:** Theo đặc tả W3C Event Timing, Chromium lượng tử hóa `entry.duration` theo bội số `8 ms` và áp mức sàn tối thiểu `16 ms` cho `PerformanceObserver` (`type: 'event'`, kể cả khi truyền `durationThreshold: 0`). Nếu chạy không điều tiết CPU trên máy `Intel Core i5-12500H` rồi tính trực tiếp phân vị thứ 95 chỉ trên danh sách `entries` thu được mà bỏ qua `performance.interactionCount`, các tương tác nhanh `< 16 ms` bị loại khỏi mẫu số khiến kết quả bị bóp méo thành phân vị của riêng nhóm chậm (~`p99`). Tương tự, một cách tiếp cận ngây thơ khác thường được AI gợi ý là bấm giờ `performance.now()` bọc quanh `await page.click()` ở phía Node.js — cách này đo dính cả chi phí IPC của giao thức CDP chứ không phải INP thực trong trình duyệt.
+  2. **Khác biệt hệ đơn vị `KB` (`1000 B`) và `KiB` (`1024 B`):** File JS production của Baseline nặng đúng `17,887 bytes` (nén gzip `7,210 bytes`). Nếu script Node chia cho `1024` sẽ in ra `17.47 KB` (`7.04 KB` gzip), lệch với con số `17.89 kB` (`7.21 kB` gzip) từ log build của Vite và Chrome DevTools (dùng `1 kB = 1000 bytes`) đã ghi ở `S01`.
+  3. **Phát hiện thực nghiệm quan trọng từ phân rã pha (`processingTime` vs `presentationDelay`):** Qua 5 runs chính thức (`4x CPU throttle`, `60` tương tác/run), bản Change xóa sạch `100%` JS (`17.89 KB -> 0.00 KB` raw, giảm `25.26%` tổng tải gzip toàn trang từ `23.00 KB` xuống `17.19 KB`), nhưng **`p95 INP` không giảm mà cao hơn 1 bậc lượng tử `8 ms`** (Baseline median `32 ms`, khoảng `32–48 ms` vs Change median `40 ms`, khoảng `40–48 ms`; `p50` ngang nhau ở `24 ms`). Nhờ ghi thêm phân rã pha trong `scripts/measure-inp.js`, dữ liệu trong `results/summary.json` chỉ rõ nguyên nhân: `p95ProcessingTimeMs` ở cả hai bản đều rất thấp (`0.9 ms` vs `1.4 ms` vì Baseline chỉ chạy `autoUpdate` cho đúng 1 popover đang mở), trong khi `p95PresentationDelayMs` của Change tăng từ `31.2 ms` lên `36.8 ms` (`+5.6 ms`, vừa vượt ranh giới làm tròn `32 -> 40 ms`) do chi phí style invalidation & layout của Top Layer `[popover]`, 200 điểm neo `--anchor-*`, selector `:has()` và `@container style(...)` trong engine Blink.
+- **Changed (Quyết định chỉnh sửa & commit thực tế):**
+  - **Commit `feat(measure)` (`scripts/measure-bundle.js`):** Ghi đồng thời cả 3 đơn vị tường minh (`rawBytes`/`gzipBytes`/`brotliBytes`, `KB = 1000 B`, `KiB = 1024 B`) cho từng loại tài nguyên (JS, CSS, HTML và tổng payload) vào `results/bundle-size.json`, đồng thời bổ sung `docs/` vào `.gitignore` để không đẩy nhầm tài liệu nội bộ.
+  - **Commit `feat(measure)` (`scripts/measure-inp.js`, `scripts/measure.js`):** Đo INP ngay trong trình duyệt bằng `PerformanceObserver` gom theo `interactionId` (`max(duration)`), đối chiếu mẫu số với `performance.interactionCount`, áp dụng `4x CPU throttle` cố định qua CDP (thu đủ `60/60` tương tác `>= 16 ms` mỗi lượt), khởi tạo `browser.newContext()` mới hoàn toàn kèm `Network.setCacheDisabled(true)` cho từng lượt đo, đảo thứ tự chạy đan xen (`Baseline -> Change` ở run lẻ, `Change -> Baseline` ở run chẵn) và chèn assertion kiểm chứng trạng thái mở/đóng thực tế của popover.
+  - **Commit `chore(results)` & `docs(readme)`:** Ghi trọn bộ raw logs 5 runs (`results/run-1.json`..`run-5.json`), bảng tổng hợp median/min–max/IQR + cấu hình máy (`results/summary.json`), và hướng dẫn 4 lệnh tái lập từ fresh clone trong `README.md`.
+- **Rejected (Phương án đã từ chối):**
+  - Từ chối đo thời gian vòng ngoài `await page.click()` từ tiến trình Node của Playwright vì lẫn độ trễ giao tiếp CDP IPC.
+  - Từ chối tái sử dụng cùng một `BrowserContext` qua nhiều runs hoặc chạy hết 5 runs Baseline rồi mới chạy 5 runs Change (tránh warm cache và nhiễu xung nhịp CPU theo thời gian).
+  - Từ chối sửa đổi kịch bản để cố ép `p95 INP` của bản Native CSS thấp hơn bản JS (chẳng hạn gắn 200 vòng lặp `autoUpdate` chạy ngầm vô lý vào Baseline), giữ nguyên kết quả thực nghiệm trung thực theo đúng tinh thần đề bài.
