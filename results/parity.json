@@ -1,0 +1,130 @@
+{
+  "baseline-card5": {
+    "panel": {
+      "x": 1168,
+      "y": 264,
+      "w": 260,
+      "h": 122
+    },
+    "trigger": {
+      "x": 1330,
+      "y": 227,
+      "w": 71,
+      "h": 29
+    },
+    "panelBelowTrigger": true
+  },
+  "change-card5": {
+    "panel": {
+      "x": 1180,
+      "y": 264,
+      "w": 260,
+      "h": 122
+    },
+    "trigger": {
+      "x": 1330,
+      "y": 227,
+      "w": 71,
+      "h": 29
+    },
+    "panelBelowTrigger": true
+  },
+  "change-nosq-card5": {
+    "panel": {
+      "x": 1180,
+      "y": 264,
+      "w": 260,
+      "h": 122
+    },
+    "trigger": {
+      "x": 1330,
+      "y": 227,
+      "w": 71,
+      "h": 29
+    },
+    "panelBelowTrigger": true
+  },
+  "change-noanchor-card5": {
+    "panel": {
+      "x": 1168,
+      "y": 12,
+      "w": 260,
+      "h": 122
+    },
+    "trigger": {
+      "x": 1330,
+      "y": 227,
+      "w": 71,
+      "h": 29
+    },
+    "panelBelowTrigger": false
+  },
+  "baseline-card200": {
+    "panel": {
+      "x": 1168,
+      "y": 702,
+      "w": 260,
+      "h": 122
+    },
+    "trigger": {
+      "x": 1330,
+      "y": 832,
+      "w": 71,
+      "h": 29
+    },
+    "panelBelowTrigger": false
+  },
+  "change-card200": {
+    "panel": {
+      "x": 1180,
+      "y": 702,
+      "w": 260,
+      "h": 122
+    },
+    "trigger": {
+      "x": 1330,
+      "y": 832,
+      "w": 71,
+      "h": 29
+    },
+    "panelBelowTrigger": false
+  },
+  "change-nosq-card200": {
+    "panel": {
+      "x": 1180,
+      "y": 702,
+      "w": 260,
+      "h": 122
+    },
+    "trigger": {
+      "x": 1330,
+      "y": 832,
+      "w": 71,
+      "h": 29
+    },
+    "panelBelowTrigger": false
+  },
+  "change-noanchor-card200": {
+    "panel": {
+      "x": 1168,
+      "y": 12,
+      "w": 260,
+      "h": 122
+    },
+    "trigger": {
+      "x": 1330,
+      "y": 832,
+      "w": 71,
+      "h": 29
+    },
+    "panelBelowTrigger": false
+  },
+  "delta-card5": {
+    "horizontalOffsetPx": 12,
+    "verticalOffsetPx": 0
+  },
+  "delta-card200": {
+    "horizontalOffsetPx": 12,
+    "verticalOffsetPx": 0
+  }
+}
