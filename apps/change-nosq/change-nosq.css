@@ -1,0 +1,53 @@
+/*
+ * Ablation probe A: identical to apps/change/change.css (Popover API + Anchor Positioning + :has())
+ * EXCEPT the three `@container service-card style(...)` blocks are replaced by plain descendant
+ * selectors under `:has()`. Visual result is the same; only Container Style Queries are removed.
+ */
+
+.service-card {
+  --card-open: 0;
+  --card-priority: normal;
+}
+
+.card-popover[popover] {
+  margin: 0;
+  inset: auto;
+  position: fixed;
+  position-area: block-end span-all;
+  margin-block: 8px;
+  position-try-fallbacks: flip-block, flip-inline;
+}
+
+.service-card:has(.card-popover:popover-open) {
+  --card-open: 1;
+  border-color: var(--border-active);
+  box-shadow: 0 0 0 3px var(--accent-blue-soft);
+}
+
+.service-card:has(.priority-input:checked) {
+  --card-priority: high;
+  border-color: var(--border-priority);
+  background-color: #fff5f5;
+}
+
+/* :has(...) adds its argument's specificity, so these beat `.card-trigger:hover` in base.css */
+.service-card:has(.card-popover:popover-open) .card-trigger,
+.service-card:has(.card-popover:popover-open) .card-trigger:hover {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+.service-card:has(.priority-input:checked) .status-badge {
+  background: var(--accent-red-soft);
+  color: var(--accent-red);
+}
+
+.service-card:has(.priority-input:checked) .card-popover {
+  border-color: var(--border-priority);
+}
+
+.service-card:has(.priority-input:checked) .popover-state-pill {
+  background: var(--accent-red-soft);
+  color: var(--accent-red);
+}

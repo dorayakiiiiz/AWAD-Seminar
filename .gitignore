@@ -17,3 +17,7 @@ Thumbs.db
 # Internal team planning & course brief files (DO NOT push to repo)
 docs/
 PHAN_CONG_CONG_VIEC.md
+
+# Local submission packages & extracted copies (DO NOT push to repo)
+*.zip
+23120197-23120199-23120228_*/

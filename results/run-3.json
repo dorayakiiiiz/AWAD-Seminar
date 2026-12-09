@@ -1,8 +1,9 @@
 {
   "runNumber": 3,
-  "startedAt": "2026-12-07T10:18:31.593Z",
-  "completedAt": "2026-12-07T10:18:58.544Z",
+  "startedAt": "2026-12-09T13:31:50.664Z",
+  "completedAt": "2026-12-09T13:32:29.874Z",
   "executionOrder": [
+    "aa",
     "baseline",
     "change"
   ],
@@ -18,19 +19,28 @@
     "p50InpMs": 24,
     "p95InpMs": 32,
     "maxInpMs": 56,
-    "webVitalsPageInpMs": 56,
+    "webVitalsPageInpMs": 32,
     "observedOnlyP95Ms": 32,
     "phaseBreakdownMs": {
-      "meanInputDelayMs": 2.05,
-      "p95InputDelayMs": 4.2,
-      "meanProcessingTimeMs": 0.38,
-      "p95ProcessingTimeMs": 0.7,
-      "meanPresentationDelayMs": 25.17,
-      "p95PresentationDelayMs": 31.2
+      "meanInputDelayMs": 1.45,
+      "p95InputDelayMs": 2.3,
+      "meanProcessingTimeMs": 0.36,
+      "p95ProcessingTimeMs": 1,
+      "meanPresentationDelayMs": 23.92,
+      "p95PresentationDelayMs": 30.9
     },
     "allDurationsSortedMs": [
       16,
       16,
+      16,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
       24,
       24,
       24,
@@ -79,557 +89,608 @@
       32,
       32,
       32,
-      32,
-      32,
-      32,
-      32,
-      32,
-      32,
-      32,
-      40,
-      56,
       56
     ],
     "observedInteractions": [
       {
-        "interactionId": 8015,
+        "interactionId": 9215,
+        "type": "open",
         "name": "pointerdown",
         "duration": 56,
-        "startTime": 780.8,
-        "inputDelay": 2.1,
+        "startTime": 803.9,
+        "inputDelay": 2.3,
         "processingTime": 0.9,
-        "presentationDelay": 53
+        "presentationDelay": 52.8
       },
       {
-        "interactionId": 8022,
+        "interactionId": 9222,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 32,
-        "startTime": 1044.2,
-        "inputDelay": 1.6,
-        "processingTime": 0.7,
-        "presentationDelay": 29.7
-      },
-      {
-        "interactionId": 8029,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 1243.6,
-        "inputDelay": 1.2,
-        "processingTime": 0.2,
-        "presentationDelay": 22.6
-      },
-      {
-        "interactionId": 8036,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 1444.3,
-        "inputDelay": 1.2,
+        "startTime": 1071.7,
+        "inputDelay": 1.3,
         "processingTime": 0.4,
-        "presentationDelay": 30.4
+        "presentationDelay": 30.3
       },
       {
-        "interactionId": 8043,
+        "interactionId": 9229,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 1660.7,
-        "inputDelay": 1.1,
-        "processingTime": 0.3,
-        "presentationDelay": 22.6
-      },
-      {
-        "interactionId": 8050,
-        "name": "pointerdown",
-        "duration": 56,
-        "startTime": 1904.6,
-        "inputDelay": 4.2,
-        "processingTime": 1,
-        "presentationDelay": 50.8
-      },
-      {
-        "interactionId": 8057,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 2194.8,
-        "inputDelay": 3.2,
-        "processingTime": 0.5,
-        "presentationDelay": 28.3
-      },
-      {
-        "interactionId": 8064,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 2460.4,
-        "inputDelay": 1,
-        "processingTime": 0.3,
-        "presentationDelay": 30.7
-      },
-      {
-        "interactionId": 8071,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 2681.3,
-        "inputDelay": 1.2,
-        "processingTime": 0.2,
-        "presentationDelay": 22.6
-      },
-      {
-        "interactionId": 8078,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 2943.9,
+        "startTime": 1300.8,
         "inputDelay": 1.1,
         "processingTime": 0.4,
-        "presentationDelay": 30.5
-      },
-      {
-        "interactionId": 8085,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 3213,
-        "inputDelay": 2.5,
-        "processingTime": 1.8,
-        "presentationDelay": 27.7
-      },
-      {
-        "interactionId": 8092,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 3493.3,
-        "inputDelay": 1.1,
-        "processingTime": 0.2,
-        "presentationDelay": 30.7
-      },
-      {
-        "interactionId": 8099,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 3766.7,
-        "inputDelay": 1.2,
-        "processingTime": 0.2,
-        "presentationDelay": 22.6
-      },
-      {
-        "interactionId": 8106,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 4026.9,
-        "inputDelay": 1.1,
-        "processingTime": 0.1,
-        "presentationDelay": 30.8
-      },
-      {
-        "interactionId": 8113,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 4295.9,
-        "inputDelay": 1.7,
-        "processingTime": 0.4,
-        "presentationDelay": 21.9
-      },
-      {
-        "interactionId": 8120,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 4511.1,
-        "inputDelay": 1,
-        "processingTime": 0.6,
-        "presentationDelay": 22.4
-      },
-      {
-        "interactionId": 8127,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 4730.1,
-        "inputDelay": 1.2,
-        "processingTime": 0.3,
         "presentationDelay": 22.5
       },
       {
-        "interactionId": 8134,
+        "interactionId": 9236,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 4963.9,
-        "inputDelay": 1.7,
+        "startTime": 1500.6,
+        "inputDelay": 1,
         "processingTime": 0.3,
-        "presentationDelay": 22
+        "presentationDelay": 22.7
       },
       {
-        "interactionId": 8141,
+        "interactionId": 9243,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 5160.8,
-        "inputDelay": 0.9,
-        "processingTime": 0.7,
-        "presentationDelay": 22.4
-      },
-      {
-        "interactionId": 8148,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 5394.7,
-        "inputDelay": 1.6,
-        "processingTime": 0.6,
-        "presentationDelay": 21.8
-      },
-      {
-        "interactionId": 8155,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 5610.6,
+        "startTime": 1681,
         "inputDelay": 1.1,
-        "processingTime": 0.6,
-        "presentationDelay": 22.3
+        "processingTime": 0.3,
+        "presentationDelay": 22.6
       },
       {
-        "interactionId": 8162,
+        "interactionId": 9250,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 5810.5,
+        "startTime": 1880.7,
         "inputDelay": 1.1,
         "processingTime": 0.2,
         "presentationDelay": 22.7
       },
       {
-        "interactionId": 8169,
+        "interactionId": 9257,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 6011.5,
-        "inputDelay": 1,
-        "processingTime": 0.4,
-        "presentationDelay": 22.6
-      },
-      {
-        "interactionId": 8176,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 6194.5,
-        "inputDelay": 1.6,
-        "processingTime": 0.2,
-        "presentationDelay": 22.2
-      },
-      {
-        "interactionId": 8183,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 6377.5,
+        "startTime": 2084.5,
         "inputDelay": 1.1,
-        "processingTime": 0.5,
-        "presentationDelay": 22.4
-      },
-      {
-        "interactionId": 8190,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 6594.1,
-        "inputDelay": 1.1,
-        "processingTime": 0.4,
-        "presentationDelay": 22.5
-      },
-      {
-        "interactionId": 8197,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 6810,
-        "inputDelay": 0.8,
-        "processingTime": 0.3,
-        "presentationDelay": 22.9
-      },
-      {
-        "interactionId": 8204,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 6994.7,
-        "inputDelay": 1.1,
-        "processingTime": 0.3,
-        "presentationDelay": 22.6
-      },
-      {
-        "interactionId": 8211,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 7177.4,
-        "inputDelay": 0.8,
-        "processingTime": 0.4,
-        "presentationDelay": 22.8
-      },
-      {
-        "interactionId": 8218,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 7381,
-        "inputDelay": 1,
-        "processingTime": 0.4,
-        "presentationDelay": 22.6
-      },
-      {
-        "interactionId": 8225,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 7577.4,
-        "inputDelay": 0.7,
-        "processingTime": 0.3,
-        "presentationDelay": 23
-      },
-      {
-        "interactionId": 8232,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 7780.4,
-        "inputDelay": 0.8,
-        "processingTime": 0.4,
-        "presentationDelay": 22.8
-      },
-      {
-        "interactionId": 8239,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 7977.5,
-        "inputDelay": 0.5,
-        "processingTime": 0.3,
-        "presentationDelay": 31.2
-      },
-      {
-        "interactionId": 8246,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 8180.5,
-        "inputDelay": 1.1,
-        "processingTime": 0.4,
-        "presentationDelay": 22.5
-      },
-      {
-        "interactionId": 8253,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 8378.5,
-        "inputDelay": 0.3,
-        "processingTime": 0.3,
-        "presentationDelay": 23.4
-      },
-      {
-        "interactionId": 8260,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 8560.7,
-        "inputDelay": 1.2,
-        "processingTime": 0.3,
-        "presentationDelay": 22.5
-      },
-      {
-        "interactionId": 8267,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 8760.5,
-        "inputDelay": 0.8,
-        "processingTime": 0.3,
-        "presentationDelay": 22.9
-      },
-      {
-        "interactionId": 8274,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 8959.8,
-        "inputDelay": 0.9,
-        "processingTime": 0.3,
-        "presentationDelay": 30.8
-      },
-      {
-        "interactionId": 8281,
-        "name": "pointerdown",
-        "duration": 16,
-        "startTime": 9138.9,
-        "inputDelay": 0.7,
         "processingTime": 0.2,
-        "presentationDelay": 15.1
+        "presentationDelay": 22.7
       },
       {
-        "interactionId": 8288,
+        "interactionId": 9264,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 9302.3,
-        "inputDelay": 0.8,
+        "startTime": 2315.6,
+        "inputDelay": 2,
         "processingTime": 0.2,
-        "presentationDelay": 23
-      },
-      {
-        "interactionId": 8295,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 9476.2,
-        "inputDelay": 0.8,
-        "processingTime": 0.2,
-        "presentationDelay": 23
-      },
-      {
-        "interactionId": 8302,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 9680.4,
-        "inputDelay": 1.6,
-        "processingTime": 0.6,
         "presentationDelay": 21.8
       },
       {
-        "interactionId": 8309,
+        "interactionId": 9271,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 2581.1,
+        "inputDelay": 1.3,
+        "processingTime": 0.3,
+        "presentationDelay": 22.4
+      },
+      {
+        "interactionId": 9278,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 2830.9,
+        "inputDelay": 1.2,
+        "processingTime": 0.1,
+        "presentationDelay": 22.7
+      },
+      {
+        "interactionId": 9285,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 3064.6,
+        "inputDelay": 1,
+        "processingTime": 0.2,
+        "presentationDelay": 22.8
+      },
+      {
+        "interactionId": 9292,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 32,
-        "startTime": 9876.1,
+        "startTime": 3302.5,
+        "inputDelay": 1.1,
+        "processingTime": 0.2,
+        "presentationDelay": 30.7
+      },
+      {
+        "interactionId": 9299,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 3584.8,
+        "inputDelay": 1.3,
+        "processingTime": 0.2,
+        "presentationDelay": 22.5
+      },
+      {
+        "interactionId": 9306,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 3866.3,
+        "inputDelay": 1.2,
+        "processingTime": 0.2,
+        "presentationDelay": 22.6
+      },
+      {
+        "interactionId": 9313,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 4101.2,
+        "inputDelay": 1.2,
+        "processingTime": 0.2,
+        "presentationDelay": 30.6
+      },
+      {
+        "interactionId": 9320,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 4369.4,
+        "inputDelay": 1.3,
+        "processingTime": 0.2,
+        "presentationDelay": 22.5
+      },
+      {
+        "interactionId": 9327,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 4616.4,
+        "inputDelay": 1.2,
+        "processingTime": 0.2,
+        "presentationDelay": 22.6
+      },
+      {
+        "interactionId": 9334,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 4882.3,
+        "inputDelay": 1.4,
+        "processingTime": 0.3,
+        "presentationDelay": 22.3
+      },
+      {
+        "interactionId": 9341,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 5064.3,
+        "inputDelay": 1.3,
+        "processingTime": 1.1,
+        "presentationDelay": 21.6
+      },
+      {
+        "interactionId": 9348,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 5252.8,
+        "inputDelay": 1,
+        "processingTime": 0.2,
+        "presentationDelay": 22.8
+      },
+      {
+        "interactionId": 9355,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 5448.3,
+        "inputDelay": 1.5,
+        "processingTime": 0.4,
+        "presentationDelay": 22.1
+      },
+      {
+        "interactionId": 9362,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 5649.1,
+        "inputDelay": 1.5,
+        "processingTime": 1.1,
+        "presentationDelay": 29.4
+      },
+      {
+        "interactionId": 9369,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 5848.4,
+        "inputDelay": 1.2,
+        "processingTime": 0.5,
+        "presentationDelay": 22.3
+      },
+      {
+        "interactionId": 9376,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 6069.6,
+        "inputDelay": 1.1,
+        "processingTime": 0.2,
+        "presentationDelay": 22.7
+      },
+      {
+        "interactionId": 9383,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 6287.7,
+        "inputDelay": 3.1,
+        "processingTime": 0,
+        "presentationDelay": 20.9
+      },
+      {
+        "interactionId": 9390,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 6517.3,
+        "inputDelay": 1,
+        "processingTime": 0.4,
+        "presentationDelay": 22.6
+      },
+      {
+        "interactionId": 9397,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 16,
+        "startTime": 6717.6,
+        "inputDelay": 1.1,
+        "processingTime": 0.4,
+        "presentationDelay": 14.5
+      },
+      {
+        "interactionId": 9404,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 6881.1,
+        "inputDelay": 0.8,
+        "processingTime": 1,
+        "presentationDelay": 22.2
+      },
+      {
+        "interactionId": 9411,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 7083.2,
+        "inputDelay": 0.9,
+        "processingTime": 0.3,
+        "presentationDelay": 22.8
+      },
+      {
+        "interactionId": 9418,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 7285.7,
+        "inputDelay": 0.4,
+        "processingTime": 0.3,
+        "presentationDelay": 23.3
+      },
+      {
+        "interactionId": 9425,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 7480.2,
         "inputDelay": 0.5,
         "processingTime": 0.4,
         "presentationDelay": 31.1
       },
       {
-        "interactionId": 8316,
+        "interactionId": 9432,
+        "type": "checkbox",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 10094.2,
-        "inputDelay": 0.5,
-        "processingTime": 0.2,
-        "presentationDelay": 23.3
+        "startTime": 7684.1,
+        "inputDelay": 0.6,
+        "processingTime": 0.4,
+        "presentationDelay": 23
       },
       {
-        "interactionId": 8323,
+        "interactionId": 9439,
+        "type": "checkbox",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 10260.6,
-        "inputDelay": 1.4,
+        "startTime": 7880.5,
+        "inputDelay": 0.5,
+        "processingTime": 0.4,
+        "presentationDelay": 23.1
+      },
+      {
+        "interactionId": 9446,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 8080.8,
+        "inputDelay": 0.6,
+        "processingTime": 0.3,
+        "presentationDelay": 23.1
+      },
+      {
+        "interactionId": 9453,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 8263.3,
+        "inputDelay": 0.4,
+        "processingTime": 0.4,
+        "presentationDelay": 23.2
+      },
+      {
+        "interactionId": 9460,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 8449.7,
+        "inputDelay": 0.6,
+        "processingTime": 0.4,
+        "presentationDelay": 23
+      },
+      {
+        "interactionId": 9467,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 8617.8,
+        "inputDelay": 0.7,
         "processingTime": 0.2,
+        "presentationDelay": 23.1
+      },
+      {
+        "interactionId": 9474,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 8781.2,
+        "inputDelay": 0.7,
+        "processingTime": 0.3,
+        "presentationDelay": 23
+      },
+      {
+        "interactionId": 9481,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 16,
+        "startTime": 8951.2,
+        "inputDelay": 0.8,
+        "processingTime": 0.2,
+        "presentationDelay": 15
+      },
+      {
+        "interactionId": 9488,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 9150.3,
+        "inputDelay": 1.5,
+        "processingTime": 0.1,
         "presentationDelay": 22.4
       },
       {
-        "interactionId": 8330,
+        "interactionId": 9495,
+        "type": "checkbox",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 10426.9,
-        "inputDelay": 1,
-        "processingTime": 0.3,
-        "presentationDelay": 22.7
+        "startTime": 9336.3,
+        "inputDelay": 0.7,
+        "processingTime": 0.2,
+        "presentationDelay": 23.1
       },
       {
-        "interactionId": 8337,
+        "interactionId": 9502,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 9516.1,
+        "inputDelay": 1.2,
+        "processingTime": 0.3,
+        "presentationDelay": 22.5
+      },
+      {
+        "interactionId": 9509,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 9715.6,
+        "inputDelay": 1.2,
+        "processingTime": 0.4,
+        "presentationDelay": 22.4
+      },
+      {
+        "interactionId": 9516,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 9897.1,
+        "inputDelay": 0.5,
+        "processingTime": 0.3,
+        "presentationDelay": 23.2
+      },
+      {
+        "interactionId": 9523,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 10065.2,
+        "inputDelay": 0.8,
+        "processingTime": 0.4,
+        "presentationDelay": 22.8
+      },
+      {
+        "interactionId": 9530,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 10247.4,
+        "inputDelay": 1.4,
+        "processingTime": 0.4,
+        "presentationDelay": 22.2
+      },
+      {
+        "interactionId": 9537,
+        "type": "escape",
         "name": "keyup",
         "duration": 32,
-        "startTime": 10510.4,
+        "startTime": 10378.2,
         "inputDelay": 16,
         "processingTime": 0,
         "presentationDelay": 16
       },
       {
-        "interactionId": 8344,
+        "interactionId": 9544,
+        "type": "open",
         "name": "pointerdown",
         "duration": 32,
-        "startTime": 10743.5,
-        "inputDelay": 0.4,
-        "processingTime": 0.4,
-        "presentationDelay": 31.2
+        "startTime": 10584.1,
+        "inputDelay": 0.6,
+        "processingTime": 0.5,
+        "presentationDelay": 30.9
       },
       {
-        "interactionId": 8351,
-        "name": "keyup",
-        "duration": 40,
-        "startTime": 10941.9,
-        "inputDelay": 24.5,
-        "processingTime": 0,
-        "presentationDelay": 15.5
+        "interactionId": 9551,
+        "type": "escape",
+        "name": "keydown",
+        "duration": 24,
+        "startTime": 10723.5,
+        "inputDelay": 0.3,
+        "processingTime": 0.1,
+        "presentationDelay": 23.6
       },
       {
-        "interactionId": 8358,
+        "interactionId": 9558,
+        "type": "open",
         "name": "pointerdown",
         "duration": 32,
-        "startTime": 11177,
-        "inputDelay": 0.5,
-        "processingTime": 0.3,
-        "presentationDelay": 31.2
+        "startTime": 10930.7,
+        "inputDelay": 1.7,
+        "processingTime": 0.5,
+        "presentationDelay": 29.8
       },
       {
-        "interactionId": 8365,
+        "interactionId": 9565,
+        "type": "escape",
         "name": "keydown",
         "duration": 32,
-        "startTime": 11371.7,
-        "inputDelay": 1.3,
-        "processingTime": 0.7,
-        "presentationDelay": 30
-      },
-      {
-        "interactionId": 8372,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 11627.7,
-        "inputDelay": 0.4,
-        "processingTime": 0.2,
+        "startTime": 11084.3,
+        "inputDelay": 0.2,
+        "processingTime": 0.4,
         "presentationDelay": 31.4
       },
       {
-        "interactionId": 8379,
-        "name": "keyup",
-        "duration": 32,
-        "startTime": 11774.5,
-        "inputDelay": 18,
-        "processingTime": 0.2,
-        "presentationDelay": 13.8
-      },
-      {
-        "interactionId": 8386,
+        "interactionId": 9572,
+        "type": "open",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 11976.9,
-        "inputDelay": 1,
-        "processingTime": 0.5,
-        "presentationDelay": 22.5
+        "startTime": 11313.4,
+        "inputDelay": 0.5,
+        "processingTime": 0.4,
+        "presentationDelay": 23.1
       },
       {
-        "interactionId": 8393,
+        "interactionId": 9579,
+        "type": "escape",
         "name": "keydown",
         "duration": 24,
-        "startTime": 12082.4,
-        "inputDelay": 0.2,
-        "processingTime": 0.4,
-        "presentationDelay": 23.4
-      },
-      {
-        "interactionId": 8400,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 12244.1,
-        "inputDelay": 1.1,
-        "processingTime": 0.5,
-        "presentationDelay": 22.4
-      },
-      {
-        "interactionId": 8407,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 12385.8,
-        "inputDelay": 0.8,
-        "processingTime": 0.2,
-        "presentationDelay": 23
-      },
-      {
-        "interactionId": 8414,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 12610.2,
-        "inputDelay": 0.9,
+        "startTime": 11438.7,
+        "inputDelay": 0.1,
         "processingTime": 0.3,
-        "presentationDelay": 30.8
+        "presentationDelay": 23.6
       },
       {
-        "interactionId": 8421,
+        "interactionId": 9586,
+        "type": "open",
         "name": "pointerdown",
-        "duration": 16,
-        "startTime": 12771.9,
-        "inputDelay": 0.9,
+        "duration": 24,
+        "startTime": 11630.1,
+        "inputDelay": 1.1,
         "processingTime": 0.2,
-        "presentationDelay": 14.9
+        "presentationDelay": 22.7
       },
       {
-        "interactionId": 8428,
+        "interactionId": 9593,
+        "type": "escape",
+        "name": "keydown",
+        "duration": 16,
+        "startTime": 11725.7,
+        "inputDelay": 0.3,
+        "processingTime": 0.2,
+        "presentationDelay": 15.5
+      },
+      {
+        "interactionId": 9600,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 11899.2,
+        "inputDelay": 2.3,
+        "processingTime": 0.5,
+        "presentationDelay": 21.2
+      },
+      {
+        "interactionId": 9607,
+        "type": "outside",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 12060.6,
+        "inputDelay": 0.7,
+        "processingTime": 0.2,
+        "presentationDelay": 23.1
+      },
+      {
+        "interactionId": 9614,
+        "type": "open",
         "name": "pointerdown",
         "duration": 32,
-        "startTime": 12960,
-        "inputDelay": 0.9,
-        "processingTime": 0.1,
-        "presentationDelay": 31
+        "startTime": 12264.4,
+        "inputDelay": 1,
+        "processingTime": 0.5,
+        "presentationDelay": 30.5
+      },
+      {
+        "interactionId": 9621,
+        "type": "outside",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 12380,
+        "inputDelay": 10.4,
+        "processingTime": 1.6,
+        "presentationDelay": 20
+      },
+      {
+        "interactionId": 9628,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 12614.2,
+        "inputDelay": 1.1,
+        "processingTime": 0.4,
+        "presentationDelay": 30.5
       }
     ]
   },
@@ -642,21 +703,31 @@
     "sub16msInteractionsCount": 0,
     "p50InpMs": 24,
     "p95InpMs": 40,
-    "maxInpMs": 64,
+    "maxInpMs": 72,
     "webVitalsPageInpMs": 48,
     "observedOnlyP95Ms": 40,
     "phaseBreakdownMs": {
-      "meanInputDelayMs": 1.96,
-      "p95InputDelayMs": 3.6,
-      "meanProcessingTimeMs": 0.56,
-      "p95ProcessingTimeMs": 1.3,
-      "meanPresentationDelayMs": 26.14,
-      "p95PresentationDelayMs": 37.5
+      "meanInputDelayMs": 2.02,
+      "p95InputDelayMs": 7.8,
+      "meanProcessingTimeMs": 0.47,
+      "p95ProcessingTimeMs": 0.7,
+      "meanPresentationDelayMs": 24.31,
+      "p95PresentationDelayMs": 31.4
     },
     "allDurationsSortedMs": [
       16,
       16,
       16,
+      16,
+      16,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
       24,
       24,
       24,
@@ -700,563 +771,1299 @@
       32,
       32,
       32,
-      32,
-      32,
-      32,
-      32,
-      32,
-      32,
-      32,
-      32,
-      40,
       40,
       40,
       48,
-      48,
-      64
+      72
     ],
     "observedInteractions": [
       {
-        "interactionId": 9831,
+        "interactionId": 8594,
+        "type": "open",
         "name": "pointerdown",
-        "duration": 48,
-        "startTime": 784.1,
-        "inputDelay": 2.4,
-        "processingTime": 0.7,
-        "presentationDelay": 44.9
+        "duration": 72,
+        "startTime": 838.3,
+        "inputDelay": 7.8,
+        "processingTime": 3.8,
+        "presentationDelay": 60.4
       },
       {
-        "interactionId": 9838,
+        "interactionId": 8601,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 1063.6,
-        "inputDelay": 2.1,
-        "processingTime": 1,
-        "presentationDelay": 20.9
-      },
-      {
-        "interactionId": 9845,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 1328.6,
-        "inputDelay": 2.1,
-        "processingTime": 0.9,
-        "presentationDelay": 21
-      },
-      {
-        "interactionId": 9852,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 1528.2,
+        "startTime": 1129.9,
         "inputDelay": 1.8,
-        "processingTime": 0.2,
-        "presentationDelay": 30
+        "processingTime": 0.4,
+        "presentationDelay": 21.8
       },
       {
-        "interactionId": 9859,
+        "interactionId": 8608,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 32,
-        "startTime": 1762.2,
-        "inputDelay": 2.7,
-        "processingTime": 0.8,
-        "presentationDelay": 28.5
-      },
-      {
-        "interactionId": 9866,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 1994.7,
-        "inputDelay": 2,
-        "processingTime": 0.6,
-        "presentationDelay": 29.4
-      },
-      {
-        "interactionId": 9873,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 2277.6,
-        "inputDelay": 1.5,
-        "processingTime": 1.2,
-        "presentationDelay": 29.3
-      },
-      {
-        "interactionId": 9880,
-        "name": "pointerdown",
-        "duration": 40,
-        "startTime": 2527.6,
-        "inputDelay": 1.4,
-        "processingTime": 1,
-        "presentationDelay": 37.6
-      },
-      {
-        "interactionId": 9887,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 2778.3,
-        "inputDelay": 1.8,
-        "processingTime": 0.9,
-        "presentationDelay": 29.3
-      },
-      {
-        "interactionId": 9894,
-        "name": "pointerdown",
-        "duration": 40,
-        "startTime": 3046.6,
-        "inputDelay": 1.8,
-        "processingTime": 1,
-        "presentationDelay": 37.2
-      },
-      {
-        "interactionId": 9901,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 3311.2,
+        "startTime": 1331,
         "inputDelay": 1.7,
         "processingTime": 0.7,
         "presentationDelay": 29.6
       },
       {
-        "interactionId": 9908,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 3578.2,
-        "inputDelay": 1.4,
-        "processingTime": 0.5,
-        "presentationDelay": 30.1
-      },
-      {
-        "interactionId": 9915,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 3826.8,
-        "inputDelay": 1.6,
-        "processingTime": 0.7,
-        "presentationDelay": 29.7
-      },
-      {
-        "interactionId": 9922,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 4111.7,
-        "inputDelay": 1.6,
-        "processingTime": 0.7,
-        "presentationDelay": 29.7
-      },
-      {
-        "interactionId": 9929,
-        "name": "pointerdown",
-        "duration": 64,
-        "startTime": 4368.3,
-        "inputDelay": 3.8,
-        "processingTime": 1.9,
-        "presentationDelay": 58.3
-      },
-      {
-        "interactionId": 9936,
+        "interactionId": 8615,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 4644.1,
+        "startTime": 1560.4,
         "inputDelay": 1.3,
-        "processingTime": 0.4,
-        "presentationDelay": 22.3
-      },
-      {
-        "interactionId": 9943,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 4877.7,
-        "inputDelay": 1.5,
-        "processingTime": 0.6,
-        "presentationDelay": 29.9
-      },
-      {
-        "interactionId": 9950,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 5128,
-        "inputDelay": 1.4,
         "processingTime": 0.5,
-        "presentationDelay": 30.1
+        "presentationDelay": 22.2
       },
       {
-        "interactionId": 9957,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 5362.7,
-        "inputDelay": 3.6,
-        "processingTime": 0.6,
-        "presentationDelay": 27.8
-      },
-      {
-        "interactionId": 9964,
+        "interactionId": 8622,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 5595.3,
-        "inputDelay": 1.3,
-        "processingTime": 0.3,
-        "presentationDelay": 22.4
+        "startTime": 1745.8,
+        "inputDelay": 4.4,
+        "processingTime": 0.5,
+        "presentationDelay": 19.1
       },
       {
-        "interactionId": 9971,
+        "interactionId": 8629,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 5794,
+        "startTime": 1946.6,
         "inputDelay": 1.2,
-        "processingTime": 0.5,
-        "presentationDelay": 22.3
-      },
-      {
-        "interactionId": 9978,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 5978.3,
-        "inputDelay": 1.3,
-        "processingTime": 0.1,
-        "presentationDelay": 22.6
-      },
-      {
-        "interactionId": 9985,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 6160.3,
-        "inputDelay": 1.4,
         "processingTime": 0.4,
-        "presentationDelay": 22.2
-      },
-      {
-        "interactionId": 9992,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 6360.8,
-        "inputDelay": 1.3,
-        "processingTime": 0.5,
-        "presentationDelay": 22.2
-      },
-      {
-        "interactionId": 9999,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 6546.8,
-        "inputDelay": 1.8,
-        "processingTime": 0.6,
-        "presentationDelay": 21.6
-      },
-      {
-        "interactionId": 10006,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 6746.8,
-        "inputDelay": 3.6,
-        "processingTime": 0.5,
-        "presentationDelay": 19.9
-      },
-      {
-        "interactionId": 10013,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 6944.8,
-        "inputDelay": 0.9,
-        "processingTime": 0.4,
-        "presentationDelay": 22.7
-      },
-      {
-        "interactionId": 10020,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 7127.1,
-        "inputDelay": 0.8,
-        "processingTime": 0.2,
-        "presentationDelay": 23
-      },
-      {
-        "interactionId": 10027,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 7294.1,
-        "inputDelay": 0.6,
-        "processingTime": 0.3,
-        "presentationDelay": 23.1
-      },
-      {
-        "interactionId": 10034,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 7493.8,
-        "inputDelay": 0.5,
-        "processingTime": 0.5,
-        "presentationDelay": 23
-      },
-      {
-        "interactionId": 10041,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 7694.7,
-        "inputDelay": 0.5,
-        "processingTime": 0.4,
-        "presentationDelay": 23.1
-      },
-      {
-        "interactionId": 10048,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 7894.3,
-        "inputDelay": 0.4,
-        "processingTime": 0.4,
-        "presentationDelay": 31.2
-      },
-      {
-        "interactionId": 10055,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 8094.6,
-        "inputDelay": 0.6,
-        "processingTime": 0.3,
-        "presentationDelay": 23.1
-      },
-      {
-        "interactionId": 10062,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 8293.4,
-        "inputDelay": 0.6,
-        "processingTime": 0.3,
-        "presentationDelay": 23.1
-      },
-      {
-        "interactionId": 10069,
-        "name": "pointerdown",
-        "duration": 16,
-        "startTime": 8484.5,
-        "inputDelay": 0.7,
-        "processingTime": 0.3,
-        "presentationDelay": 15
-      },
-      {
-        "interactionId": 10076,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 8678.1,
-        "inputDelay": 0.7,
-        "processingTime": 0.5,
-        "presentationDelay": 22.8
-      },
-      {
-        "interactionId": 10083,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 8860.5,
-        "inputDelay": 0.8,
-        "processingTime": 0.3,
-        "presentationDelay": 22.9
-      },
-      {
-        "interactionId": 10090,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 9060.1,
-        "inputDelay": 0.9,
-        "processingTime": 0.3,
-        "presentationDelay": 22.8
-      },
-      {
-        "interactionId": 10097,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 9245.3,
-        "inputDelay": 1.1,
-        "processingTime": 0.5,
         "presentationDelay": 22.4
       },
       {
-        "interactionId": 10104,
-        "name": "pointerdown",
-        "duration": 16,
-        "startTime": 9429.9,
-        "inputDelay": 0.9,
-        "processingTime": 0.1,
-        "presentationDelay": 15
-      },
-      {
-        "interactionId": 10111,
+        "interactionId": 8636,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 9593.7,
-        "inputDelay": 0.4,
-        "processingTime": 0.3,
-        "presentationDelay": 23.3
-      },
-      {
-        "interactionId": 10118,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 9777.4,
-        "inputDelay": 0.5,
+        "startTime": 2233.8,
+        "inputDelay": 1.5,
         "processingTime": 0.4,
-        "presentationDelay": 23.1
+        "presentationDelay": 22.1
       },
       {
-        "interactionId": 10125,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 9977.7,
-        "inputDelay": 0.4,
-        "processingTime": 0.4,
-        "presentationDelay": 23.2
-      },
-      {
-        "interactionId": 10132,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 10176.5,
-        "inputDelay": 0.7,
-        "processingTime": 0.2,
-        "presentationDelay": 23.1
-      },
-      {
-        "interactionId": 10139,
-        "name": "pointerdown",
-        "duration": 24,
-        "startTime": 10360.2,
-        "inputDelay": 0.9,
-        "processingTime": 0.2,
-        "presentationDelay": 22.9
-      },
-      {
-        "interactionId": 10146,
+        "interactionId": 8643,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 32,
-        "startTime": 10527.7,
-        "inputDelay": 1.3,
-        "processingTime": 0.5,
+        "startTime": 2492.7,
+        "inputDelay": 1.4,
+        "processingTime": 0.4,
         "presentationDelay": 30.2
       },
       {
-        "interactionId": 10153,
-        "name": "keyup",
-        "duration": 48,
-        "startTime": 10677.4,
-        "inputDelay": 29.7,
-        "processingTime": 0,
-        "presentationDelay": 18.3
+        "interactionId": 8650,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 2744.3,
+        "inputDelay": 1.4,
+        "processingTime": 0.6,
+        "presentationDelay": 22
       },
       {
-        "interactionId": 10160,
+        "interactionId": 8657,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 32,
-        "startTime": 10912.7,
-        "inputDelay": 1.1,
-        "processingTime": 1.3,
+        "startTime": 2978.5,
+        "inputDelay": 1.9,
+        "processingTime": 0.5,
         "presentationDelay": 29.6
       },
       {
-        "interactionId": 10167,
-        "name": "keydown",
+        "interactionId": 8664,
+        "type": "switch",
+        "name": "pointerdown",
         "duration": 24,
-        "startTime": 11123.6,
-        "inputDelay": 1.1,
-        "processingTime": 0.4,
-        "presentationDelay": 22.5
+        "startTime": 3243.9,
+        "inputDelay": 1.5,
+        "processingTime": 0.7,
+        "presentationDelay": 21.8
       },
       {
-        "interactionId": 10174,
+        "interactionId": 8671,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 3516.3,
+        "inputDelay": 1.3,
+        "processingTime": 0.5,
+        "presentationDelay": 22.2
+      },
+      {
+        "interactionId": 8678,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 3778,
+        "inputDelay": 1.5,
+        "processingTime": 0.4,
+        "presentationDelay": 22.1
+      },
+      {
+        "interactionId": 8685,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 4025.6,
+        "inputDelay": 1.4,
+        "processingTime": 0.3,
+        "presentationDelay": 22.3
+      },
+      {
+        "interactionId": 8692,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 40,
-        "startTime": 11378.3,
-        "inputDelay": 0.7,
-        "processingTime": 1.8,
-        "presentationDelay": 37.5
-      },
-      {
-        "interactionId": 10181,
-        "name": "keydown",
-        "duration": 32,
-        "startTime": 11517.8,
-        "inputDelay": 0.3,
+        "startTime": 4262.2,
+        "inputDelay": 1,
         "processingTime": 0.2,
-        "presentationDelay": 31.5
+        "presentationDelay": 38.8
       },
       {
-        "interactionId": 10188,
+        "interactionId": 8699,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 32,
-        "startTime": 11778.8,
-        "inputDelay": 0.6,
-        "processingTime": 1.5,
-        "presentationDelay": 29.9
+        "startTime": 4527.6,
+        "inputDelay": 1.6,
+        "processingTime": 0.7,
+        "presentationDelay": 29.7
       },
       {
-        "interactionId": 10195,
-        "name": "keydown",
-        "duration": 32,
-        "startTime": 11897.2,
-        "inputDelay": 12.2,
-        "processingTime": 0.3,
-        "presentationDelay": 19.5
-      },
-      {
-        "interactionId": 10202,
+        "interactionId": 8706,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 12143.6,
+        "startTime": 4727.3,
+        "inputDelay": 1.1,
+        "processingTime": 0.6,
+        "presentationDelay": 22.3
+      },
+      {
+        "interactionId": 8713,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 4993.4,
+        "inputDelay": 1.7,
+        "processingTime": 0.8,
+        "presentationDelay": 21.5
+      },
+      {
+        "interactionId": 8720,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 5212.7,
+        "inputDelay": 1.5,
+        "processingTime": 0.4,
+        "presentationDelay": 22.1
+      },
+      {
+        "interactionId": 8727,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 5410.8,
+        "inputDelay": 1.7,
+        "processingTime": 0.4,
+        "presentationDelay": 21.9
+      },
+      {
+        "interactionId": 8734,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 5611.8,
         "inputDelay": 1.4,
         "processingTime": 0.5,
         "presentationDelay": 22.1
       },
       {
-        "interactionId": 10209,
-        "name": "keydown",
+        "interactionId": 8741,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 5795.7,
+        "inputDelay": 1.4,
+        "processingTime": 0.4,
+        "presentationDelay": 22.2
+      },
+      {
+        "interactionId": 8748,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 5975.6,
+        "inputDelay": 1.3,
+        "processingTime": 0.4,
+        "presentationDelay": 22.3
+      },
+      {
+        "interactionId": 8755,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 6159.3,
+        "inputDelay": 1.3,
+        "processingTime": 0.5,
+        "presentationDelay": 22.2
+      },
+      {
+        "interactionId": 8762,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 6344.4,
+        "inputDelay": 3.9,
+        "processingTime": 0.4,
+        "presentationDelay": 19.7
+      },
+      {
+        "interactionId": 8769,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 6561.2,
+        "inputDelay": 1.4,
+        "processingTime": 0.4,
+        "presentationDelay": 22.2
+      },
+      {
+        "interactionId": 8776,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 6763.1,
+        "inputDelay": 0.7,
+        "processingTime": 0.4,
+        "presentationDelay": 22.9
+      },
+      {
+        "interactionId": 8783,
+        "type": "checkbox",
+        "name": "pointerdown",
         "duration": 16,
-        "startTime": 12251.9,
-        "inputDelay": 1.2,
-        "processingTime": 0.2,
+        "startTime": 6945.5,
+        "inputDelay": 1.1,
+        "processingTime": 0.3,
         "presentationDelay": 14.6
       },
       {
-        "interactionId": 10216,
+        "interactionId": 8790,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 7144.4,
+        "inputDelay": 2.6,
+        "processingTime": 0.4,
+        "presentationDelay": 21
+      },
+      {
+        "interactionId": 8797,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 7344,
+        "inputDelay": 0.7,
+        "processingTime": 0.2,
+        "presentationDelay": 23.1
+      },
+      {
+        "interactionId": 8804,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 7509.3,
+        "inputDelay": 0.6,
+        "processingTime": 0.4,
+        "presentationDelay": 23
+      },
+      {
+        "interactionId": 8811,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 7708.7,
+        "inputDelay": 0.7,
+        "processingTime": 0.4,
+        "presentationDelay": 22.9
+      },
+      {
+        "interactionId": 8818,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 7931.2,
+        "inputDelay": 0.4,
+        "processingTime": 0.5,
+        "presentationDelay": 23.1
+      },
+      {
+        "interactionId": 8825,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 8131.2,
+        "inputDelay": 0.6,
+        "processingTime": 0.5,
+        "presentationDelay": 22.9
+      },
+      {
+        "interactionId": 8832,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 16,
+        "startTime": 8329.5,
+        "inputDelay": 0.6,
+        "processingTime": 0.4,
+        "presentationDelay": 15
+      },
+      {
+        "interactionId": 8839,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 8493.3,
+        "inputDelay": 0.5,
+        "processingTime": 0.4,
+        "presentationDelay": 23.1
+      },
+      {
+        "interactionId": 8846,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 16,
+        "startTime": 8699.3,
+        "inputDelay": 0.9,
+        "processingTime": 0.4,
+        "presentationDelay": 14.7
+      },
+      {
+        "interactionId": 8853,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 16,
+        "startTime": 8864.6,
+        "inputDelay": 0.9,
+        "processingTime": 0.1,
+        "presentationDelay": 15
+      },
+      {
+        "interactionId": 8860,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 9026.1,
+        "inputDelay": 0.6,
+        "processingTime": 0.3,
+        "presentationDelay": 23.1
+      },
+      {
+        "interactionId": 8867,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 9228.8,
+        "inputDelay": 0.8,
+        "processingTime": 0.4,
+        "presentationDelay": 22.8
+      },
+      {
+        "interactionId": 8874,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 9410,
+        "inputDelay": 1,
+        "processingTime": 0.1,
+        "presentationDelay": 22.9
+      },
+      {
+        "interactionId": 8881,
+        "type": "checkbox",
         "name": "pointerdown",
         "duration": 32,
-        "startTime": 12427.3,
+        "startTime": 9609.3,
+        "inputDelay": 0.6,
+        "processingTime": 0.2,
+        "presentationDelay": 31.2
+      },
+      {
+        "interactionId": 8888,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 9826.5,
+        "inputDelay": 0.1,
+        "processingTime": 0.5,
+        "presentationDelay": 31.4
+      },
+      {
+        "interactionId": 8895,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 16,
+        "startTime": 10005.2,
+        "inputDelay": 0.5,
+        "processingTime": 0.4,
+        "presentationDelay": 15.1
+      },
+      {
+        "interactionId": 8902,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 10195.9,
+        "inputDelay": 0.9,
+        "processingTime": 0.3,
+        "presentationDelay": 22.8
+      },
+      {
+        "interactionId": 8909,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 10362.6,
+        "inputDelay": 2.6,
+        "processingTime": 0.4,
+        "presentationDelay": 21
+      },
+      {
+        "interactionId": 8916,
+        "type": "escape",
+        "name": "keydown",
+        "duration": 32,
+        "startTime": 10474,
+        "inputDelay": 14.1,
+        "processingTime": 0.1,
+        "presentationDelay": 17.8
+      },
+      {
+        "interactionId": 8923,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 10678.9,
+        "inputDelay": 3.1,
+        "processingTime": 0.6,
+        "presentationDelay": 28.3
+      },
+      {
+        "interactionId": 8930,
+        "type": "escape",
+        "name": "keydown",
+        "duration": 48,
+        "startTime": 10810.8,
+        "inputDelay": 0.2,
+        "processingTime": 0.1,
+        "presentationDelay": 47.7
+      },
+      {
+        "interactionId": 8937,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 11009.5,
+        "inputDelay": 0.6,
+        "processingTime": 0.6,
+        "presentationDelay": 30.8
+      },
+      {
+        "interactionId": 8944,
+        "type": "escape",
+        "name": "keydown",
+        "duration": 40,
+        "startTime": 11142.3,
+        "inputDelay": 16.7,
+        "processingTime": 0,
+        "presentationDelay": 23.3
+      },
+      {
+        "interactionId": 8951,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 11415,
+        "inputDelay": 0.6,
+        "processingTime": 0.6,
+        "presentationDelay": 22.8
+      },
+      {
+        "interactionId": 8958,
+        "type": "escape",
+        "name": "keydown",
+        "duration": 32,
+        "startTime": 11594,
+        "inputDelay": 0.5,
+        "processingTime": 0.3,
+        "presentationDelay": 31.2
+      },
+      {
+        "interactionId": 8965,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 11827.7,
+        "inputDelay": 1.4,
+        "processingTime": 0.4,
+        "presentationDelay": 22.2
+      },
+      {
+        "interactionId": 8972,
+        "type": "escape",
+        "name": "keydown",
+        "duration": 32,
+        "startTime": 11940.1,
+        "inputDelay": 9.9,
+        "processingTime": 0,
+        "presentationDelay": 22.1
+      },
+      {
+        "interactionId": 8979,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 12146.6,
+        "inputDelay": 1.5,
+        "processingTime": 0.3,
+        "presentationDelay": 22.2
+      },
+      {
+        "interactionId": 8986,
+        "type": "outside",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 12292.7,
+        "inputDelay": 1,
+        "processingTime": 0.4,
+        "presentationDelay": 22.6
+      },
+      {
+        "interactionId": 8993,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 12525.9,
+        "inputDelay": 1.2,
+        "processingTime": 0.4,
+        "presentationDelay": 30.4
+      },
+      {
+        "interactionId": 9000,
+        "type": "outside",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 12686.4,
+        "inputDelay": 2.4,
+        "processingTime": 0.9,
+        "presentationDelay": 20.7
+      },
+      {
+        "interactionId": 9007,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 12898.6,
+        "inputDelay": 1.4,
+        "processingTime": 0.4,
+        "presentationDelay": 30.2
+      }
+    ]
+  },
+  "aa": {
+    "variant": "aa",
+    "cpuThrottleRate": 4,
+    "scriptedInteractions": 60,
+    "browserCountedInteractions": 60,
+    "observedEntriesAboveFloor": 60,
+    "sub16msInteractionsCount": 0,
+    "p50InpMs": 24,
+    "p95InpMs": 32,
+    "maxInpMs": 64,
+    "webVitalsPageInpMs": 48,
+    "observedOnlyP95Ms": 32,
+    "phaseBreakdownMs": {
+      "meanInputDelayMs": 1.74,
+      "p95InputDelayMs": 5.3,
+      "meanProcessingTimeMs": 0.34,
+      "p95ProcessingTimeMs": 0.6,
+      "meanPresentationDelayMs": 23.25,
+      "p95PresentationDelayMs": 30.8
+    },
+    "allDurationsSortedMs": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      48,
+      64
+    ],
+    "observedInteractions": [
+      {
+        "interactionId": 4205,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 64,
+        "startTime": 805.9,
+        "inputDelay": 5.3,
+        "processingTime": 1.4,
+        "presentationDelay": 57.3
+      },
+      {
+        "interactionId": 4212,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 1083,
+        "inputDelay": 1.5,
+        "processingTime": 0.3,
+        "presentationDelay": 22.2
+      },
+      {
+        "interactionId": 4219,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 1263.1,
         "inputDelay": 1.5,
         "processingTime": 0.4,
-        "presentationDelay": 30.1
+        "presentationDelay": 22.1
       },
       {
-        "interactionId": 10223,
+        "interactionId": 4226,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 12628,
-        "inputDelay": 1,
-        "processingTime": 0.5,
-        "presentationDelay": 22.5
-      },
-      {
-        "interactionId": 10230,
-        "name": "pointerdown",
-        "duration": 32,
-        "startTime": 12894.2,
+        "startTime": 1463.2,
         "inputDelay": 1.3,
-        "processingTime": 0.6,
-        "presentationDelay": 30.1
+        "processingTime": 0.1,
+        "presentationDelay": 22.6
       },
       {
-        "interactionId": 10237,
+        "interactionId": 4233,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 24,
-        "startTime": 13060.9,
+        "startTime": 1649.2,
         "inputDelay": 1.2,
         "processingTime": 0.3,
         "presentationDelay": 22.5
       },
       {
-        "interactionId": 10244,
+        "interactionId": 4240,
+        "type": "switch",
         "name": "pointerdown",
         "duration": 32,
-        "startTime": 13294.5,
+        "startTime": 1862.9,
+        "inputDelay": 1.7,
+        "processingTime": 0.4,
+        "presentationDelay": 29.9
+      },
+      {
+        "interactionId": 4247,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 2062.5,
+        "inputDelay": 1.3,
+        "processingTime": 0.3,
+        "presentationDelay": 22.4
+      },
+      {
+        "interactionId": 4254,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 2283.2,
+        "inputDelay": 0.8,
+        "processingTime": 0.4,
+        "presentationDelay": 22.8
+      },
+      {
+        "interactionId": 4261,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 2548.9,
+        "inputDelay": 1.3,
+        "processingTime": 0.4,
+        "presentationDelay": 22.3
+      },
+      {
+        "interactionId": 4268,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 2834,
+        "inputDelay": 1.1,
+        "processingTime": 0.1,
+        "presentationDelay": 30.8
+      },
+      {
+        "interactionId": 4275,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 3099.4,
+        "inputDelay": 1.2,
+        "processingTime": 0.5,
+        "presentationDelay": 30.3
+      },
+      {
+        "interactionId": 4282,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 3382.5,
+        "inputDelay": 3.6,
+        "processingTime": 0.2,
+        "presentationDelay": 20.2
+      },
+      {
+        "interactionId": 4289,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 3633.4,
         "inputDelay": 1,
-        "processingTime": 1,
+        "processingTime": 0.3,
+        "presentationDelay": 22.7
+      },
+      {
+        "interactionId": 4296,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 3896.9,
+        "inputDelay": 1.8,
+        "processingTime": 0.2,
+        "presentationDelay": 22
+      },
+      {
+        "interactionId": 4303,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 4133,
+        "inputDelay": 1.2,
+        "processingTime": 0.3,
+        "presentationDelay": 22.5
+      },
+      {
+        "interactionId": 4310,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 4345.9,
+        "inputDelay": 1,
+        "processingTime": 0.6,
+        "presentationDelay": 22.4
+      },
+      {
+        "interactionId": 4317,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 4550.6,
+        "inputDelay": 1.3,
+        "processingTime": 0.2,
+        "presentationDelay": 22.5
+      },
+      {
+        "interactionId": 4324,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 4763,
+        "inputDelay": 1.5,
+        "processingTime": 0.5,
+        "presentationDelay": 22
+      },
+      {
+        "interactionId": 4331,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 4947,
+        "inputDelay": 1.1,
+        "processingTime": 0.2,
+        "presentationDelay": 22.7
+      },
+      {
+        "interactionId": 4338,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 5147,
+        "inputDelay": 1.1,
+        "processingTime": 0.3,
+        "presentationDelay": 22.6
+      },
+      {
+        "interactionId": 4345,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 5346.4,
+        "inputDelay": 0.4,
+        "processingTime": 0.1,
+        "presentationDelay": 23.5
+      },
+      {
+        "interactionId": 4352,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 5583.1,
+        "inputDelay": 1,
+        "processingTime": 0.3,
+        "presentationDelay": 22.7
+      },
+      {
+        "interactionId": 4359,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 5762.8,
+        "inputDelay": 0.9,
+        "processingTime": 0.2,
+        "presentationDelay": 22.9
+      },
+      {
+        "interactionId": 4366,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 5949.8,
+        "inputDelay": 1,
+        "processingTime": 0.4,
+        "presentationDelay": 22.6
+      },
+      {
+        "interactionId": 4373,
+        "type": "switch",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 6149.3,
+        "inputDelay": 1,
+        "processingTime": 0.4,
+        "presentationDelay": 22.6
+      },
+      {
+        "interactionId": 4380,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 6345,
+        "inputDelay": 1,
+        "processingTime": 0.5,
+        "presentationDelay": 22.5
+      },
+      {
+        "interactionId": 4387,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 6512.6,
+        "inputDelay": 0.9,
+        "processingTime": 0.2,
+        "presentationDelay": 22.9
+      },
+      {
+        "interactionId": 4394,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 6695.7,
+        "inputDelay": 1.4,
+        "processingTime": 0.1,
+        "presentationDelay": 22.5
+      },
+      {
+        "interactionId": 4401,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 6880.6,
+        "inputDelay": 0.8,
+        "processingTime": 0.2,
+        "presentationDelay": 23
+      },
+      {
+        "interactionId": 4408,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 16,
+        "startTime": 7066.3,
+        "inputDelay": 0.4,
+        "processingTime": 0.4,
+        "presentationDelay": 15.2
+      },
+      {
+        "interactionId": 4415,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 16,
+        "startTime": 7267.8,
+        "inputDelay": 3.4,
+        "processingTime": 0.4,
+        "presentationDelay": 12.2
+      },
+      {
+        "interactionId": 4422,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 7466.4,
+        "inputDelay": 0.7,
+        "processingTime": 0.4,
+        "presentationDelay": 22.9
+      },
+      {
+        "interactionId": 4429,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 7680.8,
+        "inputDelay": 2.6,
+        "processingTime": 0.3,
+        "presentationDelay": 29.1
+      },
+      {
+        "interactionId": 4436,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 7895.9,
+        "inputDelay": 0.6,
+        "processingTime": 0.6,
+        "presentationDelay": 30.8
+      },
+      {
+        "interactionId": 4443,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 8062.5,
+        "inputDelay": 0.4,
+        "processingTime": 0.5,
+        "presentationDelay": 23.1
+      },
+      {
+        "interactionId": 4450,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 8265.7,
+        "inputDelay": 0.6,
+        "processingTime": 0.4,
+        "presentationDelay": 23
+      },
+      {
+        "interactionId": 4457,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 8445.7,
+        "inputDelay": 0.7,
+        "processingTime": 0.2,
+        "presentationDelay": 23.1
+      },
+      {
+        "interactionId": 4464,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 16,
+        "startTime": 8617.4,
+        "inputDelay": 0.8,
+        "processingTime": 0.3,
+        "presentationDelay": 14.9
+      },
+      {
+        "interactionId": 4471,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 8768.5,
+        "inputDelay": 0.7,
+        "processingTime": 0.2,
+        "presentationDelay": 23.1
+      },
+      {
+        "interactionId": 4478,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 16,
+        "startTime": 8966.1,
+        "inputDelay": 0.8,
+        "processingTime": 0.4,
+        "presentationDelay": 14.8
+      },
+      {
+        "interactionId": 4485,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 16,
+        "startTime": 9147.5,
+        "inputDelay": 0.9,
+        "processingTime": 0.1,
+        "presentationDelay": 15
+      },
+      {
+        "interactionId": 4492,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 9351.2,
+        "inputDelay": 0.8,
+        "processingTime": 0.3,
+        "presentationDelay": 22.9
+      },
+      {
+        "interactionId": 4499,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 9546.2,
+        "inputDelay": 0.6,
+        "processingTime": 0.6,
+        "presentationDelay": 22.8
+      },
+      {
+        "interactionId": 4506,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 9749.1,
+        "inputDelay": 0.6,
+        "processingTime": 0.5,
+        "presentationDelay": 22.9
+      },
+      {
+        "interactionId": 4513,
+        "type": "checkbox",
+        "name": "pointerdown",
+        "duration": 16,
+        "startTime": 9931.4,
+        "inputDelay": 1.1,
+        "processingTime": 0.2,
+        "presentationDelay": 14.7
+      },
+      {
+        "interactionId": 4520,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 10116.5,
+        "inputDelay": 1.3,
+        "processingTime": 0.1,
+        "presentationDelay": 22.6
+      },
+      {
+        "interactionId": 4527,
+        "type": "escape",
+        "name": "keydown",
+        "duration": 24,
+        "startTime": 10243.7,
+        "inputDelay": 0.2,
+        "processingTime": 0.8,
+        "presentationDelay": 23
+      },
+      {
+        "interactionId": 4534,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 10478.3,
+        "inputDelay": 0.5,
+        "processingTime": 0.2,
+        "presentationDelay": 23.3
+      },
+      {
+        "interactionId": 4541,
+        "type": "escape",
+        "name": "keydown",
+        "duration": 48,
+        "startTime": 10612.1,
+        "inputDelay": 17.9,
+        "processingTime": 0.1,
         "presentationDelay": 30
+      },
+      {
+        "interactionId": 4548,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 10866.1,
+        "inputDelay": 3.1,
+        "processingTime": 0.2,
+        "presentationDelay": 28.7
+      },
+      {
+        "interactionId": 4555,
+        "type": "escape",
+        "name": "keydown",
+        "duration": 32,
+        "startTime": 11017.3,
+        "inputDelay": 0.4,
+        "processingTime": 0.2,
+        "presentationDelay": 31.4
+      },
+      {
+        "interactionId": 4562,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 11280,
+        "inputDelay": 0.1,
+        "processingTime": 0.1,
+        "presentationDelay": 23.8
+      },
+      {
+        "interactionId": 4569,
+        "type": "escape",
+        "name": "keydown",
+        "duration": 32,
+        "startTime": 11410.4,
+        "inputDelay": 11.5,
+        "processingTime": 0.5,
+        "presentationDelay": 20
+      },
+      {
+        "interactionId": 4576,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 11614.6,
+        "inputDelay": 1.1,
+        "processingTime": 0.3,
+        "presentationDelay": 22.6
+      },
+      {
+        "interactionId": 4583,
+        "type": "escape",
+        "name": "keydown",
+        "duration": 16,
+        "startTime": 11722.9,
+        "inputDelay": 0.2,
+        "processingTime": 0.4,
+        "presentationDelay": 15.4
+      },
+      {
+        "interactionId": 4590,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 11898.3,
+        "inputDelay": 1.2,
+        "processingTime": 0.2,
+        "presentationDelay": 22.6
+      },
+      {
+        "interactionId": 4597,
+        "type": "outside",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 12027.7,
+        "inputDelay": 8.3,
+        "processingTime": 0.6,
+        "presentationDelay": 23.1
+      },
+      {
+        "interactionId": 4604,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 24,
+        "startTime": 12264,
+        "inputDelay": 0.9,
+        "processingTime": 0.4,
+        "presentationDelay": 22.7
+      },
+      {
+        "interactionId": 4611,
+        "type": "outside",
+        "name": "pointerdown",
+        "duration": 16,
+        "startTime": 12372.4,
+        "inputDelay": 1.2,
+        "processingTime": 0.4,
+        "presentationDelay": 14.4
+      },
+      {
+        "interactionId": 4618,
+        "type": "open",
+        "name": "pointerdown",
+        "duration": 32,
+        "startTime": 12615.5,
+        "inputDelay": 0.8,
+        "processingTime": 0.4,
+        "presentationDelay": 30.8
       }
     ]
   },
-  "deltaP95Ms": 8
+  "deltaP95Ms": 8,
+  "aaDeltaP95Ms": 0
 }

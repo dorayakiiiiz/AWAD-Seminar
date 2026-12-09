@@ -27,23 +27,26 @@ export function createComponentData(count = 200) {
 }
 
 export function renderComponentsHtml(mode, count = 200) {
-  if (mode !== 'baseline' && mode !== 'change') {
+  if (!['baseline', 'change', 'change-nosq', 'change-noanchor'].includes(mode)) {
     throw new Error(`Unsupported mode: ${mode}`);
   }
 
   const items = createComponentData(count);
+  // Ablation probes share the native-popover markup of 'change'; 'change-noanchor' drops the anchor wiring.
+  const isNative = mode.startsWith('change');
+  const useAnchor = mode !== 'change-noanchor';
 
   return items
     .map((item) => {
       const panelId = `popover-${item.id}`;
       const triggerAttrs =
-        mode === 'change'
-          ? `type="button" class="card-trigger" popovertarget="${panelId}" style="anchor-name: --anchor-${item.id};"`
+        isNative
+          ? `type="button" class="card-trigger" popovertarget="${panelId}"${useAnchor ? ` style="anchor-name: --anchor-${item.id};"` : ''}`
           : `type="button" class="card-trigger" aria-expanded="false" aria-controls="${panelId}"`;
 
       const panelAttrs =
-        mode === 'change'
-          ? `id="${panelId}" class="card-popover" popover="auto" style="position-anchor: --anchor-${item.id};"`
+        isNative
+          ? `id="${panelId}" class="card-popover" popover="auto"${useAnchor ? ` style="position-anchor: --anchor-${item.id};"` : ''}`
           : `id="${panelId}" class="card-popover" role="dialog" hidden`;
 
       return `

@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-07T10:17:34.938Z",
+  "measuredAt": "2026-12-09T13:30:31.782Z",
   "unitDefinitions": {
     "KB": "1 KB = 1000 bytes (decimal kB, matching Vite build output and Chrome DevTools Network)",
     "KiB": "1 KiB = 1024 bytes (binary KiB)",

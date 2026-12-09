@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>AWAD Seminar D2 — CSS thay JavaScript</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; }
+  .slide { width: 1280px; height: 720px; padding: 48px 64px; page-break-after: always; position: relative; overflow: hidden; background: #fff; }
+  .slide:last-child { page-break-after: auto; }
+  h1 { font-size: 44px; margin: 0 0 18px; line-height: 1.15; }
+  h2 { font-size: 34px; margin: 0 0 22px; color: #0b3d91; }
+  h3 { font-size: 22px; margin: 0 0 8px; }
+  p, li { font-size: 24px; line-height: 1.4; margin: 6px 0; }
+  ul { margin: 6px 0 0 24px; padding: 0; }
+  .muted { color: #475569; font-size: 20px; }
+  .title { background: #0f172a; color: #fff; display: flex; flex-direction: column; justify-content: center; }
+  .title h1 { font-size: 52px; }
+  .title p { color: #cbd5e1; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .card { border: 2px solid #e2e8f0; border-radius: 14px; padding: 18px 22px; background: #f8fafc; }
+  .big { font-size: 64px; font-weight: 700; line-height: 1; }
+  .ok { color: #047857; } .bad { color: #b91c1c; } .blue { color: #1d4ed8; }
+  table { border-collapse: collapse; width: 100%; font-size: 22px; }
+  th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: center; }
+  th { background: #e0e7ff; }
+  td:first-child, th:first-child { text-align: left; }
+  code { background: #eef2ff; padding: 1px 6px; border-radius: 5px; font-size: 0.9em; }
+  .foot { position: absolute; left: 64px; bottom: 22px; font-size: 16px; color: #64748b; }
+  img { width: 100%; border-radius: 8px; border: 1px solid #cbd5e1; }
+  .warn { background: #fef3c7; border-color: #f59e0b; }
+  .bar { height: 26px; border-radius: 6px; margin: 4px 0 10px; color: #fff; font-size: 18px; padding-left: 10px; line-height: 26px; }
+</style>
+</head>
+<body>
+
+<section class="slide title">
+  <p>CSC13114 · Seminar AWAD (D2) · CQ2023/3</p>
+  <h1>CSS thay thế JavaScript:<br />Popover API, Anchor Positioning và Container Style Queries</h1>
+  <p>Giảm được bao nhiêu JS? INP có thay đổi không? Mất bao nhiêu độ phủ trình duyệt?</p>
+  <p>Nhóm 23120197-23120199-23120228 · Trà Văn Sỹ · Huỳnh Đức Thịnh · Lê Trung Thành Đạt</p>
+  <p>github.com/dorayakiiiiz/AWAD-Seminar</p>
+</section>
+
+<section class="slide">
+  <h2>1. Câu hỏi nghiên cứu</h2>
+  <div class="card"><p>Thay logic định vị và trạng thái UI bằng JS (<b>Floating UI</b> + event listeners) bằng CSS thuần (<b>Popover API</b>, <b>Anchor Positioning</b>, <b>Container Style Queries</b>) trên <b>200</b> component có giảm được:</p>
+  <ul><li>kích thước JS phát hành (<b>KB</b>)?</li><li>p95 Interaction to Next Paint (<b>ms</b>)?</li></ul>
+  <p>và phải hy sinh bao nhiêu <b>% độ phủ trình duyệt</b>?</p></div>
+  <p class="muted" style="margin-top:22px">Trả lời bằng một lệnh chạy lại được: <code>npm run measure</code> → số liệu + log gốc trong <code>results/</code>.</p>
+  <div class="foot">Slide 2</div>
+</section>
+
+<section class="slide">
+  <h2>2. Thiết lập: cùng 200 thẻ, chỉ đổi cơ chế UI</h2>
+  <div class="grid2">
+    <div>
+      <table>
+        <tr><th></th><th>Baseline</th><th>Change</th></tr>
+        <tr><td>Toggle / dismiss</td><td>JS listeners</td><td>Popover API</td></tr>
+        <tr><td>Định vị</td><td>Floating UI 1.8.0</td><td>Anchor Positioning</td></tr>
+        <tr><td>State styling</td><td>classList</td><td><code>:has()</code> + style query</td></tr>
+      </table>
+      <p class="muted">Giữ cố định: máy, Vite 6.4.6, 200 card, <code>base.css</code>, viewport 1440×900, 60 tương tác, CPU 4×, tắt cache.</p>
+      <p class="muted"><b>Khác biệt kéo theo:</b> Top Layer (Change) vs <code>position: fixed</code> (Baseline); lệch ngang <b>12 px</b> do <code>shift(12)</code>.</p>
+    </div>
+    <div class="grid2" style="gap:12px">
+      <div><h3>Baseline</h3><img src="../results/screenshots/baseline-card200.png" /></div>
+      <div><h3>Change</h3><img src="../results/screenshots/change-card200.png" /></div>
+    </div>
+  </div>
+  <div class="foot">Slide 3 · ảnh: results/screenshots (npm run parity)</div>
+</section>
+
+<section class="slide">
+  <h2>3. Phương pháp đo: chống nhiễu, có đối chứng A/A</h2>
+  <ul>
+    <li><b>12 runs</b>, mỗi run đo 3 biến thể xoay vòng: <b>Baseline</b>, <b>Change</b>, <b>Baseline copy (A/A)</b></li>
+    <li>Mỗi lượt: <code>BrowserContext</code> mới, cache tắt, CPU throttle <b>4×</b>, 60 tương tác (mở, chuyển, checkbox, Esc, click ngoài)</li>
+    <li>INP theo W3C Event Timing API; tổng <b>720</b> tương tác/biến thể</li>
+    <li>Khoảng tin cậy 95%: cluster bootstrap theo run (5000 lần, seed cố định)</li>
+    <li>A/A = đo lại chính Baseline → chênh lệch của A/A là <b>nhiễu thuần</b></li>
+    <li><code>npm run measure:replay</code> tính lại mọi số từ <code>results/run-*.json</code> không cần trình duyệt</li>
+  </ul>
+  <p class="muted">Máy: i5-12500H, 16 luồng, 15.73 GB · Windows 10.0.26300 · Node v25.0.0 · Chromium 159.0.8154.6 · Playwright 1.65.2</p>
+  <div class="foot">Slide 4</div>
+</section>
+
+<section class="slide">
+  <h2>4. Kết quả kích thước: bỏ hoàn toàn JS</h2>
+  <div class="grid2">
+    <div class="card"><h3>JS gzip</h3><div class="big ok">−7.21 KB</div><p>7.21 → 0.00 KB (−100%) · raw 17.89 → 0.00 KB</p></div>
+    <div class="card"><h3>Tổng HTML+CSS+JS (gzip)</h3><div class="big ok">−25.26%</div><p>23.00 → 17.19 KB (−5.81 KB)</p></div>
+  </div>
+  <table style="margin-top:24px">
+    <tr><th>Gzip</th><th>Baseline</th><th>Change</th><th>Chênh</th></tr>
+    <tr><td>JavaScript</td><td>7.21 KB</td><td>0.00 KB</td><td>−7.21 KB</td></tr>
+    <tr><td>CSS</td><td>1.30 KB</td><td>1.41 KB</td><td>+0.10 KB</td></tr>
+    <tr><td>HTML (200 thẻ)</td><td>14.48 KB</td><td>15.78 KB</td><td>+1.30 KB</td></tr>
+  </table>
+  <div class="foot">Slide 5 · results/bundle-size.json (tất định)</div>
+</section>
+
+<section class="slide">
+  <h2>5. Kết quả INP: không cải thiện</h2>
+  <table>
+    <tr><th>INP (ms, bước lượng tử 8 ms)</th><th>Baseline</th><th>Change</th><th>A/A (nhiễu)</th></tr>
+    <tr><td>p95 theo từng run: median (min–max)</td><td>32 (32–40)</td><td>32 (32–40)</td><td>32 (32–40)</td></tr>
+    <tr><td>p95 gộp 720 tương tác [CI 95%]</td><td>32 [32, 32]</td><td>40 [32, 40]</td><td>32 [32, 32]</td></tr>
+    <tr><td>INP trung bình</td><td>25.43</td><td>26.62</td><td>25.50</td></tr>
+    <tr><td>p95 Presentation Delay</td><td>31.0</td><td>31.05</td><td>30.85</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:22px">
+    <div class="card"><h3>p95: không khác biệt</h3><p>Chênh gộp 8 ms = 1 bước lượng tử; CI [0, 8] chứa 0.</p></div>
+    <div class="card"><h3>Trung bình: Change +1.19 ms</h3><p>CI [+0.63, +1.71]; A/A chỉ +0.07 [−0.32, +0.47]. ≈ 4.7%, rất nhỏ so với ngưỡng 200 ms.</p></div>
+  </div>
+  <div class="foot">Slide 6 · results/summary.json</div>
+</section>
+
+<section class="slide">
+  <h2>6. Theo loại thao tác: chỉ "chuyển popover" chậm hơn rõ</h2>
+  <table>
+    <tr><th>Thao tác</th><th>n / biến thể</th><th>Baseline mean</th><th>Change mean</th><th>Change − Baseline [CI 95%]</th></tr>
+    <tr><td>open</td><td>108</td><td>30.89</td><td>29.93</td><td>−0.96 [−2.07, 0]</td></tr>
+    <tr><td><b>switch</b></td><td>288</td><td>25.39</td><td>27.81</td><td class="bad"><b>+2.42 [+1.69, +3.19]</b></td></tr>
+    <tr><td>checkbox</td><td>240</td><td>22.57</td><td>23.10</td><td>+0.53 [0, +1.10]</td></tr>
+    <tr><td>escape</td><td>60</td><td>27.87</td><td>30.00</td><td>+2.13 [−0.53, +5.07]</td></tr>
+    <tr><td>outside</td><td>24</td><td>24.00</td><td>24.33</td><td>+0.33 [−2.33, +3.00]</td></tr>
+  </table>
+  <p class="muted" style="margin-top:18px">Giả thuyết cũ "Top Layer / :has() / style queries làm Presentation Delay tăng" <b>không được dữ liệu ủng hộ</b> (31.0 vs 31.05 ms). Nguyên nhân thật: xem ablation ở slide sau.</p>
+  <div class="foot">Slide 7 · ms</div>
+</section>
+
+<section class="slide">
+  <h2 style="font-size:30px;margin-bottom:14px">7. Ablation: Anchor Positioning làm tăng INP, không phải Style Queries</h2>
+  <table style="font-size:19px">
+    <tr><th>Biến thể (12 runs × 60)</th><th>p95/run: median (min–max)</th><th>INP trung bình</th><th>Trung bình, thao tác switch</th></tr>
+    <tr><td>Baseline (Floating UI + JS)</td><td>32 (32–40)</td><td>25.83</td><td>25.94</td></tr>
+    <tr><td>Change (đủ 3 tính năng)</td><td>32 (32–40)</td><td>26.78</td><td>27.53</td></tr>
+    <tr><td>noSQ (bỏ Style Queries)</td><td>36 (32–40)</td><td>26.56</td><td>27.31</td></tr>
+    <tr><td>noAnchor (bỏ Anchor Positioning)</td><td>32 (32–40)</td><td>24.66</td><td>24.56</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card"><h3>Style Queries</h3><p>Change − noSQ = <b>+0.22 ms</b> [−0.10, +0.54] → <b>không có ý nghĩa</b></p></div>
+    <div class="card"><h3 class="bad">Anchor Positioning</h3><p>Change − noAnchor = <b>+2.12 ms</b> [+1.77, +2.53] (switch: +2.97 [+2.44, +3.56])</p></div>
+  </div>
+  <p class="muted" style="margin-top:14px">noAnchor chỉ là phép thăm dò chi phí (panel ghim góc, không tương đương hành vi). Mọi chênh lệch &lt; 1 bước lượng tử 8 ms và &lt;&lt; 200 ms.</p>
+  <div class="foot">Slide 8 · results/ablation/summary.json</div>
+</section>
+
+<section class="slide">
+  <h2>8. Độ phủ trình duyệt bị đánh đổi: ≈ 12%</h2>
+  <table>
+    <tr><th>Tính năng</th><th>Global usage</th><th>Chrome / Edge</th><th>Safari / iOS</th><th>Firefox</th></tr>
+    <tr><td>Popover API</td><td>≈ 93.95%</td><td>114+</td><td>17.0+</td><td>125+</td></tr>
+    <tr><td>Container Style Queries</td><td>≈ 93.30%</td><td>111+</td><td>18.0+</td><td>151+</td></tr>
+    <tr><td>CSS Anchor Positioning</td><td>≈ 87.95%</td><td>125+ (position-area: 129+)</td><td><b>26.0+</b></td><td><b>147+</b></td></tr>
+  </table>
+  <p style="margin-top:20px">Cả 3 engine đều đã bật mặc định. Giao tập của <code>change.css</code>: Chrome/Edge 129+, Safari/iOS 26+, Firefox 151+ → <b>≈ 87.8%</b> người dùng, mất <b>≈ 12.2%</b> (chủ yếu Safari/iOS &lt; 26).</p>
+  <div class="foot">Slide 9 · phiên bản: MDN browser-compat-data, release notes · % người dùng: Can I use · đọc 2026-12-09</div>
+</section>
+
+<section class="slide">
+  <h2>9. Khuyến nghị và giới hạn</h2>
+  <div class="grid2">
+    <div class="card"><h3 class="ok">NÊN dùng CSS thuần</h3><ul><li>Nhắm Chrome/Edge 129+, Safari 26+, Firefox 151+, app nội bộ/Electron</li><li>Popover/menu 1 tầng, muốn bỏ 7.21 KB JS</li></ul></div>
+    <div class="card"><h3 class="bad">KHÔNG nên dùng khi</h3><ul><li>Cần Safari/iOS &lt; 26, Firefox &lt; 151 mà không muốn polyfill</li><li>Cần arrow, size, virtual element, shift giữ mép</li><li>Mục tiêu chỉ là giảm INP (không giảm; Anchor Positioning +2.1 ms)</li></ul></div>
+  </div>
+  <p class="muted" style="margin-top:16px"><b>Giới hạn:</b> 1 máy Windows, Chromium headless, chưa đo WebKit/Gecko/thiết bị thật · INP lượng tử 8 ms · kết quả nhạy với tải nền · ablation chưa tách Popover/:has() · 200 card đồng nhất.</p>
+  <div class="foot">Slide 10</div>
+</section>
+
+<section class="slide">
+  <h2>10. Đính chính so với video đã quay và nguồn</h2>
+  <div class="card warn"><p><b>Video thuyết trình quay trước khi nhóm kiểm chứng lại.</b> Các điểm sau đã được sửa trong REPORT.md và slide này:</p>
+  <ul>
+    <li>Anchor Positioning: <b>Safari 26.0+</b> (không phải 18+); <b>Firefox 147+ đã bật mặc định</b> (không cần flag)</li>
+    <li>p95 INP: <b>không khác biệt có ý nghĩa</b> (không phải "+25%"); số đo mới 12 runs + A/A + bootstrap</li>
+    <li>Giả thuyết nguyên nhân Presentation Delay: <b>không được ủng hộ</b>; ablation chỉ ra <b>Anchor Positioning</b> (+2.1 ms), không phải Style Queries</li>
+  </ul></div>
+  <p class="muted" style="margin-top:14px">Nguồn (đọc 2026-12-09): MDN + mdn/browser-compat-data · Firefox release notes 125.0.1/147.0/151.0 · Safari 26.0 Release Notes · Chrome for Developers · W3C Event Timing · GitHub releases (@floating-ui/dom 1.8.0, Vite 6.4.6, Playwright 1.65.2) · Can I use (% người dùng)</p>
+  <div class="foot">Slide 11</div>
+</section>
+
+</body>
+</html>
