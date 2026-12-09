@@ -9,11 +9,18 @@
     "dev:change": "vite --config vite.change.config.js --port 4174",
     "build:baseline": "vite build --config vite.baseline.config.js",
     "build:change": "vite build --config vite.change.config.js",
+    "build:change-nosq": "vite build --config vite.change-nosq.config.js",
+    "build:change-noanchor": "vite build --config vite.change-noanchor.config.js",
+    "build:ablation": "npm run build:change-nosq && npm run build:change-noanchor",
     "build": "npm run build:baseline && npm run build:change",
     "preview:baseline": "vite preview --config vite.baseline.config.js --port 4173",
     "preview:change": "vite preview --config vite.change.config.js --port 4174",
     "measure:bundle": "node scripts/measure-bundle.js",
-    "measure": "node scripts/measure.js"
+    "measure": "node scripts/measure.js",
+    "measure:replay": "node scripts/measure.js --replay",
+    "measure:ablation": "node scripts/measure-ablation.js",
+    "parity": "node scripts/screenshot-parity.js",
+    "slides": "node scripts/build-slides.js"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.7.0"

@@ -14,7 +14,7 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon',
 };
 
-function startStaticServer(rootDir) {
+export function startStaticServer(rootDir) {
   return new Promise((resolvePromise, rejectPromise) => {
     const server = createServer((req, res) => {
       const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
@@ -101,13 +101,20 @@ const PHASE_C_OUTSIDE_CARDS = [30, 170];
 
 async function runInteractionWorkload(page) {
   let scriptedInteractions = 0;
+  // Tag every scripted interaction with a type so INP can be broken down per kind of interaction.
+  // Types: open (popover opens from closed), switch (popover opens while another is open),
+  // checkbox (Flag Priority), escape (Esc light-dismiss), outside (click-outside light-dismiss).
+  const tag = (type) => page.evaluate((t) => window.__setType(t), type);
+  let popoverIsOpen = false;
 
   // Phase A (25 interactions): Open & switch between popovers across all 200 components
   for (const id of PHASE_A_CARDS) {
     const trigger = page.locator(`[data-testid="trigger-${id}"]`);
     await trigger.scrollIntoViewIfNeeded();
     await page.waitForTimeout(25);
+    await tag(popoverIsOpen ? 'switch' : 'open');
     await trigger.click();
+    popoverIsOpen = true;
     scriptedInteractions += 1;
     if (id === PHASE_A_CARDS[0] || id === PHASE_A_CARDS[PHASE_A_CARDS.length - 1]) {
       const isVisible = await page.locator(`[data-testid="panel-${id}"]`).isVisible();
@@ -123,7 +130,9 @@ async function runInteractionWorkload(page) {
     const checkbox = page.locator(`[data-testid="priority-${id}"]`);
     await checkbox.scrollIntoViewIfNeeded();
     await page.waitForTimeout(20);
+    await tag('checkbox');
     await checkbox.click();
+    popoverIsOpen = false; // a click outside the open popover also light-dismisses it
     scriptedInteractions += 1;
     await page.waitForTimeout(20);
   }
@@ -132,6 +141,7 @@ async function runInteractionWorkload(page) {
     const checkbox = page.locator(`[data-testid="priority-${id}"]`);
     await checkbox.scrollIntoViewIfNeeded();
     await page.waitForTimeout(20);
+    await tag('checkbox');
     await checkbox.click();
     scriptedInteractions += 1;
     await page.waitForTimeout(20);
@@ -142,7 +152,9 @@ async function runInteractionWorkload(page) {
     const trigger = page.locator(`[data-testid="trigger-${id}"]`);
     await trigger.scrollIntoViewIfNeeded();
     await page.waitForTimeout(20);
+    await tag(popoverIsOpen ? 'switch' : 'open');
     await trigger.click();
+    popoverIsOpen = true;
     scriptedInteractions += 1;
     await page.waitForTimeout(25);
 
@@ -150,7 +162,9 @@ async function runInteractionWorkload(page) {
     await page.mouse.wheel(0, 60);
     await page.waitForTimeout(20);
 
+    await tag('escape');
     await page.keyboard.press('Escape');
+    popoverIsOpen = false;
     scriptedInteractions += 1;
     if (id === PHASE_C_ESC_CARDS[0]) {
       const stillVisible = await page.locator(`[data-testid="panel-${id}"]`).isVisible();
@@ -165,11 +179,15 @@ async function runInteractionWorkload(page) {
     const trigger = page.locator(`[data-testid="trigger-${id}"]`);
     await trigger.scrollIntoViewIfNeeded();
     await page.waitForTimeout(20);
+    await tag(popoverIsOpen ? 'switch' : 'open');
     await trigger.click();
+    popoverIsOpen = true;
     scriptedInteractions += 1;
     await page.waitForTimeout(25);
 
+    await tag('outside');
     await page.locator('.app-header h1').click();
+    popoverIsOpen = false;
     scriptedInteractions += 1;
     await page.waitForTimeout(25);
   }
@@ -178,6 +196,7 @@ async function runInteractionWorkload(page) {
   const finalTrigger = page.locator('[data-testid="trigger-100"]');
   await finalTrigger.scrollIntoViewIfNeeded();
   await page.waitForTimeout(20);
+  await tag(popoverIsOpen ? 'switch' : 'open');
   await finalTrigger.click();
   scriptedInteractions += 1;
 
@@ -212,6 +231,16 @@ async function measureSingleVariant(browser, variantName, baseUrl, cpuThrottleRa
   await page.addInitScript(() => {
     window.__inpRecords = new Map();
     window.__initialInteractionCount = 0;
+    window.__typeTimeline = [];
+    window.__setType = (type) => {
+      window.__typeTimeline.push({ t: performance.now(), type });
+    };
+    const typeAt = (startTime) => {
+      for (let i = window.__typeTimeline.length - 1; i >= 0; i -= 1) {
+        if (window.__typeTimeline[i].t <= startTime) return window.__typeTimeline[i].type;
+      }
+      return 'unknown';
+    };
 
     const recordEntry = (entry) => {
       if (!entry.interactionId || entry.interactionId === 0) return;
@@ -227,6 +256,7 @@ async function measureSingleVariant(browser, variantName, baseUrl, cpuThrottleRa
       if (!existing || entry.duration > existing.duration) {
         window.__inpRecords.set(entry.interactionId, {
           interactionId: entry.interactionId,
+          type: typeAt(entry.startTime),
           name: entry.name,
           duration: entry.duration,
           startTime: Number(entry.startTime.toFixed(2)),
@@ -342,43 +372,60 @@ async function measureSingleVariant(browser, variantName, baseUrl, cpuThrottleRa
   };
 }
 
-export async function measureInpRuns({ runs = 5, cpuThrottleRate = 4, onRunComplete } = {}) {
-  const baselineDist = join(ROOT_DIR, 'dist', 'baseline');
-  const changeDist = join(ROOT_DIR, 'dist', 'change');
+// 'aa' re-measures the BASELINE build a second time (A/A control). Any difference between
+// 'aa' and 'baseline' is pure measurement noise, so it is the noise floor for Change vs Baseline.
+export const DEFAULT_VARIANTS = [
+  { name: 'baseline', dist: 'baseline' },
+  { name: 'change', dist: 'change' },
+  { name: 'aa', dist: 'baseline' },
+];
 
-  if (!existsSync(baselineDist) || !existsSync(changeDist)) {
-    throw new Error('Missing dist/baseline or dist/change. Run bundle build first.');
+export async function measureInpRuns({
+  runs = 12,
+  cpuThrottleRate = 4,
+  variants = DEFAULT_VARIANTS,
+  onRunComplete,
+} = {}) {
+  const dists = [...new Set(variants.map((v) => v.dist))];
+  for (const d of dists) {
+    if (!existsSync(join(ROOT_DIR, 'dist', d))) {
+      throw new Error(`Missing dist/${d}. Run the build first.`);
+    }
   }
 
-  const baselineServer = await startStaticServer(baselineDist);
-  const changeServer = await startStaticServer(changeDist);
+  const servers = {};
+  for (const d of dists) servers[d] = await startStaticServer(join(ROOT_DIR, 'dist', d));
   const browser = await chromium.launch({ headless: true });
   const browserVersion = browser.version();
+  const names = variants.map((v) => v.name);
+  const distOf = Object.fromEntries(variants.map((v) => [v.name, v.dist]));
 
   const runLogs = [];
 
   try {
     // Unrecorded warm-up check of Playwright browser process (1 quick load each, discarded)
     // so run 1 does not pay cold Chromium binary startup jitter.
-    for (const url of [baselineServer.url, changeServer.url]) {
+    for (const d of dists) {
       const warmupCtx = await browser.newContext();
       const warmupPage = await warmupCtx.newPage();
-      await warmupPage.goto(url, { waitUntil: 'load' });
+      await warmupPage.goto(servers[d].url, { waitUntil: 'load' });
       await warmupCtx.close();
     }
 
     for (let i = 0; i < runs; i += 1) {
       const runNumber = i + 1;
-      const order = runNumber % 2 === 1 ? ['baseline', 'change'] : ['change', 'baseline'];
+      // Rotate the order each run (balanced when runs is a multiple of the variant count)
+      // to cancel position/thermal effects.
+      const shift = i % names.length;
+      const order = [...names.slice(shift), ...names.slice(0, shift)];
       const startedAt = new Date().toISOString();
-      const pairResults = {};
+      const results = {};
 
       for (const variant of order) {
-        const targetUrl = variant === 'baseline' ? baselineServer.url : changeServer.url;
-        pairResults[variant] = await measureSingleVariant(
+        results[variant] = await measureSingleVariant(
           browser,
           variant,
-          targetUrl,
+          servers[distOf[variant]].url,
           cpuThrottleRate
         );
       }
@@ -390,12 +437,14 @@ export async function measureInpRuns({ runs = 5, cpuThrottleRate = 4, onRunCompl
         executionOrder: order,
         cpuThrottleRate,
         chromiumVersion: browserVersion,
-        baseline: pairResults.baseline,
-        change: pairResults.change,
-        deltaP95Ms: Number(
-          (pairResults.change.p95InpMs - pairResults.baseline.p95InpMs).toFixed(2)
-        ),
+        ...results,
       };
+      if (results.baseline && results.change) {
+        runRecord.deltaP95Ms = Number((results.change.p95InpMs - results.baseline.p95InpMs).toFixed(2));
+      }
+      if (results.baseline && results.aa) {
+        runRecord.aaDeltaP95Ms = Number((results.aa.p95InpMs - results.baseline.p95InpMs).toFixed(2));
+      }
 
       runLogs.push(runRecord);
       if (onRunComplete) {
@@ -404,8 +453,7 @@ export async function measureInpRuns({ runs = 5, cpuThrottleRate = 4, onRunCompl
     }
   } finally {
     await browser.close();
-    await baselineServer.close();
-    await changeServer.close();
+    for (const d of dists) await servers[d].close();
   }
 
   return {
