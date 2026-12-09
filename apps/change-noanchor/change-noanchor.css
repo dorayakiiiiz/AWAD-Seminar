@@ -1,0 +1,60 @@
+/*
+ * Ablation probe B (cost probe, NOT behaviour-equivalent): identical to apps/change/change.css except the panel is
+ * NOT anchored: no anchor-name / position-anchor / position-area / position-try-fallbacks. The panel is pinned to a
+ * fixed corner with pointer-events: none so it never blocks the scripted clicks. It isolates the cost of Anchor Positioning.
+ */
+
+.service-card {
+  container-name: service-card;
+  --card-open: 0;
+  --card-priority: normal;
+}
+
+/* Native CSS Anchor Positioning for [popover] panels */
+.card-popover[popover] {
+  margin: 0;
+  inset: auto;
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  pointer-events: none;
+}
+
+/* Container state driven purely by native :popover-open and :checked */
+.service-card:has(.card-popover:popover-open) {
+  --card-open: 1;
+  border-color: var(--border-active);
+  box-shadow: 0 0 0 3px var(--accent-blue-soft);
+}
+
+.service-card:has(.priority-input:checked) {
+  --card-priority: high;
+  border-color: var(--border-priority);
+  background-color: #fff5f5;
+}
+
+/* Container Style Queries styling nested descendants without JS classes */
+@container service-card style(--card-open: 1) {
+  .card-trigger,
+  .card-trigger:hover {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: #ffffff;
+  }
+}
+
+@container service-card style(--card-priority: high) {
+  .status-badge {
+    background: var(--accent-red-soft);
+    color: var(--accent-red);
+  }
+
+  .card-popover {
+    border-color: var(--border-priority);
+  }
+
+  .popover-state-pill {
+    background: var(--accent-red-soft);
+    color: var(--accent-red);
+  }
+}
