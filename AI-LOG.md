@@ -58,12 +58,12 @@
 
 - **Thành viên thực hiện:** Lê Trung Thành Đạt (`23120228`) · **Công cụ AI:** Antigravity.
 - **Observed (Quan sát & Hạn chế phát hiện lại ở vòng kiểm chứng sau):**
-  1. **Xác định nút thắt của tổ hợp 3 tính năng nhưng chưa mở Release Notes gốc ở bản nháp đầu (`2026-12-07`):** Khi tổng hợp Browser Coverage cho tổ hợp `Popover API`, `CSS Container Style Queries` và `CSS Anchor Positioning`, nhóm xác định đúng rằng không thể lấy mức cao nhất (`~93.95%` của Popover API) mà bị giới hạn bởi **CSS Anchor Positioning** (`~87.95%` trên Can I Use). Tuy nhiên, ở bản thảo ngày `2026-12-07`, nhóm lại chấp nhận bảng tóm tắt phiên bản lỗi thời do trợ lý AI gợi ý (`Safari 18+`, `Firefox chưa bật mặc định / cần flag`) mà chưa mở trực tiếp Release Notes của Apple và Mozilla — sai sót này đã được phát hiện và sửa triệt để ở mục **`S04`**.
+  1. **Xác định nút thắt của tổ hợp 3 tính năng nhưng chưa mở Release Notes gốc ở bản nháp đầu (`2026-12-07`):** Khi tổng hợp Browser Coverage cho tổ hợp `Popover API`, `CSS Container Style Queries` và `CSS Anchor Positioning`, nhóm xác định đúng rằng không thể lấy mức cao nhất (`93.96%` của Popover API) mà bị giới hạn bởi **CSS Anchor Positioning** (`~87.95%` trên Can I Use). Tuy nhiên, ở bản thảo ngày `2026-12-07`, nhóm lại chấp nhận bảng tóm tắt phiên bản lỗi thời do trợ lý AI gợi ý (`Safari 18+`, `Firefox chưa bật mặc định / cần flag`) mà chưa mở trực tiếp Release Notes của Apple và Mozilla — sai sót này đã được phát hiện và sửa triệt để ở mục **`S04`**.
   2. **Đối chiếu 100% số liệu `REPORT.md` với `results/`:** Đảm bảo mọi con số về bundle size (`17.89 KB` raw / `7.21 KB` gzip JS, `-25.26%` tổng payload gzip) và INP (`32 ms` vs `40 ms` p95 median, `31.2 ms` vs `36.8 ms` presentation delay) khớp tuyệt đối với `results/bundle-size.json` và `results/summary.json`, không làm tròn lệch đơn vị `KB`/`KiB`.
 - **Changed (Quyết định chỉnh sửa ở PR #3):**
   - Viết bản đầu của `REPORT.md` (≤ 3 trang, dòng đầu tiên là link repo công khai) đối chiếu trực tiếp toàn bộ bảng số liệu với `results/bundle-size.json` và `results/summary.json`.
 - **Rejected (Phương án đã từ chối):**
-  - Từ chối lấy độ phủ của riêng Popover API (`~93.95%`) làm độ phủ chung cho toàn bộ giải pháp Native CSS.
+  - Từ chối lấy độ phủ của riêng Popover API (`93.96%`) làm độ phủ chung cho toàn bộ giải pháp Native CSS.
 
 ---
 
@@ -92,12 +92,12 @@
 - **Observed (Quan sát khi kiểm chứng độc lập):**
   1. **Chạy lại không tái lập được kết quả cũ:** chạy lại `node scripts/measure.js --no-write` (5 runs) lúc máy có tiến trình nền cho `p95 INP` Baseline `64 ms` và Change `56 ms`, đảo chiều so với log ban đầu (`32` và `40 ms`). Bundle size thì trùng khớp tuyệt đối. Kết luận *"Native CSS làm p95 INP chậm hơn 25%"* trong bản nháp đầu chỉ dựa trên đúng 1 bước lượng tử `8 ms` của Event Timing API và 5 runs, nên không đứng vững.
   2. **Benchmark thiếu đối chứng nhiễu:** bộ đo cũ so sánh Baseline với Change nhưng không biết hai lần đo *cùng một bản* chênh nhau bao nhiêu. Vì thế không phân biệt được "khác biệt thật" và "nhiễu".
-  3. **Lỗi giải thích của trợ lý AI:** AI viết rằng `p95 Presentation Delay` của Change tăng `+5.6 ms` do Top Layer, `:has()` và style queries trong Blink, mà không có thí nghiệm tách biến. Với bộ log mới (12 runs, máy rảnh), `p95 Presentation Delay` median của hai bản gần như bằng nhau (`31.0` vs `31.05 ms`), tức giả thuyết nguyên nhân này **không được dữ liệu ủng hộ**.
+  3. **Lỗi giải thích của trợ lý AI:** AI viết rằng `p95 Presentation Delay` của Change tăng `+5.6 ms` do Top Layer, `:has()` và style queries trong Blink, mà không có thí nghiệm tách biến. Với bộ log mới (12 runs, máy rảnh), `p95 Presentation Delay` median của hai bản gần như bằng nhau (`31.0` vs `31.05 ms` ở bản đo đầu; `30.95` vs `30.9 ms` ở bản đo cuối), tức giả thuyết nguyên nhân này **không được dữ liệu ủng hộ**.
 - **Changed (Quyết định chỉnh sửa & commit thực tế):**
   - Nâng cấp `scripts/measure-inp.js` + thêm `scripts/analyze.js` + `scripts/measure.js`: **12 runs** thứ tự xoay vòng, thêm biến thể **A/A** (đo lại chính Baseline), gom `720` tương tác/biến thể, **cluster bootstrap 95% CI** theo run (seed cố định), tách INP **theo loại thao tác**, và chế độ `npm run measure:replay` tính lại mọi thống kê từ `results/run-*.json` không cần trình duyệt (đã kiểm tra: tái tạo `summary.json` giống hệt).
-  - Đo lại chính thức trên máy rảnh. Kết quả: p95 INP **không khác biệt có ý nghĩa** (median từng run đều `32 ms`; chênh gộp `8 ms` có CI `[0, 8]`), INP trung bình Change cao hơn `+1.19 ms` [`+0.63, +1.71`] trong khi A/A chỉ `+0.07 ms` [`-0.32, +0.47`]; chênh rõ nhất ở thao tác *switch* (`+2.42 ms`). Viết lại `REPORT.md` §3.2, §5 và `README.md` theo đúng các con số này.
+  - Đo lại chính thức trên máy rảnh. Kết quả: p95 INP **không khác biệt có ý nghĩa** (median từng run đều `32 ms`; chênh gộp `8 ms` có CI `[0, 8]`), INP trung bình Change cao hơn (bản đo đầu `+1.19 ms` [`+0.63, +1.71`]; bản đo chính thức cuối cùng sau khi chỉnh baseline `+1.09 ms` [`+0.60, +1.52`]) trong khi A/A chỉ `+0.02 ms` [`-0.34, +0.37`]; chênh rõ nhất ở thao tác open/switch (`+1.26`, `+1.83 ms`). Viết lại `REPORT.md` §3.2, §5 và `README.md` theo đúng các con số này.
   - Làm ablation (xem `S06`) để truy nguyên nhân thay cho giả thuyết của AI.
-  - Thêm `scripts/screenshot-parity.js` (`npm run parity`) chứng minh hai bản hiển thị tương đương và đo ra khác biệt thật còn lại: lệch ngang `12 px` ở cột phải do `shift({padding:12})`.
+  - Thêm `scripts/screenshot-parity.js` (`npm run parity`) chứng minh hai bản hiển thị tương đương và đo ra khác biệt thật còn lại: lệch ngang `12 px` ở cột phải do `shift({padding:12})` (sau đó chỉnh `shift({padding:0})` nên lệch còn `0 px`, xem `S07`).
 - **Rejected (Phương án đã từ chối):**
   - Từ chối giữ cách diễn đạt phóng đại `"+25% INP regression"` dựa trên 1 bước lượng tử `8 ms`.
   - Từ chối giữ lời giải thích nhân quả (Top Layer / `:has()` / style queries) khi chưa có thí nghiệm tách biến; chuyển thành giới hạn của phép đo.
@@ -110,10 +110,30 @@
 - **Thành viên thực hiện:** Trà Văn Sỹ (`23120197` — dựng 2 biến thể `apps/change-nosq/`, `apps/change-noanchor/` & kiểm chứng parity) phối hợp cùng Huỳnh Đức Thịnh (`23120199` — tích hợp `scripts/measure-ablation.js` & thu thập `results/ablation/`) · **Công cụ AI:** Antigravity.
 - **Observed:**
   1. **Bẫy thiết kế benchmark phát hiện trước khi chạy:** khi thiết kế biến thể "bỏ Anchor Positioning", cách đơn giản nhất (chỉ xóa `position-area` và để popover ở vị trí mặc định của Top Layer, giữa màn hình) sẽ để panel `260×122 px` che các nút `Inspect` ở các click kế tiếp, nên Playwright chờ "element intercepts pointer events" tới timeout hoặc click trúng panel, tức là đo thời gian chờ chứ không phải INP. Trợ lý AI nhận ra khi rà lại thiết kế trước khi chạy; kiểm chứng bằng ảnh chụp và lần chạy thử 4 runs.
-  2. Dữ liệu chính thức (12 runs × 4 biến thể): Baseline `25.83 ms`, Change `26.78`, noSQ `26.56`, noAnchor `24.66` (INP trung bình). Chi phí Container Style Queries `+0.22 ms` [`-0.10, +0.54`] (không có ý nghĩa); chi phí **Anchor Positioning `+2.12 ms`** [`+1.77, +2.53`]. Giả thuyết của AI ở `S02` (Top Layer / `:has()` / style queries) **sai về hướng nguyên nhân**: style queries không tốn, còn Popover + `:has()` khi chưa có anchor nhanh hơn Baseline `~1.2 ms`.
+  2. Dữ liệu chính thức (12 runs × 4 biến thể): Baseline `25.12 ms`, Change `26.03`, noSQ `26.01`, noAnchor `24.10` (INP trung bình, đo lại sau khi chỉnh baseline). Chi phí Container Style Queries `+0.02 ms` [`-0.33, +0.43`] (không có ý nghĩa); chi phí **Anchor Positioning `+1.93 ms`** [`+1.48, +2.41`]; bộ đếm engine cho thấy Anchor Positioning gần gấp đôi số lần layout (`88 → 168`; noAnchor chỉ `41`). Giả thuyết của AI ở `S02` (Top Layer / `:has()` / style queries) **sai về hướng nguyên nhân**: style queries không tốn, còn Popover + `:has()` khi chưa có anchor nhanh hơn Baseline `~1.0 ms`.
 - **Changed:**
   - Thêm `apps/change-nosq/` (thay `@container style(...)` bằng selector `:has()` có độ ưu tiên đủ lớn, hiển thị y hệt) và `apps/change-noanchor/` (panel ghim góc, **`pointer-events: none`** để không chặn click, chỉ là phép thăm dò chi phí); thêm `scripts/measure-ablation.js` (`npm run measure:ablation`, có `--replay`) và `buildAblationAnalysis` trong `scripts/analyze.js`; log ở `results/ablation/`.
   - Cập nhật `REPORT.md` §3.3, §5, `README.md`, slides (slide 8) theo số liệu ablation.
 - **Rejected:**
-  - Từ chối kết luận "Anchor Positioning chậm hơn `2 ms`" như một lợi/hại thực tế lớn: chênh lệch nhỏ hơn 1 bước lượng tử `8 ms`, và `noAnchor` không tương đương hành vi nên chỉ dùng làm cận trên.
+  - Từ chối kết luận "Anchor Positioning chậm hơn `~2 ms`" như một lợi/hại thực tế lớn: chênh lệch nhỏ hơn 1 bước lượng tử `8 ms`, và `noAnchor` không tương đương hành vi nên chỉ dùng làm cận trên.
   - Từ chối đo `noAnchor` với panel ở vị trí mặc định (che nút, đo sai).
+
+---
+
+## S07 — Khoảng dao động thật: bản sao sạch bị nhiễu, lượt làm nóng, cổng `NOISY`, `npm run verify` và baseline khớp `0 px`
+
+- **Thành viên thực hiện:** Trà Văn Sỹ (`23120197` — chỉnh `shift({padding:0})` khớp `0 px` & `measure-loc.js`), Huỳnh Đức Thịnh (`23120199` — thêm warm-up, CDP engine metrics, cổng `GOOD`/`NOISY`, `npm run verify` & chạy 4 phiên `results/variance/`), Lê Trung Thành Đạt (`23120228` — đối chiếu log, cập nhật `REPORT.md`, `slides.pdf` & `AI-LOG.md`) · **Công cụ AI:** Antigravity.
+- **Observed:**
+  1. **Lần đầu chạy trên bản sao sạch vừa `npm ci`, p95 INP lên `144–232 ms`** (Baseline/Change/A/A ở run 1) trong khi log chính thức chỉ `32–40 ms` (lần chạy thử này không lưu log, nên không dùng làm số liệu trong báo cáo). Nếu giảng viên clone mới thì số của họ sẽ nằm ngoài khoảng dao động đã báo cáo. Nguyên nhân khả dĩ: lần chạy đầu trên thư mục mới (đọc file lần đầu, quét của phần mềm bảo mật), chưa được kiểm chứng riêng.
+  2. **Một phiên đo chính thức bị nhiễu** (máy bận): p95 Baseline median `72 ms` (`32–120`), chênh lệch Change − Baseline đảo dấu (`-4.08 ms`, CI `[-12.7, +3.33]`). Cổng chất lượng mới bắt được phiên này (`NOISY`).
+  3. **Trợ lý AI từng đọc sai số liệu khi báo cáo:** nói rằng khi bỏ Anchor Positioning thì cả style recalc lẫn layout đều thấp hơn Baseline; kiểm tra lại log thì layout thấp hơn (`95.35` vs `112.54 ms`) nhưng style recalc cao hơn một chút (`275.47` vs `260.37 ms`). Đã sửa lại theo log trước khi viết vào `REPORT.md` §3.4.
+  4. Baseline lệch `12 px` so với Change do `shift({padding:12})`, một khác biệt ngoài "một thay đổi".
+- **Changed:**
+  - `scripts/measure-inp.js`: thêm **1 lượt làm nóng bị bỏ** cho mọi biến thể trước khi ghi nhận; ghi thêm số liệu engine (heap, script, style recalc, layout) qua CDP `Performance`.
+  - `scripts/analyze.js`, `scripts/measure.js`: **cổng chất lượng `GOOD`/`NOISY`**, tùy chọn `--out-dir`, `--warmup`; `scripts/verify-claims.js` (`npm run verify`) kiểm tra kết luận không phụ thuộc tốc độ máy trên kết quả của chính người chạy và chỉ báo `WARN` (không `FAIL`) khi phiên nhiễu; `scripts/summarize-variance.js` gộp các phiên đo.
+  - Chạy **4 phiên độc lập** (1 nhiễu, 3 ổn định trong đó 2 trên bản sao sạch) và ghi khoảng dao động thật vào `REPORT.md` §3.5 và `README.md`.
+  - `apps/baseline/main.js`: `shift({padding:0})`; `npm run parity` đo lệch `0 px`; đo lại toàn bộ (`results/`, `results/ablation/`).
+- **Rejected:**
+  - Từ chối dùng số của phiên `NOISY` làm số chính thức (nhưng giữ làm `session-1` trong nghiên cứu dao động vì nó là bằng chứng thật).
+  - Từ chối "tăng số lần chạy" để che nhiễu; chọn làm nóng + cổng chất lượng + A/A.
+  - Từ chối ghi vào báo cáo con số của lần chạy thử không có log.

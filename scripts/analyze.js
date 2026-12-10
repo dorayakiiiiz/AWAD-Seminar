@@ -168,7 +168,7 @@ export function buildInpAnalysis(runLogs) {
     };
   }
 
-  return {
+  const result = {
     method: {
       runs: runLogs.length,
       interactionsPerRunPerVariant: runLogs[0].baseline.scriptedInteractions,
@@ -189,7 +189,10 @@ export function buildInpAnalysis(runLogs) {
     verdict,
     perInteractionType,
     phases,
+    engine: buildEngineSummary(runLogs, variants),
   };
+  result.quality = assessQuality(result);
+  return result;
 }
 
 /**
@@ -253,5 +256,72 @@ export function buildAblationAnalysis(runLogs) {
     },
     variants: perVariant,
     comparisons,
+    engine: buildEngineSummary(runLogs, variants),
+  };
+}
+/** Median (over runs) of the engine-side cost of the workload, per variant (CDP Performance domain). */
+export function buildEngineSummary(runLogs, variants) {
+  const out = {};
+  for (const v of variants) {
+    const ms = runLogs.map((r) => r[v]?.engineMetrics).filter(Boolean);
+    if (ms.length === 0) continue;
+    const med = (key) => computeSummaryStats(ms.map((m) => m[key])).median;
+    out[v] = {
+      runsWithMetrics: ms.length,
+      jsHeapUsedMB: med('jsHeapUsedMB'),
+      domNodes: med('domNodes'),
+      scriptMs: med('scriptMs'),
+      recalcStyleMs: med('recalcStyleMs'),
+      layoutMs: med('layoutMs'),
+      taskMs: med('taskMs'),
+      recalcStyleCount: med('recalcStyleCount'),
+      layoutCount: med('layoutCount'),
+    };
+  }
+  return out;
+}
+
+/**
+ * Is this measurement session trustworthy? Never throws; returns { status, warnings, notes }.
+ *  - warnings => the session is NOISY (A/A control differs from Baseline, or very wide per-run spread):
+ *    close background apps / plug in AC power and run again.
+ *  - notes    => information only (e.g. this machine is slower than the reference machine, so absolute
+ *    milliseconds are higher; the relative conclusions still apply).
+ */
+export const REFERENCE_MACHINE = { baselinePerRunP95MedianMs: 32, note: 'i5-12500H, 4x CPU throttle' };
+
+export function assessQuality(analysis) {
+  const warnings = [];
+  const notes = [];
+  const base = analysis.variants.baseline;
+  const aa = analysis.comparisons.aaMinusBaseline;
+  if (aa) {
+    const ci = aa.meanDiffCi95Ms;
+    if (ci.low > 0 || ci.high < 0) {
+      warnings.push(
+        `A/A control differs from Baseline: mean diff ${aa.meanDiffMs} ms, 95% CI [${ci.low}, ${ci.high}] excludes 0 (two measurements of the SAME build disagree, so the machine was not stable).`
+      );
+    }
+    if (Math.abs(aa.meanDiffMs) > 1.5) {
+      warnings.push(`A/A mean difference ${aa.meanDiffMs} ms is larger than 1.5 ms (the noise floor this study relies on).`);
+    }
+  }
+  const spread = base.perRunP95Ms.max - base.perRunP95Ms.min;
+  if (spread > 24) {
+    warnings.push(`Baseline per-run p95 spread is ${spread} ms (> 24 ms): some runs were disturbed by other activity.`);
+  }
+  if (base.perRunP95Ms.median > REFERENCE_MACHINE.baselinePerRunP95MedianMs * 1.5) {
+    notes.push(
+      `Baseline per-run p95 median is ${base.perRunP95Ms.median} ms vs ${REFERENCE_MACHINE.baselinePerRunP95MedianMs} ms on the reference machine (${REFERENCE_MACHINE.note}): this machine is slower or busier, so absolute milliseconds are higher. Compare the Change - Baseline differences and the A/A control, not the absolute values.`
+    );
+  }
+  return {
+    status: warnings.length === 0 ? 'GOOD' : 'NOISY',
+    warnings,
+    notes,
+    advice:
+      warnings.length === 0
+        ? 'Session looks stable.'
+        : 'Close other applications, plug in AC power, do not touch the machine while it runs, then run `npm run measure` again.',
   };
 }

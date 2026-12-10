@@ -1,0 +1,1066 @@
+{
+  "generatedAt": "2026-12-10T05:11:14.176Z",
+  "study": {
+    "code": "D2",
+    "topic": "CSS replacing JavaScript: anchor positioning, popover, container style queries",
+    "componentCount": 200
+  },
+  "environment": {
+    "osPlatform": "win32",
+    "osRelease": "10.0.26300",
+    "osType": "Windows_NT",
+    "arch": "x64",
+    "cpuModel": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCores": 16,
+    "totalMemoryGB": 15.73,
+    "nodeVersion": "v25.0.0",
+    "chromiumVersion": "159.0.8154.6",
+    "packages": {
+      "floatingUiDom": "1.8.0",
+      "floatingUiCore": "1.8.0",
+      "vite": "6.4.6",
+      "playwright": "1.65.2"
+    }
+  },
+  "bundleSize": {
+    "unitDefinitions": {
+      "KB": "1 KB = 1000 bytes (decimal kB, matching Vite build output and Chrome DevTools Network)",
+      "KiB": "1 KiB = 1024 bytes (binary KiB)",
+      "gzip": "Node.js zlib.gzipSync default compression (level 6, matching Vite)",
+      "brotli": "Node.js zlib.brotliCompressSync quality 11"
+    },
+    "shippedJsComparison": {
+      "baseline": {
+        "fileCount": 1,
+        "rawBytes": 17886,
+        "rawKB": 17.89,
+        "rawKiB": 17.47,
+        "gzipBytes": 7208,
+        "gzipKB": 7.21,
+        "gzipKiB": 7.04,
+        "brotliBytes": 6448,
+        "brotliKB": 6.45,
+        "brotliKiB": 6.3
+      },
+      "change": {
+        "fileCount": 0,
+        "rawBytes": 0,
+        "rawKB": 0,
+        "rawKiB": 0,
+        "gzipBytes": 0,
+        "gzipKB": 0,
+        "gzipKiB": 0,
+        "brotliBytes": 0,
+        "brotliKB": 0,
+        "brotliKiB": 0
+      },
+      "delta": {
+        "rawBytes": -17886,
+        "rawKB": -17.89,
+        "rawKiB": -17.47,
+        "rawPercent": -100,
+        "gzipBytes": -7208,
+        "gzipKB": -7.21,
+        "gzipKiB": -7.04,
+        "gzipPercent": -100,
+        "brotliBytes": -6448,
+        "brotliKB": -6.45,
+        "brotliKiB": -6.3,
+        "brotliPercent": -100
+      }
+    },
+    "cssComparison": {
+      "baseline": {
+        "fileCount": 1,
+        "rawBytes": 3954,
+        "rawKB": 3.95,
+        "rawKiB": 3.86,
+        "gzipBytes": 1302,
+        "gzipKB": 1.3,
+        "gzipKiB": 1.27,
+        "brotliBytes": 1086,
+        "brotliKB": 1.09,
+        "brotliKiB": 1.06
+      },
+      "change": {
+        "fileCount": 1,
+        "rawBytes": 4189,
+        "rawKB": 4.19,
+        "rawKiB": 4.09,
+        "gzipBytes": 1406,
+        "gzipKB": 1.41,
+        "gzipKiB": 1.37,
+        "brotliBytes": 1187,
+        "brotliKB": 1.19,
+        "brotliKiB": 1.16
+      },
+      "delta": {
+        "rawBytes": 235,
+        "rawKB": 0.23,
+        "rawKiB": 0.23,
+        "rawPercent": 5.94,
+        "gzipBytes": 104,
+        "gzipKB": 0.1,
+        "gzipKiB": 0.1,
+        "gzipPercent": 7.99,
+        "brotliBytes": 101,
+        "brotliKB": 0.1,
+        "brotliKiB": 0.1,
+        "brotliPercent": 9.3
+      }
+    },
+    "htmlComparison": {
+      "baseline": {
+        "fileCount": 1,
+        "rawBytes": 390144,
+        "rawKB": 390.14,
+        "rawKiB": 381,
+        "gzipBytes": 14482,
+        "gzipKB": 14.48,
+        "gzipKiB": 14.14,
+        "brotliBytes": 6600,
+        "brotliKB": 6.6,
+        "brotliKiB": 6.45
+      },
+      "change": {
+        "fileCount": 1,
+        "rawBytes": 399067,
+        "rawKB": 399.07,
+        "rawKiB": 389.71,
+        "gzipBytes": 15782,
+        "gzipKB": 15.78,
+        "gzipKiB": 15.41,
+        "brotliBytes": 7040,
+        "brotliKB": 7.04,
+        "brotliKiB": 6.88
+      },
+      "delta": {
+        "rawBytes": 8923,
+        "rawKB": 8.92,
+        "rawKiB": 8.71,
+        "rawPercent": 2.29,
+        "gzipBytes": 1300,
+        "gzipKB": 1.3,
+        "gzipKiB": 1.27,
+        "gzipPercent": 8.98,
+        "brotliBytes": 440,
+        "brotliKB": 0.44,
+        "brotliKiB": 0.43,
+        "brotliPercent": 6.67
+      }
+    },
+    "totalPayloadComparison": {
+      "baseline": {
+        "fileCount": 3,
+        "rawBytes": 411984,
+        "rawKB": 411.98,
+        "rawKiB": 402.33,
+        "gzipBytes": 22992,
+        "gzipKB": 22.99,
+        "gzipKiB": 22.45,
+        "brotliBytes": 14134,
+        "brotliKB": 14.13,
+        "brotliKiB": 13.8
+      },
+      "change": {
+        "fileCount": 2,
+        "rawBytes": 403256,
+        "rawKB": 403.26,
+        "rawKiB": 393.8,
+        "gzipBytes": 17188,
+        "gzipKB": 17.19,
+        "gzipKiB": 16.79,
+        "brotliBytes": 8227,
+        "brotliKB": 8.23,
+        "brotliKiB": 8.03
+      },
+      "delta": {
+        "rawBytes": -8728,
+        "rawKB": -8.73,
+        "rawKiB": -8.52,
+        "rawPercent": -2.12,
+        "gzipBytes": -5804,
+        "gzipKB": -5.8,
+        "gzipKiB": -5.67,
+        "gzipPercent": -25.24,
+        "brotliBytes": -5907,
+        "brotliKB": -5.91,
+        "brotliKiB": -5.77,
+        "brotliPercent": -41.79
+      }
+    }
+  },
+  "inp": {
+    "unit": "ms",
+    "eventTimingQuantizationNote": "Per W3C Event Timing API specification, Chromium quantizes interaction durations to multiples of 8 ms with a minimum observable durationThreshold floor of 16 ms. Sub-16 ms interactions are counted in the <=8 ms bucket so p50/p95 denominators reflect all 60 discrete interactions per run.",
+    "runsCount": 12,
+    "warmupPassesDiscarded": 1,
+    "cpuThrottleRate": 4,
+    "interactionsPerRun": 60,
+    "baseline": {
+      "rawRunsP95Ms": [
+        88,
+        120,
+        80,
+        96,
+        112,
+        72,
+        72,
+        64,
+        48,
+        32,
+        32,
+        40
+      ],
+      "rawRunsP50Ms": [
+        56,
+        64,
+        40,
+        48,
+        80,
+        24,
+        40,
+        40,
+        24,
+        24,
+        24,
+        24
+      ],
+      "rawRunsMaxMs": [
+        160,
+        224,
+        144,
+        136,
+        256,
+        88,
+        88,
+        80,
+        80,
+        48,
+        64,
+        48
+      ],
+      "rawRunsWebVitalsPageInpMs": [
+        104,
+        152,
+        80,
+        96,
+        120,
+        80,
+        72,
+        64,
+        56,
+        40,
+        48,
+        40
+      ],
+      "p95InpMs": {
+        "count": 12,
+        "median": 72,
+        "min": 32,
+        "max": 120,
+        "spreadMinMax": 88,
+        "q1": 40,
+        "q3": 88,
+        "iqr": 48,
+        "mean": 71.33
+      },
+      "p50InpMs": {
+        "count": 12,
+        "median": 40,
+        "min": 24,
+        "max": 80,
+        "spreadMinMax": 56,
+        "q1": 24,
+        "q3": 48,
+        "iqr": 24,
+        "mean": 40.67
+      },
+      "maxInpMs": {
+        "count": 12,
+        "median": 88,
+        "min": 48,
+        "max": 256,
+        "spreadMinMax": 208,
+        "q1": 64,
+        "q3": 144,
+        "iqr": 80,
+        "mean": 118
+      },
+      "webVitalsPageInpMs": {
+        "count": 12,
+        "median": 76,
+        "min": 40,
+        "max": 152,
+        "spreadMinMax": 112,
+        "q1": 48,
+        "q3": 96,
+        "iqr": 48,
+        "mean": 79.33
+      },
+      "p95ProcessingTimeMs": {
+        "count": 12,
+        "median": 1.5,
+        "min": 0.6,
+        "max": 4,
+        "spreadMinMax": 3.4,
+        "q1": 0.9,
+        "q3": 2.5,
+        "iqr": 1.6,
+        "mean": 1.78
+      },
+      "p95PresentationDelayMs": {
+        "count": 12,
+        "median": 69,
+        "min": 30.7,
+        "max": 106.5,
+        "spreadMinMax": 75.8,
+        "q1": 31.1,
+        "q3": 81,
+        "iqr": 49.9,
+        "mean": 65.33
+      }
+    },
+    "change": {
+      "rawRunsP95Ms": [
+        40,
+        40,
+        88,
+        96,
+        96,
+        80,
+        80,
+        72,
+        32,
+        32,
+        32,
+        32
+      ],
+      "rawRunsP50Ms": [
+        32,
+        24,
+        56,
+        56,
+        48,
+        40,
+        40,
+        40,
+        24,
+        24,
+        24,
+        24
+      ],
+      "rawRunsMaxMs": [
+        48,
+        56,
+        144,
+        120,
+        136,
+        88,
+        112,
+        88,
+        48,
+        48,
+        48,
+        56
+      ],
+      "rawRunsWebVitalsPageInpMs": [
+        40,
+        56,
+        120,
+        104,
+        104,
+        88,
+        96,
+        88,
+        40,
+        40,
+        40,
+        40
+      ],
+      "p95InpMs": {
+        "count": 12,
+        "median": 56,
+        "min": 32,
+        "max": 96,
+        "spreadMinMax": 64,
+        "q1": 32,
+        "q3": 80,
+        "iqr": 48,
+        "mean": 60
+      },
+      "p50InpMs": {
+        "count": 12,
+        "median": 36,
+        "min": 24,
+        "max": 56,
+        "spreadMinMax": 32,
+        "q1": 24,
+        "q3": 40,
+        "iqr": 16,
+        "mean": 36
+      },
+      "maxInpMs": {
+        "count": 12,
+        "median": 72,
+        "min": 48,
+        "max": 144,
+        "spreadMinMax": 96,
+        "q1": 48,
+        "q3": 112,
+        "iqr": 64,
+        "mean": 82.67
+      },
+      "webVitalsPageInpMs": {
+        "count": 12,
+        "median": 72,
+        "min": 40,
+        "max": 120,
+        "spreadMinMax": 80,
+        "q1": 40,
+        "q3": 96,
+        "iqr": 56,
+        "mean": 71.33
+      },
+      "p95ProcessingTimeMs": {
+        "count": 12,
+        "median": 2,
+        "min": 0.6,
+        "max": 3.3,
+        "spreadMinMax": 2.7,
+        "q1": 0.8,
+        "q3": 2.5,
+        "iqr": 1.7,
+        "mean": 1.89
+      },
+      "p95PresentationDelayMs": {
+        "count": 12,
+        "median": 52,
+        "min": 30.6,
+        "max": 100.1,
+        "spreadMinMax": 69.5,
+        "q1": 31.5,
+        "q3": 74.8,
+        "iqr": 43.3,
+        "mean": 57.69
+      }
+    },
+    "aa": {
+      "rawRunsP95Ms": [
+        32,
+        72,
+        112,
+        112,
+        80,
+        112,
+        72,
+        72,
+        72,
+        32,
+        32,
+        32
+      ],
+      "rawRunsP50Ms": [
+        24,
+        24,
+        64,
+        56,
+        40,
+        72,
+        48,
+        40,
+        40,
+        24,
+        24,
+        24
+      ],
+      "rawRunsMaxMs": [
+        64,
+        96,
+        160,
+        168,
+        104,
+        152,
+        80,
+        128,
+        160,
+        48,
+        56,
+        56
+      ],
+      "rawRunsWebVitalsPageInpMs": [
+        32,
+        80,
+        128,
+        144,
+        96,
+        128,
+        80,
+        88,
+        80,
+        32,
+        40,
+        32
+      ],
+      "p95InpMs": {
+        "count": 12,
+        "median": 72,
+        "min": 32,
+        "max": 112,
+        "spreadMinMax": 80,
+        "q1": 32,
+        "q3": 80,
+        "iqr": 48,
+        "mean": 69.33
+      },
+      "p50InpMs": {
+        "count": 12,
+        "median": 40,
+        "min": 24,
+        "max": 72,
+        "spreadMinMax": 48,
+        "q1": 24,
+        "q3": 48,
+        "iqr": 24,
+        "mean": 40
+      },
+      "maxInpMs": {
+        "count": 12,
+        "median": 100,
+        "min": 48,
+        "max": 168,
+        "spreadMinMax": 120,
+        "q1": 56,
+        "q3": 152,
+        "iqr": 96,
+        "mean": 106
+      },
+      "webVitalsPageInpMs": {
+        "count": 12,
+        "median": 80,
+        "min": 32,
+        "max": 144,
+        "spreadMinMax": 112,
+        "q1": 32,
+        "q3": 96,
+        "iqr": 64,
+        "mean": 80
+      },
+      "p95ProcessingTimeMs": {
+        "count": 12,
+        "median": 1.8,
+        "min": 0.5,
+        "max": 3.3,
+        "spreadMinMax": 2.8,
+        "q1": 0.6,
+        "q3": 2.3,
+        "iqr": 1.7,
+        "mean": 1.67
+      },
+      "p95PresentationDelayMs": {
+        "count": 12,
+        "median": 66.6,
+        "min": 30.6,
+        "max": 116.4,
+        "spreadMinMax": 85.8,
+        "q1": 31.1,
+        "q3": 77.5,
+        "iqr": 46.4,
+        "mean": 66.56
+      }
+    },
+    "comparison": {
+      "medianP95DeltaMs": -16
+    },
+    "analysis": {
+      "method": {
+        "runs": 12,
+        "interactionsPerRunPerVariant": 60,
+        "bootstrap": {
+          "kind": "cluster bootstrap over runs",
+          "iterations": 5000,
+          "seed": 20261209,
+          "ci": "95% percentile interval"
+        },
+        "aaControl": "Variant \"aa\" re-measures the Baseline build in every run; aa - baseline = pure noise."
+      },
+      "variants": {
+        "baseline": {
+          "interactionsPooled": 720,
+          "rawRunsP95Ms": [
+            88,
+            120,
+            80,
+            96,
+            112,
+            72,
+            72,
+            64,
+            48,
+            32,
+            32,
+            40
+          ],
+          "perRunP95Ms": {
+            "count": 12,
+            "median": 72,
+            "min": 32,
+            "max": 120,
+            "spreadMinMax": 88,
+            "q1": 40,
+            "q3": 88,
+            "iqr": 48,
+            "mean": 71.33
+          },
+          "perRunP50Ms": {
+            "count": 12,
+            "median": 40,
+            "min": 24,
+            "max": 80,
+            "spreadMinMax": 56,
+            "q1": 24,
+            "q3": 48,
+            "iqr": 24,
+            "mean": 40.67
+          },
+          "pooledP50Ms": 32,
+          "pooledP95Ms": 88,
+          "pooledP95Ci95Ms": {
+            "low": 72,
+            "high": 104
+          },
+          "pooledMeanMs": 43.39
+        },
+        "change": {
+          "interactionsPooled": 720,
+          "rawRunsP95Ms": [
+            40,
+            40,
+            88,
+            96,
+            96,
+            80,
+            80,
+            72,
+            32,
+            32,
+            32,
+            32
+          ],
+          "perRunP95Ms": {
+            "count": 12,
+            "median": 56,
+            "min": 32,
+            "max": 96,
+            "spreadMinMax": 64,
+            "q1": 32,
+            "q3": 80,
+            "iqr": 48,
+            "mean": 60
+          },
+          "perRunP50Ms": {
+            "count": 12,
+            "median": 36,
+            "min": 24,
+            "max": 56,
+            "spreadMinMax": 32,
+            "q1": 24,
+            "q3": 40,
+            "iqr": 16,
+            "mean": 36
+          },
+          "pooledP50Ms": 32,
+          "pooledP95Ms": 80,
+          "pooledP95Ci95Ms": {
+            "low": 64,
+            "high": 88
+          },
+          "pooledMeanMs": 39.31
+        },
+        "aa": {
+          "interactionsPooled": 720,
+          "rawRunsP95Ms": [
+            32,
+            72,
+            112,
+            112,
+            80,
+            112,
+            72,
+            72,
+            72,
+            32,
+            32,
+            32
+          ],
+          "perRunP95Ms": {
+            "count": 12,
+            "median": 72,
+            "min": 32,
+            "max": 112,
+            "spreadMinMax": 80,
+            "q1": 32,
+            "q3": 80,
+            "iqr": 48,
+            "mean": 69.33
+          },
+          "perRunP50Ms": {
+            "count": 12,
+            "median": 40,
+            "min": 24,
+            "max": 72,
+            "spreadMinMax": 48,
+            "q1": 24,
+            "q3": 48,
+            "iqr": 24,
+            "mean": 40
+          },
+          "pooledP50Ms": 32,
+          "pooledP95Ms": 88,
+          "pooledP95Ci95Ms": {
+            "low": 72,
+            "high": 112
+          },
+          "pooledMeanMs": 43.32
+        }
+      },
+      "comparisons": {
+        "changeMinusBaseline": {
+          "pooledP95DiffMs": -8,
+          "pooledP95DiffCi95Ms": {
+            "low": -24,
+            "high": 8
+          },
+          "pooledP95DiffSignificant": false,
+          "meanDiffMs": -4.08,
+          "meanDiffCi95Ms": {
+            "low": -12.7,
+            "high": 3.33
+          },
+          "meanDiffSignificant": false,
+          "perRunP95DiffsMs": [
+            -48,
+            -80,
+            8,
+            0,
+            -16,
+            8,
+            8,
+            8,
+            -16,
+            0,
+            0,
+            -8
+          ]
+        },
+        "aaMinusBaseline": {
+          "pooledP95DiffMs": 0,
+          "pooledP95DiffCi95Ms": {
+            "low": -24,
+            "high": 32
+          },
+          "pooledP95DiffSignificant": false,
+          "meanDiffMs": -0.07,
+          "meanDiffCi95Ms": {
+            "low": -11.76,
+            "high": 11.69
+          },
+          "meanDiffSignificant": false,
+          "perRunP95DiffsMs": [
+            -56,
+            -48,
+            32,
+            16,
+            -32,
+            40,
+            0,
+            8,
+            24,
+            0,
+            0,
+            -8
+          ]
+        }
+      },
+      "noiseFloorMs": 20,
+      "medianAbsChangeBaselineP95DiffMs": 8,
+      "verdict": "No measurable difference in p95 INP: pooled diff -8 ms, 95% CI [-24, 8] includes 0. A/A noise floor (median |p95(Baseline copy) - p95(Baseline)| per run) = 20 ms vs median |p95(Change) - p95(Baseline)| = 8 ms.",
+      "perInteractionType": {
+        "open": {
+          "baseline": {
+            "n": 108,
+            "p50Ms": 32,
+            "p95Ms": 96,
+            "meanMs": 50.44
+          },
+          "change": {
+            "n": 108,
+            "p50Ms": 40,
+            "p95Ms": 96,
+            "meanMs": 47.33
+          },
+          "aa": {
+            "n": 108,
+            "p50Ms": 56,
+            "p95Ms": 120,
+            "meanMs": 57.56
+          },
+          "changeMinusBaselineMeanMs": -3.11,
+          "changeMinusBaselineMeanCi95Ms": {
+            "low": -15.48,
+            "high": 8.37
+          },
+          "changeMinusBaselineSignificant": false,
+          "aaMinusBaselineMeanMs": 7.11,
+          "aaMinusBaselineMeanCi95Ms": {
+            "low": -6.3,
+            "high": 21.04
+          }
+        },
+        "switch": {
+          "baseline": {
+            "n": 288,
+            "p50Ms": 48,
+            "p95Ms": 96,
+            "meanMs": 49.58
+          },
+          "change": {
+            "n": 288,
+            "p50Ms": 32,
+            "p95Ms": 88,
+            "meanMs": 45.39
+          },
+          "aa": {
+            "n": 288,
+            "p50Ms": 32,
+            "p95Ms": 96,
+            "meanMs": 45.81
+          },
+          "changeMinusBaselineMeanMs": -4.19,
+          "changeMinusBaselineMeanCi95Ms": {
+            "low": -14.44,
+            "high": 4.69
+          },
+          "changeMinusBaselineSignificant": false,
+          "aaMinusBaselineMeanMs": -3.78,
+          "aaMinusBaselineMeanCi95Ms": {
+            "low": -18.61,
+            "high": 10.5
+          }
+        },
+        "checkbox": {
+          "baseline": {
+            "n": 239,
+            "p50Ms": 32,
+            "p95Ms": 64,
+            "meanMs": 33.61
+          },
+          "change": {
+            "n": 238,
+            "p50Ms": 24,
+            "p95Ms": 56,
+            "meanMs": 29.58
+          },
+          "aa": {
+            "n": 236,
+            "p50Ms": 24,
+            "p95Ms": 64,
+            "meanMs": 32.34
+          },
+          "changeMinusBaselineMeanMs": -4.03,
+          "changeMinusBaselineMeanCi95Ms": {
+            "low": -8.9,
+            "high": 0.43
+          },
+          "changeMinusBaselineSignificant": false,
+          "aaMinusBaselineMeanMs": -1.27,
+          "aaMinusBaselineMeanCi95Ms": {
+            "low": -9.03,
+            "high": 7.26
+          }
+        },
+        "escape": {
+          "baseline": {
+            "n": 60,
+            "p50Ms": 32,
+            "p95Ms": 104,
+            "meanMs": 43.87
+          },
+          "change": {
+            "n": 59,
+            "p50Ms": 32,
+            "p95Ms": 80,
+            "meanMs": 39.59
+          },
+          "aa": {
+            "n": 60,
+            "p50Ms": 48,
+            "p95Ms": 112,
+            "meanMs": 53.73
+          },
+          "changeMinusBaselineMeanMs": -4.27,
+          "changeMinusBaselineMeanCi95Ms": {
+            "low": -21.24,
+            "high": 11.59
+          },
+          "changeMinusBaselineSignificant": false,
+          "aaMinusBaselineMeanMs": 9.87,
+          "aaMinusBaselineMeanCi95Ms": {
+            "low": -5.87,
+            "high": 27.73
+          }
+        },
+        "outside": {
+          "baseline": {
+            "n": 24,
+            "p50Ms": 24,
+            "p95Ms": 80,
+            "meanMs": 35
+          },
+          "change": {
+            "n": 24,
+            "p50Ms": 32,
+            "p95Ms": 48,
+            "meanMs": 30
+          },
+          "aa": {
+            "n": 24,
+            "p50Ms": 32,
+            "p95Ms": 64,
+            "meanMs": 37.33
+          },
+          "changeMinusBaselineMeanMs": -5,
+          "changeMinusBaselineMeanCi95Ms": {
+            "low": -17,
+            "high": 5.33
+          },
+          "changeMinusBaselineSignificant": false,
+          "aaMinusBaselineMeanMs": 2.33,
+          "aaMinusBaselineMeanCi95Ms": {
+            "low": -5.67,
+            "high": 10.67
+          }
+        }
+      },
+      "phases": {
+        "baseline": {
+          "p95ProcessingTimeMs": {
+            "count": 12,
+            "median": 1.5,
+            "min": 0.6,
+            "max": 4,
+            "spreadMinMax": 3.4,
+            "q1": 0.9,
+            "q3": 2.5,
+            "iqr": 1.6,
+            "mean": 1.78
+          },
+          "p95PresentationDelayMs": {
+            "count": 12,
+            "median": 69,
+            "min": 30.7,
+            "max": 106.5,
+            "spreadMinMax": 75.8,
+            "q1": 31.1,
+            "q3": 81,
+            "iqr": 49.9,
+            "mean": 65.33
+          }
+        },
+        "change": {
+          "p95ProcessingTimeMs": {
+            "count": 12,
+            "median": 2,
+            "min": 0.6,
+            "max": 3.3,
+            "spreadMinMax": 2.7,
+            "q1": 0.8,
+            "q3": 2.5,
+            "iqr": 1.7,
+            "mean": 1.89
+          },
+          "p95PresentationDelayMs": {
+            "count": 12,
+            "median": 52,
+            "min": 30.6,
+            "max": 100.1,
+            "spreadMinMax": 69.5,
+            "q1": 31.5,
+            "q3": 74.8,
+            "iqr": 43.3,
+            "mean": 57.69
+          }
+        },
+        "aa": {
+          "p95ProcessingTimeMs": {
+            "count": 12,
+            "median": 1.8,
+            "min": 0.5,
+            "max": 3.3,
+            "spreadMinMax": 2.8,
+            "q1": 0.6,
+            "q3": 2.3,
+            "iqr": 1.7,
+            "mean": 1.67
+          },
+          "p95PresentationDelayMs": {
+            "count": 12,
+            "median": 66.6,
+            "min": 30.6,
+            "max": 116.4,
+            "spreadMinMax": 85.8,
+            "q1": 31.1,
+            "q3": 77.5,
+            "iqr": 46.4,
+            "mean": 66.56
+          }
+        }
+      },
+      "engine": {
+        "baseline": {
+          "runsWithMetrics": 12,
+          "jsHeapUsedMB": 2.38,
+          "domNodes": 16871,
+          "scriptMs": 224.75,
+          "recalcStyleMs": 388.05,
+          "layoutMs": 192.3,
+          "taskMs": 13365.1,
+          "recalcStyleCount": 694,
+          "layoutCount": 88
+        },
+        "change": {
+          "runsWithMetrics": 12,
+          "jsHeapUsedMB": 1.98,
+          "domNodes": 16870,
+          "scriptMs": 100.41,
+          "recalcStyleMs": 490.76,
+          "layoutMs": 346.95,
+          "taskMs": 11957.53,
+          "recalcStyleCount": 808,
+          "layoutCount": 167
+        },
+        "aa": {
+          "runsWithMetrics": 12,
+          "jsHeapUsedMB": 2.37,
+          "domNodes": 16871,
+          "scriptMs": 224.81,
+          "recalcStyleMs": 369.75,
+          "layoutMs": 214.93,
+          "taskMs": 13576.83,
+          "recalcStyleCount": 679,
+          "layoutCount": 88
+        }
+      },
+      "quality": {
+        "status": "NOISY",
+        "warnings": [
+          "Baseline per-run p95 spread is 88 ms (> 24 ms): some runs were disturbed by other activity."
+        ],
+        "notes": [
+          "Baseline per-run p95 median is 72 ms vs 32 ms on the reference machine (i5-12500H, 4x CPU throttle): this machine is slower or busier, so absolute milliseconds are higher. Compare the Change - Baseline differences and the A/A control, not the absolute values."
+        ],
+        "advice": "Close other applications, plug in AC power, do not touch the machine while it runs, then run `npm run measure` again."
+      }
+    }
+  }
+}

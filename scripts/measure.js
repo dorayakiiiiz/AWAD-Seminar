@@ -6,7 +6,8 @@ import { measureBundleSizes, printBundleSummary, ROOT_DIR } from './measure-bund
 import { computeSummaryStats, measureInpRuns } from './measure-inp.js';
 import { buildInpAnalysis } from './analyze.js';
 
-const RESULTS_DIR = resolve(ROOT_DIR, 'results');
+const DEFAULT_RESULTS_DIR = resolve(ROOT_DIR, 'results');
+let RESULTS_DIR = DEFAULT_RESULTS_DIR;
 
 function parseCliArgs(argv) {
   let runs = Number(process.env.MEASURE_RUNS || 12);
@@ -14,6 +15,8 @@ function parseCliArgs(argv) {
   let writeResults = true;
   let replay = false;
   let writeSummaryInReplay = false;
+  let outDir = DEFAULT_RESULTS_DIR;
+  let warmup = 1;
 
   for (const arg of argv.slice(2)) {
     if (arg.startsWith('--runs=')) {
@@ -22,6 +25,10 @@ function parseCliArgs(argv) {
       cpuThrottleRate = Number(arg.split('=')[1]);
     } else if (arg === '--no-write') {
       writeResults = false;
+    } else if (arg.startsWith('--out-dir=')) {
+      outDir = resolve(ROOT_DIR, arg.split('=')[1]);
+    } else if (arg.startsWith('--warmup=')) {
+      warmup = Number(arg.split('=')[1]);
     } else if (arg === '--replay') {
       replay = true;
     } else if (arg === '--write-summary') {
@@ -36,7 +43,11 @@ function parseCliArgs(argv) {
     throw new Error(`Invalid --cpu-throttle value: ${cpuThrottleRate}`);
   }
 
-  return { runs, cpuThrottleRate, writeResults, replay, writeSummaryInReplay };
+  if (!Number.isInteger(warmup) || warmup < 0) {
+    throw new Error(`Invalid --warmup value: ${warmup}`);
+  }
+
+  return { runs, cpuThrottleRate, writeResults, replay, writeSummaryInReplay, outDir, warmup };
 }
 
 function getPackageVersions() {
@@ -83,6 +94,39 @@ function legacyVariantStats(runLogs, v) {
   };
 }
 
+function printPerInteractionSection(an, fmtCi) {
+  console.log('----------------------------------------------------------------------------');
+  console.log('3) PER INTERACTION TYPE (mean INP, ms; n = interactions pooled per variant)');
+  for (const [type, e] of Object.entries(an.perInteractionType)) {
+    const d = e.changeMinusBaselineMeanMs;
+    const sig = e.changeMinusBaselineSignificant ? ' *' : '';
+    const diffSuffix = d === undefined ? '' : ` | diff ${d} ms, 95% CI ${fmtCi(e.changeMinusBaselineMeanCi95Ms)}${sig}`;
+    console.log(
+      `   - ${type.padEnd(8)} n=${e.baseline.n} | Baseline mean ${e.baseline.meanMs} (p95 ${e.baseline.p95Ms}) | Change mean ${e.change.meanMs} (p95 ${e.change.p95Ms})${diffSuffix}`
+    );
+  }
+  console.log('   (* = 95% CI excludes 0)');
+}
+
+function printEngineAndQualitySection(an) {
+  const engineEntries = Object.entries(an.engine || {});
+  if (engineEntries.length > 0) {
+    console.log('----------------------------------------------------------------------------');
+    console.log('4) ENGINE COST OF THE 60-INTERACTION WORKLOAD (median over runs; CPU time is under the 4x throttle)');
+    for (const [v, e] of engineEntries) {
+      console.log(
+        `   - ${v.padEnd(9)} JS heap ${e.jsHeapUsedMB} MB | script ${e.scriptMs} ms | style recalc ${e.recalcStyleMs} ms (${e.recalcStyleCount}x) | layout ${e.layoutMs} ms (${e.layoutCount}x) | DOM nodes ${e.domNodes}`
+      );
+    }
+  }
+  if (!an.quality) return;
+  console.log('----------------------------------------------------------------------------');
+  console.log(`MEASUREMENT QUALITY: ${an.quality.status}`);
+  for (const w of an.quality.warnings) console.log(`   ! ${w}`);
+  for (const n of an.quality.notes) console.log(`   i ${n}`);
+  console.log(`   ${an.quality.advice}`);
+}
+
 function printFinalReport(summary) {
   const env = summary.environment;
   const js = summary.bundleSize.shippedJsComparison;
@@ -121,8 +165,8 @@ function printFinalReport(summary) {
   console.log(line('Change        ', 'change'));
   if (summary.inp.aa) console.log(line('Baseline copy ', 'aa') + '   <- A/A control');
   for (const [v, label] of [['baseline', 'Baseline'], ['change', 'Change'], ['aa', 'A/A copy']]) {
-    if (!an.variants[v]) continue;
     const p = an.variants[v];
+    if (!p) continue;
     console.log(
       `   - Pooled ${label.padEnd(8)} (${p.interactionsPooled} interactions): p95 ${p.pooledP95Ms} ms, 95% CI ${fmtCi(p.pooledP95Ci95Ms)} | p50 ${p.pooledP50Ms} ms`
     );
@@ -138,17 +182,8 @@ function printFinalReport(summary) {
     );
   }
   console.log(`   - VERDICT: ${an.verdict}`);
-  console.log('----------------------------------------------------------------------------');
-  console.log('3) PER INTERACTION TYPE (mean INP, ms; n = interactions pooled per variant)');
-  for (const [type, e] of Object.entries(an.perInteractionType)) {
-    const d = e.changeMinusBaselineMeanMs;
-    const ci = e.changeMinusBaselineMeanCi95Ms;
-    console.log(
-      `   - ${type.padEnd(8)} n=${e.baseline.n} | Baseline mean ${e.baseline.meanMs} (p95 ${e.baseline.p95Ms}) | Change mean ${e.change.meanMs} (p95 ${e.change.p95Ms})` +
-        (d === undefined ? '' : ` | diff ${d} ms, 95% CI ${fmtCi(ci)}${e.changeMinusBaselineSignificant ? ' *' : ''}`)
-    );
-  }
-  console.log('   (* = 95% CI excludes 0)');
+  printPerInteractionSection(an, fmtCi);
+  printEngineAndQualitySection(an);
   console.log('============================================================================\n');
 }
 
@@ -160,7 +195,7 @@ function readRunLogs() {
   return files.map((f) => JSON.parse(readFileSync(resolve(RESULTS_DIR, f), 'utf8')));
 }
 
-function buildSummary({ runLogs, bundleReport, environment, cpuThrottleRate, generatedAt }) {
+function buildSummary({ runLogs, bundleReport, environment, cpuThrottleRate, generatedAt, warmupPasses }) {
   const analysis = buildInpAnalysis(runLogs);
   const hasAA = Boolean(runLogs[0].aa);
   const inp = {
@@ -168,6 +203,7 @@ function buildSummary({ runLogs, bundleReport, environment, cpuThrottleRate, gen
     eventTimingQuantizationNote:
       'Per W3C Event Timing API specification, Chromium quantizes interaction durations to multiples of 8 ms with a minimum observable durationThreshold floor of 16 ms. Sub-16 ms interactions are counted in the <=8 ms bucket so p50/p95 denominators reflect all 60 discrete interactions per run.',
     runsCount: runLogs.length,
+    ...(warmupPasses === undefined ? {} : { warmupPassesDiscarded: warmupPasses }),
     cpuThrottleRate,
     interactionsPerRun: runLogs[0].baseline.scriptedInteractions,
     baseline: legacyVariantStats(runLogs, 'baseline'),
@@ -207,13 +243,14 @@ async function runReplay({ writeSummaryInReplay }) {
   const runLogs = readRunLogs();
   const bundleReport = JSON.parse(readFileSync(resolve(RESULTS_DIR, 'bundle-size.json'), 'utf8'));
   const oldSummaryPath = resolve(RESULTS_DIR, 'summary.json');
-  const old = existsSync(oldSummaryPath) ? JSON.parse(readFileSync(oldSummaryPath, 'utf8')) : null;
+  const prev = existsSync(oldSummaryPath) ? JSON.parse(readFileSync(oldSummaryPath, 'utf8')) : null;
   const summary = buildSummary({
     runLogs,
     bundleReport,
-    environment: old?.environment || getMachineMetadata(runLogs[0].chromiumVersion),
+    environment: prev?.environment || getMachineMetadata(runLogs[0].chromiumVersion),
     cpuThrottleRate: runLogs[0].cpuThrottleRate,
-    generatedAt: old?.generatedAt || new Date().toISOString(),
+    generatedAt: prev?.generatedAt || new Date().toISOString(),
+    warmupPasses: prev?.inp?.warmupPassesDiscarded,
   });
   if (writeSummaryInReplay) {
     writeFileSync(oldSummaryPath, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
@@ -224,20 +261,31 @@ async function runReplay({ writeSummaryInReplay }) {
 }
 
 export async function runFullMeasurement() {
-  const { runs, cpuThrottleRate, writeResults, replay, writeSummaryInReplay } = parseCliArgs(process.argv);
+  const { runs, cpuThrottleRate, writeResults, replay, writeSummaryInReplay, outDir, warmup } = parseCliArgs(process.argv);
+  RESULTS_DIR = outDir;
   if (replay) return runReplay({ writeSummaryInReplay });
 
   console.log(`[1/3] Building production apps and measuring shipped bundle sizes...`);
-  const bundleReport = measureBundleSizes({ runBuild: true, writeResult: writeResults });
+  const isDefaultOut = RESULTS_DIR === DEFAULT_RESULTS_DIR;
+  const bundleReport = measureBundleSizes({ runBuild: true, writeResult: writeResults && isDefaultOut });
+  if (writeResults && !isDefaultOut) {
+    mkdirSync(RESULTS_DIR, { recursive: true });
+    writeFileSync(resolve(RESULTS_DIR, 'bundle-size.json'), `${JSON.stringify(bundleReport, null, 2)}\n`, 'utf8');
+  }
   printBundleSummary(bundleReport);
 
   console.log(
     `\n[2/3] Running ${runs} rotating Playwright Chromium INP runs (Baseline, Change, A/A Baseline copy; ${cpuThrottleRate}x CPU throttle, cache disabled)...`
   );
   console.log('      Tip: close background apps and plug in AC power; do not touch the machine while it runs.');
+  if (warmup > 0) console.log(`      ${warmup} discarded warm-up pass(es) of every variant run first (cold-clone effects), then ${runs} recorded runs.`);
   const inpResult = await measureInpRuns({
     runs,
     cpuThrottleRate,
+    warmupPasses: warmup,
+    onWarmupComplete(n, total) {
+      console.log(`  Warm-up ${n}/${total} done (discarded).`);
+    },
     onRunComplete(runRecord) {
       console.log(
         `  Run #${runRecord.runNumber}/${runs} (order: ${runRecord.executionOrder.join(' -> ')}): ` +
@@ -252,6 +300,7 @@ export async function runFullMeasurement() {
     environment: getMachineMetadata(inpResult.chromiumVersion),
     cpuThrottleRate,
     generatedAt: new Date().toISOString(),
+    warmupPasses: warmup,
   });
 
   if (writeResults) {

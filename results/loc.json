@@ -1,0 +1,32 @@
+{
+  "definition": "codeLines = non-blank lines that are not comment-only; only files that differ between Baseline and Change are counted (shared base.css and generated HTML are identical).",
+  "javascript": {
+    "baseline": {
+      "file": "apps/baseline/main.js",
+      "physicalLines": 89,
+      "codeLines": 70
+    },
+    "change": {
+      "file": null,
+      "physicalLines": 0,
+      "codeLines": 0
+    },
+    "removedPhysicalLines": 89,
+    "removedCodeLines": 70
+  },
+  "css": {
+    "baseline": {
+      "file": "apps/baseline/baseline.css",
+      "physicalLines": 45,
+      "codeLines": 34
+    },
+    "change": {
+      "file": "apps/change/change.css",
+      "physicalLines": 56,
+      "codeLines": 44
+    },
+    "addedPhysicalLines": 11,
+    "addedCodeLines": 10
+  },
+  "netCodeLines": -60
+}

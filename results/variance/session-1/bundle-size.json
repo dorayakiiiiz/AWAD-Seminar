@@ -1,0 +1,368 @@
+{
+  "measuredAt": "2026-12-10T04:59:36.129Z",
+  "unitDefinitions": {
+    "KB": "1 KB = 1000 bytes (decimal kB, matching Vite build output and Chrome DevTools Network)",
+    "KiB": "1 KiB = 1024 bytes (binary KiB)",
+    "gzip": "Node.js zlib.gzipSync default compression (level 6, matching Vite)",
+    "brotli": "Node.js zlib.brotliCompressSync quality 11"
+  },
+  "shippedJsComparison": {
+    "baseline": {
+      "fileCount": 1,
+      "rawBytes": 17886,
+      "rawKB": 17.89,
+      "rawKiB": 17.47,
+      "gzipBytes": 7208,
+      "gzipKB": 7.21,
+      "gzipKiB": 7.04,
+      "brotliBytes": 6448,
+      "brotliKB": 6.45,
+      "brotliKiB": 6.3
+    },
+    "change": {
+      "fileCount": 0,
+      "rawBytes": 0,
+      "rawKB": 0,
+      "rawKiB": 0,
+      "gzipBytes": 0,
+      "gzipKB": 0,
+      "gzipKiB": 0,
+      "brotliBytes": 0,
+      "brotliKB": 0,
+      "brotliKiB": 0
+    },
+    "delta": {
+      "rawBytes": -17886,
+      "rawKB": -17.89,
+      "rawKiB": -17.47,
+      "rawPercent": -100,
+      "gzipBytes": -7208,
+      "gzipKB": -7.21,
+      "gzipKiB": -7.04,
+      "gzipPercent": -100,
+      "brotliBytes": -6448,
+      "brotliKB": -6.45,
+      "brotliKiB": -6.3,
+      "brotliPercent": -100
+    }
+  },
+  "cssComparison": {
+    "baseline": {
+      "fileCount": 1,
+      "rawBytes": 3954,
+      "rawKB": 3.95,
+      "rawKiB": 3.86,
+      "gzipBytes": 1302,
+      "gzipKB": 1.3,
+      "gzipKiB": 1.27,
+      "brotliBytes": 1086,
+      "brotliKB": 1.09,
+      "brotliKiB": 1.06
+    },
+    "change": {
+      "fileCount": 1,
+      "rawBytes": 4189,
+      "rawKB": 4.19,
+      "rawKiB": 4.09,
+      "gzipBytes": 1406,
+      "gzipKB": 1.41,
+      "gzipKiB": 1.37,
+      "brotliBytes": 1187,
+      "brotliKB": 1.19,
+      "brotliKiB": 1.16
+    },
+    "delta": {
+      "rawBytes": 235,
+      "rawKB": 0.23,
+      "rawKiB": 0.23,
+      "rawPercent": 5.94,
+      "gzipBytes": 104,
+      "gzipKB": 0.1,
+      "gzipKiB": 0.1,
+      "gzipPercent": 7.99,
+      "brotliBytes": 101,
+      "brotliKB": 0.1,
+      "brotliKiB": 0.1,
+      "brotliPercent": 9.3
+    }
+  },
+  "htmlComparison": {
+    "baseline": {
+      "fileCount": 1,
+      "rawBytes": 390144,
+      "rawKB": 390.14,
+      "rawKiB": 381,
+      "gzipBytes": 14482,
+      "gzipKB": 14.48,
+      "gzipKiB": 14.14,
+      "brotliBytes": 6600,
+      "brotliKB": 6.6,
+      "brotliKiB": 6.45
+    },
+    "change": {
+      "fileCount": 1,
+      "rawBytes": 399067,
+      "rawKB": 399.07,
+      "rawKiB": 389.71,
+      "gzipBytes": 15782,
+      "gzipKB": 15.78,
+      "gzipKiB": 15.41,
+      "brotliBytes": 7040,
+      "brotliKB": 7.04,
+      "brotliKiB": 6.88
+    },
+    "delta": {
+      "rawBytes": 8923,
+      "rawKB": 8.92,
+      "rawKiB": 8.71,
+      "rawPercent": 2.29,
+      "gzipBytes": 1300,
+      "gzipKB": 1.3,
+      "gzipKiB": 1.27,
+      "gzipPercent": 8.98,
+      "brotliBytes": 440,
+      "brotliKB": 0.44,
+      "brotliKiB": 0.43,
+      "brotliPercent": 6.67
+    }
+  },
+  "totalPayloadComparison": {
+    "baseline": {
+      "fileCount": 3,
+      "rawBytes": 411984,
+      "rawKB": 411.98,
+      "rawKiB": 402.33,
+      "gzipBytes": 22992,
+      "gzipKB": 22.99,
+      "gzipKiB": 22.45,
+      "brotliBytes": 14134,
+      "brotliKB": 14.13,
+      "brotliKiB": 13.8
+    },
+    "change": {
+      "fileCount": 2,
+      "rawBytes": 403256,
+      "rawKB": 403.26,
+      "rawKiB": 393.8,
+      "gzipBytes": 17188,
+      "gzipKB": 17.19,
+      "gzipKiB": 16.79,
+      "brotliBytes": 8227,
+      "brotliKB": 8.23,
+      "brotliKiB": 8.03
+    },
+    "delta": {
+      "rawBytes": -8728,
+      "rawKB": -8.73,
+      "rawKiB": -8.52,
+      "rawPercent": -2.12,
+      "gzipBytes": -5804,
+      "gzipKB": -5.8,
+      "gzipKiB": -5.67,
+      "gzipPercent": -25.24,
+      "brotliBytes": -5907,
+      "brotliKB": -5.91,
+      "brotliKiB": -5.77,
+      "brotliPercent": -41.79
+    }
+  },
+  "variants": {
+    "baseline": {
+      "files": [
+        {
+          "path": "assets/index-Bb8PnENV.css",
+          "type": "css",
+          "rawBytes": 3954,
+          "rawKB": 3.95,
+          "rawKiB": 3.86,
+          "gzipBytes": 1302,
+          "gzipKB": 1.3,
+          "gzipKiB": 1.27,
+          "brotliBytes": 1086,
+          "brotliKB": 1.09,
+          "brotliKiB": 1.06
+        },
+        {
+          "path": "assets/index-BcdDgTw8.js",
+          "type": "js",
+          "rawBytes": 17886,
+          "rawKB": 17.89,
+          "rawKiB": 17.47,
+          "gzipBytes": 7208,
+          "gzipKB": 7.21,
+          "gzipKiB": 7.04,
+          "brotliBytes": 6448,
+          "brotliKB": 6.45,
+          "brotliKiB": 6.3
+        },
+        {
+          "path": "index.html",
+          "type": "html",
+          "rawBytes": 390144,
+          "rawKB": 390.14,
+          "rawKiB": 381,
+          "gzipBytes": 14482,
+          "gzipKB": 14.48,
+          "gzipKiB": 14.14,
+          "brotliBytes": 6600,
+          "brotliKB": 6.6,
+          "brotliKiB": 6.45
+        }
+      ],
+      "byType": {
+        "js": {
+          "fileCount": 1,
+          "rawBytes": 17886,
+          "rawKB": 17.89,
+          "rawKiB": 17.47,
+          "gzipBytes": 7208,
+          "gzipKB": 7.21,
+          "gzipKiB": 7.04,
+          "brotliBytes": 6448,
+          "brotliKB": 6.45,
+          "brotliKiB": 6.3
+        },
+        "css": {
+          "fileCount": 1,
+          "rawBytes": 3954,
+          "rawKB": 3.95,
+          "rawKiB": 3.86,
+          "gzipBytes": 1302,
+          "gzipKB": 1.3,
+          "gzipKiB": 1.27,
+          "brotliBytes": 1086,
+          "brotliKB": 1.09,
+          "brotliKiB": 1.06
+        },
+        "html": {
+          "fileCount": 1,
+          "rawBytes": 390144,
+          "rawKB": 390.14,
+          "rawKiB": 381,
+          "gzipBytes": 14482,
+          "gzipKB": 14.48,
+          "gzipKiB": 14.14,
+          "brotliBytes": 6600,
+          "brotliKB": 6.6,
+          "brotliKiB": 6.45
+        },
+        "other": {
+          "fileCount": 0,
+          "rawBytes": 0,
+          "rawKB": 0,
+          "rawKiB": 0,
+          "gzipBytes": 0,
+          "gzipKB": 0,
+          "gzipKiB": 0,
+          "brotliBytes": 0,
+          "brotliKB": 0,
+          "brotliKiB": 0
+        }
+      },
+      "total": {
+        "fileCount": 3,
+        "rawBytes": 411984,
+        "rawKB": 411.98,
+        "rawKiB": 402.33,
+        "gzipBytes": 22992,
+        "gzipKB": 22.99,
+        "gzipKiB": 22.45,
+        "brotliBytes": 14134,
+        "brotliKB": 14.13,
+        "brotliKiB": 13.8
+      }
+    },
+    "change": {
+      "files": [
+        {
+          "path": "assets/index-DT7v2jBf.css",
+          "type": "css",
+          "rawBytes": 4189,
+          "rawKB": 4.19,
+          "rawKiB": 4.09,
+          "gzipBytes": 1406,
+          "gzipKB": 1.41,
+          "gzipKiB": 1.37,
+          "brotliBytes": 1187,
+          "brotliKB": 1.19,
+          "brotliKiB": 1.16
+        },
+        {
+          "path": "index.html",
+          "type": "html",
+          "rawBytes": 399067,
+          "rawKB": 399.07,
+          "rawKiB": 389.71,
+          "gzipBytes": 15782,
+          "gzipKB": 15.78,
+          "gzipKiB": 15.41,
+          "brotliBytes": 7040,
+          "brotliKB": 7.04,
+          "brotliKiB": 6.88
+        }
+      ],
+      "byType": {
+        "js": {
+          "fileCount": 0,
+          "rawBytes": 0,
+          "rawKB": 0,
+          "rawKiB": 0,
+          "gzipBytes": 0,
+          "gzipKB": 0,
+          "gzipKiB": 0,
+          "brotliBytes": 0,
+          "brotliKB": 0,
+          "brotliKiB": 0
+        },
+        "css": {
+          "fileCount": 1,
+          "rawBytes": 4189,
+          "rawKB": 4.19,
+          "rawKiB": 4.09,
+          "gzipBytes": 1406,
+          "gzipKB": 1.41,
+          "gzipKiB": 1.37,
+          "brotliBytes": 1187,
+          "brotliKB": 1.19,
+          "brotliKiB": 1.16
+        },
+        "html": {
+          "fileCount": 1,
+          "rawBytes": 399067,
+          "rawKB": 399.07,
+          "rawKiB": 389.71,
+          "gzipBytes": 15782,
+          "gzipKB": 15.78,
+          "gzipKiB": 15.41,
+          "brotliBytes": 7040,
+          "brotliKB": 7.04,
+          "brotliKiB": 6.88
+        },
+        "other": {
+          "fileCount": 0,
+          "rawBytes": 0,
+          "rawKB": 0,
+          "rawKiB": 0,
+          "gzipBytes": 0,
+          "gzipKB": 0,
+          "gzipKiB": 0,
+          "brotliBytes": 0,
+          "brotliKB": 0,
+          "brotliKiB": 0
+        }
+      },
+      "total": {
+        "fileCount": 2,
+        "rawBytes": 403256,
+        "rawKB": 403.26,
+        "rawKiB": 393.8,
+        "gzipBytes": 17188,
+        "gzipKB": 17.19,
+        "gzipKiB": 16.79,
+        "brotliBytes": 8227,
+        "brotliKB": 8.23,
+        "brotliKiB": 8.03
+      }
+    }
+  }
+}

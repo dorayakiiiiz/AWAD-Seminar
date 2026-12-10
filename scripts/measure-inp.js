@@ -215,6 +215,11 @@ async function runInteractionWorkload(page) {
   return scriptedInteractions;
 }
 
+async function readEngineMetrics(cdp) {
+  const { metrics } = await cdp.send('Performance.getMetrics');
+  return Object.fromEntries(metrics.map((m) => [m.name, m.value]));
+}
+
 async function measureSingleVariant(browser, variantName, baseUrl, cpuThrottleRate) {
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
@@ -223,6 +228,7 @@ async function measureSingleVariant(browser, variantName, baseUrl, cpuThrottleRa
   const cdp = await context.newCDPSession(page);
 
   await cdp.send('Network.enable');
+  await cdp.send('Performance.enable');
   await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
   if (cpuThrottleRate > 1) {
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuThrottleRate });
@@ -306,8 +312,31 @@ async function measureSingleVariant(browser, variantName, baseUrl, cpuThrottleRa
       })
   );
 
+  const engineBefore = await readEngineMetrics(cdp);
   const scriptedInteractions = await runInteractionWorkload(page);
   const rawData = await page.evaluate(() => window.__flushInpRecords());
+  // Engine-side cost of the workload (CDP Performance domain; durations scale with the CPU throttle).
+  let engineMetrics = null;
+  try {
+    await cdp.send('HeapProfiler.enable');
+    await cdp.send('HeapProfiler.collectGarbage');
+    const engineAfter = await readEngineMetrics(cdp);
+    const d = (name) => Number(((engineAfter[name] - engineBefore[name]) * 1000).toFixed(2));
+    engineMetrics = {
+      jsHeapUsedMB: Number((engineAfter.JSHeapUsedSize / 1048576).toFixed(3)),
+      domNodes: engineAfter.Nodes,
+      scriptMs: d('ScriptDuration'),
+      layoutMs: d('LayoutDuration'),
+      recalcStyleMs: d('RecalcStyleDuration'),
+      taskMs: d('TaskDuration'),
+      layoutCount: engineAfter.LayoutCount - engineBefore.LayoutCount,
+      recalcStyleCount: engineAfter.RecalcStyleCount - engineBefore.RecalcStyleCount,
+    };
+  } catch (err) {
+    // Non-Chromium engines without CDP HeapProfiler/Performance leave engineMetrics null.
+    if (process.env.DEBUG_CDP) console.warn('CDP engineMetrics unavailable:', err.message);
+    engineMetrics = null;
+  }
 
   await cdp.detach().catch(() => {});
   await page.close();
@@ -367,6 +396,7 @@ async function measureSingleVariant(browser, variantName, baseUrl, cpuThrottleRa
       meanPresentationDelayMs: avg(presentationDelaysSorted),
       p95PresentationDelayMs: computePercentile(presentationDelaysSorted, 95),
     },
+    engineMetrics,
     allDurationsSortedMs: allInteractionDurations,
     observedInteractions: rawData.entries,
   };
@@ -380,86 +410,122 @@ export const DEFAULT_VARIANTS = [
   { name: 'aa', dist: 'baseline' },
 ];
 
-export async function measureInpRuns({
-  runs = 12,
-  cpuThrottleRate = 4,
-  variants = DEFAULT_VARIANTS,
-  onRunComplete,
-} = {}) {
-  const dists = [...new Set(variants.map((v) => v.dist))];
+function runSequentially(items, stepFn) {
+  return items.reduce((chain, item, index) => chain.then(() => stepFn(item, index)), Promise.resolve());
+}
+
+function ensureBuiltDists(dists) {
   for (const d of dists) {
     if (!existsSync(join(ROOT_DIR, 'dist', d))) {
       throw new Error(`Missing dist/${d}. Run the build first.`);
     }
   }
+}
+
+function primeBrowserProcess(browser, dists, servers) {
+  return runSequentially(dists, async (d) => {
+    const warmupCtx = await browser.newContext();
+    const warmupPage = await warmupCtx.newPage();
+    await warmupPage.goto(servers[d].url, { waitUntil: 'load' });
+    await warmupCtx.close();
+  });
+}
+
+function runDiscardedWarmups({ browser, warmupPasses, names, servers, distOf, cpuThrottleRate, onWarmupComplete }) {
+  const passes = Array.from({ length: warmupPasses }, (_, idx) => idx + 1);
+  return runSequentially(passes, async (passNumber) => {
+    await runSequentially(names, (variant) =>
+      measureSingleVariant(browser, variant, servers[distOf[variant]].url, cpuThrottleRate)
+    );
+    onWarmupComplete?.(passNumber, warmupPasses);
+  });
+}
+
+async function executeSingleRotatedRun({
+  browser,
+  runIndex,
+  names,
+  servers,
+  distOf,
+  cpuThrottleRate,
+  browserVersion,
+}) {
+  const shift = runIndex % names.length;
+  const order = [...names.slice(shift), ...names.slice(0, shift)];
+  const startedAt = new Date().toISOString();
+  const results = {};
+
+  await runSequentially(order, async (variant) => {
+    results[variant] = await measureSingleVariant(browser, variant, servers[distOf[variant]].url, cpuThrottleRate);
+  });
+
+  const runRecord = {
+    runNumber: runIndex + 1,
+    startedAt,
+    completedAt: new Date().toISOString(),
+    executionOrder: order,
+    cpuThrottleRate,
+    chromiumVersion: browserVersion,
+    ...results,
+  };
+  if (results.baseline && results.change) {
+    runRecord.deltaP95Ms = Number((results.change.p95InpMs - results.baseline.p95InpMs).toFixed(2));
+  }
+  if (results.baseline && results.aa) {
+    runRecord.aaDeltaP95Ms = Number((results.aa.p95InpMs - results.baseline.p95InpMs).toFixed(2));
+  }
+  return runRecord;
+}
+
+export async function measureInpRuns({
+  runs = 12,
+  cpuThrottleRate = 4,
+  variants = DEFAULT_VARIANTS,
+  warmupPasses = 1,
+  onWarmupComplete,
+  onRunComplete,
+} = {}) {
+  const dists = [...new Set(variants.map((v) => v.dist))];
+  ensureBuiltDists(dists);
 
   const servers = {};
-  for (const d of dists) servers[d] = await startStaticServer(join(ROOT_DIR, 'dist', d));
+  await runSequentially(dists, async (d) => {
+    servers[d] = await startStaticServer(join(ROOT_DIR, 'dist', d));
+  });
   const browser = await chromium.launch({ headless: true });
   const browserVersion = browser.version();
   const names = variants.map((v) => v.name);
   const distOf = Object.fromEntries(variants.map((v) => [v.name, v.dist]));
-
   const runLogs = [];
 
   try {
-    // Unrecorded warm-up check of Playwright browser process (1 quick load each, discarded)
-    // so run 1 does not pay cold Chromium binary startup jitter.
-    for (const d of dists) {
-      const warmupCtx = await browser.newContext();
-      const warmupPage = await warmupCtx.newPage();
-      await warmupPage.goto(servers[d].url, { waitUntil: 'load' });
-      await warmupCtx.close();
-    }
+    await primeBrowserProcess(browser, dists, servers);
+    await runDiscardedWarmups({ browser, warmupPasses, names, servers, distOf, cpuThrottleRate, onWarmupComplete });
 
-    for (let i = 0; i < runs; i += 1) {
-      const runNumber = i + 1;
-      // Rotate the order each run (balanced when runs is a multiple of the variant count)
-      // to cancel position/thermal effects.
-      const shift = i % names.length;
-      const order = [...names.slice(shift), ...names.slice(0, shift)];
-      const startedAt = new Date().toISOString();
-      const results = {};
-
-      for (const variant of order) {
-        results[variant] = await measureSingleVariant(
-          browser,
-          variant,
-          servers[distOf[variant]].url,
-          cpuThrottleRate
-        );
-      }
-
-      const runRecord = {
-        runNumber,
-        startedAt,
-        completedAt: new Date().toISOString(),
-        executionOrder: order,
+    const runIndices = Array.from({ length: runs }, (_, idx) => idx);
+    await runSequentially(runIndices, async (runIndex) => {
+      const runRecord = await executeSingleRotatedRun({
+        browser,
+        runIndex,
+        names,
+        servers,
+        distOf,
         cpuThrottleRate,
-        chromiumVersion: browserVersion,
-        ...results,
-      };
-      if (results.baseline && results.change) {
-        runRecord.deltaP95Ms = Number((results.change.p95InpMs - results.baseline.p95InpMs).toFixed(2));
-      }
-      if (results.baseline && results.aa) {
-        runRecord.aaDeltaP95Ms = Number((results.aa.p95InpMs - results.baseline.p95InpMs).toFixed(2));
-      }
-
+        browserVersion,
+      });
       runLogs.push(runRecord);
-      if (onRunComplete) {
-        onRunComplete(runRecord);
-      }
-    }
+      onRunComplete?.(runRecord);
+    });
   } finally {
     await browser.close();
-    for (const d of dists) await servers[d].close();
+    await runSequentially(dists, (d) => servers[d].close());
   }
 
   return {
     chromiumVersion: browserVersion,
     cpuThrottleRate,
     runsCount: runs,
+    warmupPasses,
     runLogs,
   };
 }
