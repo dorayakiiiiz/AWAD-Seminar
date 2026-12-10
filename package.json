@@ -19,6 +19,9 @@
     "measure": "node scripts/measure.js",
     "measure:replay": "node scripts/measure.js --replay",
     "measure:ablation": "node scripts/measure-ablation.js",
+    "measure:loc": "node scripts/measure-loc.js",
+    "verify": "node scripts/verify-claims.js",
+    "measure:variance": "node scripts/summarize-variance.js",
     "parity": "node scripts/screenshot-parity.js",
     "slides": "node scripts/build-slides.js"
   },

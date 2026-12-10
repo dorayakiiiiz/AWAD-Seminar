@@ -21,3 +21,6 @@ PHAN_CONG_CONG_VIEC.md
 # Local submission packages & extracted copies (DO NOT push to repo)
 *.zip
 23120197-23120199-23120228_*/
+
+# Temporary slide export when slides.pdf is locked by a PDF viewer
+slides.new.pdf

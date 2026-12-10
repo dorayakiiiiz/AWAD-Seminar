@@ -36,7 +36,7 @@ function openPopover(card, trigger, panel) {
     computePosition(trigger, panel, {
       placement: 'bottom',
       strategy: 'fixed',
-      middleware: [offset(8), flip(), shift({ padding: 12 })],
+      middleware: [offset(8), flip(), shift({ padding: 0 })],
     }).then(({ x, y }) => {
       Object.assign(panel.style, {
         left: `${Math.round(x)}px`,

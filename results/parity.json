@@ -1,7 +1,7 @@
 {
   "baseline-card5": {
     "panel": {
-      "x": 1168,
+      "x": 1180,
       "y": 264,
       "w": 260,
       "h": 122
@@ -61,7 +61,7 @@
   },
   "baseline-card200": {
     "panel": {
-      "x": 1168,
+      "x": 1180,
       "y": 702,
       "w": 260,
       "h": 122
@@ -120,11 +120,11 @@
     "panelBelowTrigger": false
   },
   "delta-card5": {
-    "horizontalOffsetPx": 12,
+    "horizontalOffsetPx": 0,
     "verticalOffsetPx": 0
   },
   "delta-card200": {
-    "horizontalOffsetPx": 12,
+    "horizontalOffsetPx": 0,
     "verticalOffsetPx": 0
   }
 }

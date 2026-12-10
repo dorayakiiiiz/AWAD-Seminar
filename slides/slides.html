@@ -1,187 +1,281 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>AWAD Seminar D2 — CSS thay JavaScript</title>
+<title>AWAD Seminar D2 — CSS replacing JavaScript</title>
 <style>
-  @page { size: 1280px 720px; margin: 0; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; }
-  .slide { width: 1280px; height: 720px; padding: 48px 64px; page-break-after: always; position: relative; overflow: hidden; background: #fff; }
-  .slide:last-child { page-break-after: auto; }
-  h1 { font-size: 44px; margin: 0 0 18px; line-height: 1.15; }
-  h2 { font-size: 34px; margin: 0 0 22px; color: #0b3d91; }
-  h3 { font-size: 22px; margin: 0 0 8px; }
-  p, li { font-size: 24px; line-height: 1.4; margin: 6px 0; }
-  ul { margin: 6px 0 0 24px; padding: 0; }
-  .muted { color: #475569; font-size: 20px; }
-  .title { background: #0f172a; color: #fff; display: flex; flex-direction: column; justify-content: center; }
-  .title h1 { font-size: 52px; }
-  .title p { color: #cbd5e1; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .card { border: 2px solid #e2e8f0; border-radius: 14px; padding: 18px 22px; background: #f8fafc; }
-  .big { font-size: 64px; font-weight: 700; line-height: 1; }
-  .ok { color: #047857; } .bad { color: #b91c1c; } .blue { color: #1d4ed8; }
-  table { border-collapse: collapse; width: 100%; font-size: 22px; }
-  th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: center; }
-  th { background: #e0e7ff; }
-  td:first-child, th:first-child { text-align: left; }
-  code { background: #eef2ff; padding: 1px 6px; border-radius: 5px; font-size: 0.9em; }
-  .foot { position: absolute; left: 64px; bottom: 22px; font-size: 16px; color: #64748b; }
-  img { width: 100%; border-radius: 8px; border: 1px solid #cbd5e1; }
-  .warn { background: #fef3c7; border-color: #f59e0b; }
-  .bar { height: 26px; border-radius: 6px; margin: 4px 0 10px; color: #fff; font-size: 18px; padding-left: 10px; line-height: 26px; }
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Segoe UI", system-ui, Arial, sans-serif; color: #0f172a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide { width: 1280px; height: 720px; position: relative; overflow: hidden; background: #fff; page-break-after: always; padding: 0 72px; }
+.slide:last-child { page-break-after: auto; }
+.hdr { position: absolute; left: 72px; right: 72px; top: 52px; height: 36px; border-bottom: 1px solid #e5e9ef; display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; letter-spacing: .06em; color: #64748b; text-transform: uppercase; }
+.ftr { position: absolute; left: 72px; right: 72px; bottom: 36px; height: 40px; border-top: 1px solid #eef1f5; display: flex; justify-content: space-between; align-items: flex-end; font-size: 13px; color: #94a3b8; padding-bottom: 2px; }
+.content { position: absolute; left: 72px; right: 72px; top: 108px; bottom: 90px; }
+h1 { font-size: 52px; line-height: 1.12; font-weight: 800; margin: 18px 0 22px; letter-spacing: -.01em; }
+h2 { font-size: 34px; font-weight: 800; margin: 0 0 20px; letter-spacing: -.01em; line-height: 1.15; }
+h3 { font-size: 19px; font-weight: 700; margin: 6px 0 8px; }
+p { margin: 6px 0; font-size: 17px; line-height: 1.45; color: #334155; }
+b { color: #0f172a; }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: .86em; background: #eef2f7; border-radius: 6px; padding: 1px 6px; color: #1e293b; }
+code.big { font-size: .9em; padding: 2px 10px; }
+.title-content { top: 190px; }
+.pill { display: inline-block; background: #eef4ff; color: #1d4ed8; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 8px 18px; }
+.authors { font-size: 20px; color: #475569; margin: 6px 0; }
+.repo { font-size: 17px; color: #64748b; }
+.quote { background: #f4f8fa; border-left: 4px solid #2563eb; border-radius: 12px; padding: 22px 28px; font-size: 20px; line-height: 1.6; font-weight: 600; color: #1e293b; margin-bottom: 22px; }
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 20px; }
+.cards2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 14px; }
+.cards2.tight { margin-top: 16px; margin-bottom: 8px; }
+.card { background: #f5f8fa; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 26px; }
+.card.blue { background: #eef5ff; border-color: #c7dcfa; }
+.card.warn { background: #fffaeb; border-color: #fde7a0; }
+.card.wide { margin-top: 4px; }
+.card.ci p { font-size: 18px; line-height: 1.6; margin: 10px 0; }
+.lbl { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: #334155; text-transform: uppercase; margin-bottom: 10px; }
+.lbl.blue { color: #1d4ed8; } .lbl.orange { color: #b45309; }
+.card p { font-size: 17px; color: #475569; }
+.num { font-size: 52px; font-weight: 900; line-height: 1.05; margin: 4px 0 8px; letter-spacing: -.02em; }
+.num.blue { color: #2563eb; } .num.green { color: #059669; } .num.orange { color: #d97706; } .num.dark { color: #0f172a; }
+ul { margin: 6px 0 0; padding-left: 20px; }
+li { font-size: 17.5px; line-height: 1.5; color: #334155; margin: 8px 0; }
+li::marker { color: #2563eb; }
+.tbl { width: 100%; border-collapse: collapse; margin: 6px 0 10px; }
+.tbl th { background: #f5f8fa; text-align: left; font-size: 13px; font-weight: 700; letter-spacing: .05em; color: #475569; padding: 13px 18px; border-bottom: 2px solid #e2e8f0; }
+.tbl td { padding: 14px 18px; border-bottom: 1px solid #eef1f5; font-size: 17px; color: #334155; vertical-align: middle; }
+.tbl.compact td { padding: 10px 18px; font-size: 16.5px; }
+.tbl.compact th { padding: 10px 18px; }
+.tbl td.hot { color: #b45309; }
+.note { font-size: 16px; color: #64748b; margin-top: 10px; }
+.note.big-note { font-size: 17px; color: #334155; margin-top: 22px; line-height: 1.55; }
+.bars { background: #f5f8fa; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 28px; }
+.bar { margin: 14px 0; }
+.bl { display: flex; justify-content: space-between; font-size: 16.5px; font-weight: 600; color: #1e293b; margin-bottom: 7px; }
+.track { height: 13px; border-radius: 8px; background: #e8edf3; overflow: hidden; }
+.fill { height: 100%; border-radius: 8px; }
+.fill.green { background: #10b981; } .fill.blue { background: #2563eb; } .fill.orange { background: #d97706; }
+.src li { font-size: 15.5px; margin: 7px 0; }
 </style>
 </head>
 <body>
-
-<section class="slide title">
-  <p>CSC13114 · Seminar AWAD (D2) · CQ2023/3</p>
-  <h1>CSS thay thế JavaScript:<br />Popover API, Anchor Positioning và Container Style Queries</h1>
-  <p>Giảm được bao nhiêu JS? INP có thay đổi không? Mất bao nhiêu độ phủ trình duyệt?</p>
-  <p>Nhóm 23120197-23120199-23120228 · Trà Văn Sỹ · Huỳnh Đức Thịnh · Lê Trung Thành Đạt</p>
-  <p>github.com/dorayakiiiiz/AWAD-Seminar</p>
+<section class="slide">
+  <div class="hdr"><span>CSC13114 · AWAD SEMINAR (D2)</span><span>TEAM 23120197 - 23120199 - 23120228</span></div>
+  <div class="content title-content">
+    <div class="pill">Empirical Study · 200 Interactive Components</div>
+    <h1>CSS Replacing JavaScript:<br />Popover, Anchor Positioning &amp; Container Style Queries</h1>
+    <p class="authors">Trà Văn Sỹ (23120197) · Huỳnh Đức Thịnh (23120199) · Lê Trung Thành Đạt (23120228)</p>
+    <p class="repo">github.com/dorayakiiiiz/AWAD-Seminar</p>
+  </div>
+  <div class="ftr"><span>HCMUS · CQ2023/3</span><span>1 / 13</span></div>
 </section>
 
-<section class="slide">
-  <h2>1. Câu hỏi nghiên cứu</h2>
-  <div class="card"><p>Thay logic định vị và trạng thái UI bằng JS (<b>Floating UI</b> + event listeners) bằng CSS thuần (<b>Popover API</b>, <b>Anchor Positioning</b>, <b>Container Style Queries</b>) trên <b>200</b> component có giảm được:</p>
-  <ul><li>kích thước JS phát hành (<b>KB</b>)?</li><li>p95 Interaction to Next Paint (<b>ms</b>)?</li></ul>
-  <p>và phải hy sinh bao nhiêu <b>% độ phủ trình duyệt</b>?</p></div>
-  <p class="muted" style="margin-top:22px">Trả lời bằng một lệnh chạy lại được: <code>npm run measure</code> → số liệu + log gốc trong <code>results/</code>.</p>
-  <div class="foot">Slide 2</div>
-</section>
-
-<section class="slide">
-  <h2>2. Thiết lập: cùng 200 thẻ, chỉ đổi cơ chế UI</h2>
-  <div class="grid2">
-    <div>
-      <table>
-        <tr><th></th><th>Baseline</th><th>Change</th></tr>
-        <tr><td>Toggle / dismiss</td><td>JS listeners</td><td>Popover API</td></tr>
-        <tr><td>Định vị</td><td>Floating UI 1.8.0</td><td>Anchor Positioning</td></tr>
-        <tr><td>State styling</td><td>classList</td><td><code>:has()</code> + style query</td></tr>
-      </table>
-      <p class="muted">Giữ cố định: máy, Vite 6.4.6, 200 card, <code>base.css</code>, viewport 1440×900, 60 tương tác, CPU 4×, tắt cache.</p>
-      <p class="muted"><b>Khác biệt kéo theo:</b> Top Layer (Change) vs <code>position: fixed</code> (Baseline); lệch ngang <b>12 px</b> do <code>shift(12)</code>.</p>
-    </div>
-    <div class="grid2" style="gap:12px">
-      <div><h3>Baseline</h3><img src="../results/screenshots/baseline-card200.png" /></div>
-      <div><h3>Change</h3><img src="../results/screenshots/change-card200.png" /></div>
+<section class="slide ">
+  <div class="hdr"><span>1. RESEARCH QUESTION</span><span>TOPIC D2</span></div>
+  <div class="content">
+    <h2>What are we measuring?</h2>
+    <div class="quote">“Does replacing JavaScript UI positioning and state logic (Floating UI and event listeners) with native CSS (Popover API, Anchor Positioning, and Container Style Queries) across <b>200 interactive components</b> reduce <b>shipped JS bundle size (KB)</b> and <b>p95 Interaction to Next Paint latency (ms)</b>, and what <b>browser coverage (%)</b> does it sacrifice?”</div>
+    <div class="cards3">
+      <div class="card"><div class="lbl">METRIC 1</div><h3>Shipped JS Size</h3><p>Minified raw KB &amp; gzip KB from Vite production builds, plus lines of JS removed.</p></div>
+      <div class="card"><div class="lbl">METRIC 2</div><h3>p95 INP Latency</h3><p>Event Timing API: 12 runs × 60 interactions per variant, 4x CPU throttle, A/A noise control.</p></div>
+      <div class="card"><div class="lbl">METRIC 3</div><h3>Browser Coverage</h3><p>Global % of users lost vs. the JS baseline (MDN versions, Can I use usage).</p></div>
     </div>
   </div>
-  <div class="foot">Slide 3 · ảnh: results/screenshots (npm run parity)</div>
+  <div class="ftr"><span>Part 1 · Văn Sỹ</span><span>2 / 13</span></div>
 </section>
 
-<section class="slide">
-  <h2>3. Phương pháp đo: chống nhiễu, có đối chứng A/A</h2>
-  <ul>
-    <li><b>12 runs</b>, mỗi run đo 3 biến thể xoay vòng: <b>Baseline</b>, <b>Change</b>, <b>Baseline copy (A/A)</b></li>
-    <li>Mỗi lượt: <code>BrowserContext</code> mới, cache tắt, CPU throttle <b>4×</b>, 60 tương tác (mở, chuyển, checkbox, Esc, click ngoài)</li>
-    <li>INP theo W3C Event Timing API; tổng <b>720</b> tương tác/biến thể</li>
-    <li>Khoảng tin cậy 95%: cluster bootstrap theo run (5000 lần, seed cố định)</li>
-    <li>A/A = đo lại chính Baseline → chênh lệch của A/A là <b>nhiễu thuần</b></li>
-    <li><code>npm run measure:replay</code> tính lại mọi số từ <code>results/run-*.json</code> không cần trình duyệt</li>
-  </ul>
-  <p class="muted">Máy: i5-12500H, 16 luồng, 15.73 GB · Windows 10.0.26300 · Node v25.0.0 · Chromium 159.0.8154.6 · Playwright 1.65.2</p>
-  <div class="foot">Slide 4</div>
-</section>
-
-<section class="slide">
-  <h2>4. Kết quả kích thước: bỏ hoàn toàn JS</h2>
-  <div class="grid2">
-    <div class="card"><h3>JS gzip</h3><div class="big ok">−7.21 KB</div><p>7.21 → 0.00 KB (−100%) · raw 17.89 → 0.00 KB</p></div>
-    <div class="card"><h3>Tổng HTML+CSS+JS (gzip)</h3><div class="big ok">−25.26%</div><p>23.00 → 17.19 KB (−5.81 KB)</p></div>
+<section class="slide ">
+  <div class="hdr"><span>2. EXPERIMENTAL SETUP</span><span>CONTROLLED VARIABLES</span></div>
+  <div class="content">
+    <h2>Same 200 DOM Cards, Only UI Logic Changes</h2>
+    <table class="tbl">
+      <thead><tr><th>DIMENSION</th><th>BASELINE ( APPS/BASELINE/ )</th><th>CHANGE ( APPS/CHANGE/ )</th></tr></thead>
+      <tbody>
+      <tr><td><b>DOM &amp; Layout</b></td><td>200 pre-rendered HTML cards + <code>base.css</code></td><td>Identical 200 cards + <code>base.css</code></td></tr>
+      <tr><td><b>Toggle &amp; Dismiss</b></td><td>JS <code>click</code>, <code>Escape</code>, click-outside listeners</td><td>Native HTML <b>Popover API</b> ( <code>popover="auto"</code> )</td></tr>
+      <tr><td><b>Positioning</b></td><td><code>@floating-ui/dom</code> 1.8.0 ( <code>autoUpdate</code>, <code>flip</code>, <code>shift</code> )</td><td><b>CSS Anchor Positioning</b> ( <code>position-area</code>, <code>position-try-fallbacks</code> )</td></tr>
+      <tr><td><b>State Styling</b></td><td>JS <code>classList.toggle</code> ( <code>.is-open</code>, <code>.is-priority</code> )</td><td><code>:has(:popover-open)</code> + <b>Container Style Queries</b></td></tr>
+      <tr><td><b>Panel position</b></td><td colspan="2"><b>0 px</b> offset between the two builds (cards 5 and 200, flip included), checked with <code>npm run parity</code></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Unavoidable differences: Change uses the browser Top Layer, Baseline uses <code>position: fixed</code>; Baseline sets <code>role</code> / <code>aria-expanded</code> by hand.</p>
   </div>
-  <table style="margin-top:24px">
-    <tr><th>Gzip</th><th>Baseline</th><th>Change</th><th>Chênh</th></tr>
-    <tr><td>JavaScript</td><td>7.21 KB</td><td>0.00 KB</td><td>−7.21 KB</td></tr>
-    <tr><td>CSS</td><td>1.30 KB</td><td>1.41 KB</td><td>+0.10 KB</td></tr>
-    <tr><td>HTML (200 thẻ)</td><td>14.48 KB</td><td>15.78 KB</td><td>+1.30 KB</td></tr>
-  </table>
-  <div class="foot">Slide 5 · results/bundle-size.json (tất định)</div>
+  <div class="ftr"><span>Part 1 · Văn Sỹ</span><span>3 / 13</span></div>
 </section>
 
-<section class="slide">
-  <h2>5. Kết quả INP: không cải thiện</h2>
-  <table>
-    <tr><th>INP (ms, bước lượng tử 8 ms)</th><th>Baseline</th><th>Change</th><th>A/A (nhiễu)</th></tr>
-    <tr><td>p95 theo từng run: median (min–max)</td><td>32 (32–40)</td><td>32 (32–40)</td><td>32 (32–40)</td></tr>
-    <tr><td>p95 gộp 720 tương tác [CI 95%]</td><td>32 [32, 32]</td><td>40 [32, 40]</td><td>32 [32, 32]</td></tr>
-    <tr><td>INP trung bình</td><td>25.43</td><td>26.62</td><td>25.50</td></tr>
-    <tr><td>p95 Presentation Delay</td><td>31.0</td><td>31.05</td><td>30.85</td></tr>
-  </table>
-  <div class="grid2" style="margin-top:22px">
-    <div class="card"><h3>p95: không khác biệt</h3><p>Chênh gộp 8 ms = 1 bước lượng tử; CI [0, 8] chứa 0.</p></div>
-    <div class="card"><h3>Trung bình: Change +1.19 ms</h3><p>CI [+0.63, +1.71]; A/A chỉ +0.07 [−0.32, +0.47]. ≈ 4.7%, rất nhỏ so với ngưỡng 200 ms.</p></div>
+<section class="slide ">
+  <div class="hdr"><span>3. MEASUREMENT METHODOLOGY</span><span>REPRODUCIBILITY</span></div>
+  <div class="content">
+    <h2>Single Command: <code class="big">npm run measure</code></h2>
+    <div class="cards2">
+      <div class="card"><div class="lbl">ANTI-BIAS CONTROLS</div><ul>
+        <li><b>1 discarded warm-up pass</b>, then <b>12 recorded runs</b></li>
+        <li><b>Fresh BrowserContext</b> per measurement with <code>Network.setCacheDisabled(true)</code></li>
+        <li><b>Rotating order</b> of Baseline, Change and an <b>A/A copy</b> of Baseline (pure noise)</li>
+        <li><b>Fixed 4x CPU throttle</b> on Chromium 159.0.8154.6 (Playwright 1.65.2)</li>
+      </ul></div>
+      <div class="card"><div class="lbl">EVENT TIMING &amp; STATISTICS</div><ul>
+        <li><b>60 interactions/run:</b> open, switch, priority toggle, scroll, Escape, click-outside (720 pooled per variant)</li>
+        <li>Grouped by <code>interactionId</code> with <code>performance.interactionCount</code> denominator</li>
+        <li><b>95% bootstrap CI</b> over runs; quality gate <b>GOOD / NOISY</b></li>
+        <li><code>npm run verify</code> checks your own run against our claims</li>
+      </ul></div>
+    </div>
   </div>
-  <div class="foot">Slide 6 · results/summary.json</div>
+  <div class="ftr"><span>Part 2 · Đức Thịnh</span><span>4 / 13</span></div>
 </section>
 
-<section class="slide">
-  <h2>6. Theo loại thao tác: chỉ "chuyển popover" chậm hơn rõ</h2>
-  <table>
-    <tr><th>Thao tác</th><th>n / biến thể</th><th>Baseline mean</th><th>Change mean</th><th>Change − Baseline [CI 95%]</th></tr>
-    <tr><td>open</td><td>108</td><td>30.89</td><td>29.93</td><td>−0.96 [−2.07, 0]</td></tr>
-    <tr><td><b>switch</b></td><td>288</td><td>25.39</td><td>27.81</td><td class="bad"><b>+2.42 [+1.69, +3.19]</b></td></tr>
-    <tr><td>checkbox</td><td>240</td><td>22.57</td><td>23.10</td><td>+0.53 [0, +1.10]</td></tr>
-    <tr><td>escape</td><td>60</td><td>27.87</td><td>30.00</td><td>+2.13 [−0.53, +5.07]</td></tr>
-    <tr><td>outside</td><td>24</td><td>24.00</td><td>24.33</td><td>+0.33 [−2.33, +3.00]</td></tr>
-  </table>
-  <p class="muted" style="margin-top:18px">Giả thuyết cũ "Top Layer / :has() / style queries làm Presentation Delay tăng" <b>không được dữ liệu ủng hộ</b> (31.0 vs 31.05 ms). Nguyên nhân thật: xem ablation ở slide sau.</p>
-  <div class="foot">Slide 7 · ms</div>
-</section>
-
-<section class="slide">
-  <h2 style="font-size:30px;margin-bottom:14px">7. Ablation: Anchor Positioning làm tăng INP, không phải Style Queries</h2>
-  <table style="font-size:19px">
-    <tr><th>Biến thể (12 runs × 60)</th><th>p95/run: median (min–max)</th><th>INP trung bình</th><th>Trung bình, thao tác switch</th></tr>
-    <tr><td>Baseline (Floating UI + JS)</td><td>32 (32–40)</td><td>25.83</td><td>25.94</td></tr>
-    <tr><td>Change (đủ 3 tính năng)</td><td>32 (32–40)</td><td>26.78</td><td>27.53</td></tr>
-    <tr><td>noSQ (bỏ Style Queries)</td><td>36 (32–40)</td><td>26.56</td><td>27.31</td></tr>
-    <tr><td>noAnchor (bỏ Anchor Positioning)</td><td>32 (32–40)</td><td>24.66</td><td>24.56</td></tr>
-  </table>
-  <div class="grid2" style="margin-top:14px">
-    <div class="card"><h3>Style Queries</h3><p>Change − noSQ = <b>+0.22 ms</b> [−0.10, +0.54] → <b>không có ý nghĩa</b></p></div>
-    <div class="card"><h3 class="bad">Anchor Positioning</h3><p>Change − noAnchor = <b>+2.12 ms</b> [+1.77, +2.53] (switch: +2.97 [+2.44, +3.56])</p></div>
+<section class="slide ">
+  <div class="hdr"><span>4. RESULTS · BUNDLE SIZE</span><span>RESULTS/BUNDLE-SIZE.JSON</span></div>
+  <div class="content">
+    <h2>Shipped JS Eliminated (100% Reduction)</h2>
+    <div class="cards3">
+      <div class="card blue"><div class="lbl">SHIPPED JS (RAW)</div><div class="num blue">-17.89 KB</div><p>17.89 KB → <b>0.00 KB</b> (-100%)</p></div>
+      <div class="card blue"><div class="lbl">SHIPPED JS (GZIP)</div><div class="num blue">-7.21 KB</div><p>7.21 KB → <b>0.00 KB</b> (-100%)</p></div>
+      <div class="card"><div class="lbl">TOTAL PAYLOAD (GZIP)</div><div class="num green">-25.24%</div><p>22.99 KB → <b>17.19 KB</b> (-5.80 KB)</p></div>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>ASSET TYPE (GZIP)</th><th>BASELINE</th><th>CHANGE</th><th>DELTA</th></tr></thead>
+      <tbody>
+      <tr><td>JavaScript</td><td>7.21 KB (7,208 B)</td><td>0.00 KB (0 B)</td><td><b>-7.21 KB (-100%)</b></td></tr>
+      <tr><td>CSS</td><td>1.30 KB (1,302 B)</td><td>1.41 KB (1,406 B)</td><td>+0.10 KB (+7.99%)</td></tr>
+      <tr><td>HTML (200 cards)</td><td>14.48 KB (14,482 B)</td><td>15.78 KB (15,782 B)</td><td>+1.30 KB (+8.98%)</td></tr>
+      <tr><td>Source lines that differ</td><td>JS 89 · CSS 45</td><td>JS 0 · CSS 56</td><td><b>-89 JS</b> · +11 CSS</td></tr>
+      </tbody>
+    </table>
   </div>
-  <p class="muted" style="margin-top:14px">noAnchor chỉ là phép thăm dò chi phí (panel ghim góc, không tương đương hành vi). Mọi chênh lệch &lt; 1 bước lượng tử 8 ms và &lt;&lt; 200 ms.</p>
-  <div class="foot">Slide 8 · results/ablation/summary.json</div>
+  <div class="ftr"><span>Part 2 · Đức Thịnh</span><span>5 / 13</span></div>
 </section>
 
-<section class="slide">
-  <h2>8. Độ phủ trình duyệt bị đánh đổi: ≈ 12%</h2>
-  <table>
-    <tr><th>Tính năng</th><th>Global usage</th><th>Chrome / Edge</th><th>Safari / iOS</th><th>Firefox</th></tr>
-    <tr><td>Popover API</td><td>≈ 93.95%</td><td>114+</td><td>17.0+</td><td>125+</td></tr>
-    <tr><td>Container Style Queries</td><td>≈ 93.30%</td><td>111+</td><td>18.0+</td><td>151+</td></tr>
-    <tr><td>CSS Anchor Positioning</td><td>≈ 87.95%</td><td>125+ (position-area: 129+)</td><td><b>26.0+</b></td><td><b>147+</b></td></tr>
-  </table>
-  <p style="margin-top:20px">Cả 3 engine đều đã bật mặc định. Giao tập của <code>change.css</code>: Chrome/Edge 129+, Safari/iOS 26+, Firefox 151+ → <b>≈ 87.8%</b> người dùng, mất <b>≈ 12.2%</b> (chủ yếu Safari/iOS &lt; 26).</p>
-  <div class="foot">Slide 9 · phiên bản: MDN browser-compat-data, release notes · % người dùng: Can I use · đọc 2026-12-09</div>
-</section>
-
-<section class="slide">
-  <h2>9. Khuyến nghị và giới hạn</h2>
-  <div class="grid2">
-    <div class="card"><h3 class="ok">NÊN dùng CSS thuần</h3><ul><li>Nhắm Chrome/Edge 129+, Safari 26+, Firefox 151+, app nội bộ/Electron</li><li>Popover/menu 1 tầng, muốn bỏ 7.21 KB JS</li></ul></div>
-    <div class="card"><h3 class="bad">KHÔNG nên dùng khi</h3><ul><li>Cần Safari/iOS &lt; 26, Firefox &lt; 151 mà không muốn polyfill</li><li>Cần arrow, size, virtual element, shift giữ mép</li><li>Mục tiêu chỉ là giảm INP (không giảm; Anchor Positioning +2.1 ms)</li></ul></div>
+<section class="slide ">
+  <div class="hdr"><span>4. RESULTS · P95 INP LATENCY</span><span>RESULTS/SUMMARY.JSON (12 RUNS × 60 INTERACTIONS)</span></div>
+  <div class="content">
+    <h2>p95 INP Did Not Improve — No Measurable Difference</h2>
+    <div class="cards3">
+      <div class="card"><div class="lbl">BASELINE (FLOATING UI + JS)</div><div class="num dark">32 ms</div><p>Median p95 per run · range <b>32–32 ms</b><br />Mean INP: <b>24.99 ms</b></p></div>
+      <div class="card warn"><div class="lbl">CHANGE (NATIVE CSS)</div><div class="num orange">32 ms</div><p>Median p95 per run · range <b>32–40 ms</b><br />Mean INP: <b>26.08 ms</b></p></div>
+      <div class="card"><div class="lbl">A/A CONTROL (BASELINE AGAIN)</div><div class="num dark">32 ms</div><p>Median p95 per run · range <b>32–32 ms</b><br />Mean INP: <b>25.01 ms</b></p></div>
+    </div>
+    <div class="card wide ci"><div class="lbl">WHAT THE CONFIDENCE INTERVALS SAY</div>
+      <p><b>p95:</b> pooled difference <b>0 ms</b>, 95% CI [0, +8] contains 0 (at most one 8 ms quantization step). <b>Mean:</b> Change is <b>+1.09 ms</b> higher [+0.60, +1.52] (~4.4%), while A/A is only <b>+0.02 ms</b> [-0.34, +0.37]: real but tiny next to the 200 ms <i>Good INP</i> threshold. p95 Presentation Delay is equal (30.95 vs 30.9 ms).</p></div>
   </div>
-  <p class="muted" style="margin-top:16px"><b>Giới hạn:</b> 1 máy Windows, Chromium headless, chưa đo WebKit/Gecko/thiết bị thật · INP lượng tử 8 ms · kết quả nhạy với tải nền · ablation chưa tách Popover/:has() · 200 card đồng nhất.</p>
-  <div class="foot">Slide 10</div>
+  <div class="ftr"><span>Part 2 · Đức Thịnh</span><span>6 / 13</span></div>
 </section>
 
-<section class="slide">
-  <h2>10. Đính chính so với video đã quay và nguồn</h2>
-  <div class="card warn"><p><b>Video thuyết trình quay trước khi nhóm kiểm chứng lại.</b> Các điểm sau đã được sửa trong REPORT.md và slide này:</p>
-  <ul>
-    <li>Anchor Positioning: <b>Safari 26.0+</b> (không phải 18+); <b>Firefox 147+ đã bật mặc định</b> (không cần flag)</li>
-    <li>p95 INP: <b>không khác biệt có ý nghĩa</b> (không phải "+25%"); số đo mới 12 runs + A/A + bootstrap</li>
-    <li>Giả thuyết nguyên nhân Presentation Delay: <b>không được ủng hộ</b>; ablation chỉ ra <b>Anchor Positioning</b> (+2.1 ms), không phải Style Queries</li>
-  </ul></div>
-  <p class="muted" style="margin-top:14px">Nguồn (đọc 2026-12-09): MDN + mdn/browser-compat-data · Firefox release notes 125.0.1/147.0/151.0 · Safari 26.0 Release Notes · Chrome for Developers · W3C Event Timing · GitHub releases (@floating-ui/dom 1.8.0, Vite 6.4.6, Playwright 1.65.2) · Can I use (% người dùng)</p>
-  <div class="foot">Slide 11</div>
+<section class="slide ">
+  <div class="hdr"><span>4. RESULTS · BY INTERACTION TYPE</span><span>MEAN INP (MS), CHANGE − BASELINE</span></div>
+  <div class="content">
+    <h2>Opening and Switching Popovers Are Slightly Slower</h2>
+    <table class="tbl">
+      <thead><tr><th>INTERACTION</th><th>N PER VARIANT</th><th>BASELINE MEAN</th><th>CHANGE MEAN</th><th>CHANGE − BASELINE [95% CI]</th></tr></thead>
+      <tbody><tr><td><b>open</b></td><td>108</td><td>29.70</td><td>30.96</td><td class="hot"><b>+1.26 [+0.44, +2.07]</b></td></tr><tr><td><b>switch</b></td><td>288</td><td>25.06</td><td>26.89</td><td class="hot"><b>+1.83 [+1.08, +2.69]</b></td></tr><tr><td><b>checkbox</b></td><td>235</td><td>22.67</td><td>22.90</td><td class="">+0.22 [-0.53, +0.96]</td></tr><tr><td><b>escape</b></td><td>60</td><td>27.07</td><td>27.87</td><td class="">+0.80 [-1.60, +3.20]</td></tr><tr><td><b>outside</b></td><td>24</td><td>24.00</td><td>22.33</td><td class="">-1.67 [-4.33, +1.00]</td></tr></tbody>
+    </table>
+    <p class="note">Only <b>open</b> and <b>switch</b> have a CI that excludes 0. Presentation Delay does not explain it, so the earlier hypothesis (Top Layer, <code>:has()</code>, style queries) is <b>not supported</b>; the next two slides isolate the cause.</p>
+  </div>
+  <div class="ftr"><span>Part 2 · Đức Thịnh</span><span>7 / 13</span></div>
 </section>
 
+<section class="slide ">
+  <div class="hdr"><span>4. RESULTS · ABLATION</span><span>RESULTS/ABLATION/SUMMARY.JSON (12 RUNS × 4 VARIANTS)</span></div>
+  <div class="content">
+    <h2>Anchor Positioning Is the Costly Part, Not Style Queries</h2>
+    <table class="tbl compact">
+      <thead><tr><th>VARIANT</th><th>P95 PER RUN: MEDIAN (MIN–MAX)</th><th>MEAN INP</th><th>MEAN INP, SWITCH</th></tr></thead>
+      <tbody>
+      <tr><td>Baseline (Floating UI + JS)</td><td>32 (32–32)</td><td>25.12</td><td>25.31</td></tr>
+      <tr><td>Change (all 3 features)</td><td>32 (32–40)</td><td>26.03</td><td>26.86</td></tr>
+      <tr><td>noSQ (without Style Queries)</td><td>32 (32–32)</td><td>26.01</td><td>26.69</td></tr>
+      <tr><td>noAnchor (without Anchor Positioning)</td><td>32 (32–32)</td><td>24.10</td><td>24.17</td></tr>
+      </tbody>
+    </table>
+    <div class="cards2 tight">
+      <div class="card blue"><div class="lbl">CONTAINER STYLE QUERIES</div><p>Change − noSQ = <b>+0.02 ms</b> [-0.33, +0.43]<br /><b>No measurable cost</b> (CI contains 0).</p></div>
+      <div class="card warn"><div class="lbl">CSS ANCHOR POSITIONING</div><p>Change − noAnchor = <b>+1.93 ms</b> [+1.48, +2.41]<br />Switch: <b>+2.69 ms</b> [+2.22, +3.17].</p></div>
+    </div>
+    <p class="note">noAnchor is a cost probe (panel pinned to a corner), not behaviour-equivalent. Every difference is below one 8 ms step and far below 200 ms.</p>
+  </div>
+  <div class="ftr"><span>Part 2 · Đức Thịnh</span><span>8 / 13</span></div>
+</section>
+
+<section class="slide ">
+  <div class="hdr"><span>4. RESULTS · INSIDE THE BROWSER</span><span>CDP PERFORMANCE METRICS (MEDIAN OF 12 RUNS, 4x THROTTLE)</span></div>
+  <div class="content">
+    <h2>Less JavaScript, More Layout</h2>
+    <table class="tbl compact">
+      <thead><tr><th>VARIANT</th><th>JS HEAP</th><th>SCRIPT</th><th>STYLE RECALC</th><th>LAYOUT (COUNT)</th></tr></thead>
+      <tbody><tr><td><b>Baseline</b></td><td>2.37 MB</td><td>145.27 ms</td><td>266.93 ms</td><td>112.08 ms (88)</td></tr><tr><td><b>Change</b></td><td>2.06 MB</td><td>80.88 ms</td><td>342.89 ms</td><td>208.85 ms (167)</td></tr><tr><td><b>A/A copy</b></td><td>2.38 MB</td><td>142.42 ms</td><td>261.25 ms</td><td>113.00 ms (88)</td></tr></tbody>
+    </table>
+    <div class="cards2 tight">
+      <div class="card blue"><div class="lbl">SAVED BY REMOVING JS</div><p>Heap <b>-0.31 MB</b> (~13%) and script time <b>-64.39 ms</b> (~44%).</p></div>
+      <div class="card warn"><div class="lbl">ADDED BY THE BROWSER</div><p>Style recalc <b>+75.96 ms</b>, layout <b>+96.77 ms</b>; layouts 88 → 167.</p></div>
+    </div>
+    <p class="note">Ablation: noAnchor needs only <b>41</b> layouts, noSQ still <b>168</b>, so the extra layouts come from Anchor Positioning. That is why saving JS did not lower INP.</p>
+  </div>
+  <div class="ftr"><span>Part 2 · Đức Thịnh</span><span>9 / 13</span></div>
+</section>
+
+<section class="slide ">
+  <div class="hdr"><span>5. ROBUSTNESS · RE-RUN VARIANCE</span><span>RESULTS/VARIANCE/SUMMARY.JSON (4 SESSIONS × 12 RUNS)</span></div>
+  <div class="content">
+    <h2>What You Should Expect When You Re-run It</h2>
+    <table class="tbl compact">
+      <thead><tr><th>SESSION</th><th>QUALITY</th><th>BASELINE P95 / RUN: MEDIAN (MIN–MAX)</th><th>CHANGE − BASELINE, MEAN INP [95% CI]</th></tr></thead>
+      <tbody><tr><td>1 · machine busy</td><td class="hot"><b>NOISY</b></td><td>72 (32–120)</td><td>-4.08 [-12.70, +3.33]</td></tr><tr><td>2 · official run</td><td class=""><b>GOOD</b></td><td>32 (32–32)</td><td>+1.09 [+0.60, +1.52]</td></tr><tr><td>3 · clean copy after npm ci</td><td class=""><b>GOOD</b></td><td>32 (32–32)</td><td>+1.01 [+0.54, +1.54]</td></tr><tr><td>4 · clean copy after npm ci</td><td class=""><b>GOOD</b></td><td>32 (32–32)</td><td>+0.82 [+0.43, +1.22]</td></tr></tbody>
+    </table>
+    <div class="cards2 tight">
+      <div class="card blue"><div class="lbl">QUIET MACHINE</div><p>p95 per run 32–40 ms; Change is <b>+0.8 to +1.1 ms</b> higher on average.</p></div>
+      <div class="card warn"><div class="lbl">BUSY MACHINE</div><p>p95 up to <b>120 ms</b>, sign can flip; the run is flagged <b>NOISY</b> and <code>npm run verify</code> says WARN, not FAIL.</p></div>
+    </div>
+    <p class="note">Stable across all sessions: Change ships 0 JS, p95 is not improved, Change is never dramatically slower.</p>
+  </div>
+  <div class="ftr"><span>Part 3 · Thành Đạt</span><span>10 / 13</span></div>
+</section>
+
+<section class="slide ">
+  <div class="hdr"><span>6. BROWSER COVERAGE SACRIFICED</span><span>MDN + CAN I USE (2026-12-09)</span></div>
+  <div class="content">
+    <h2>~12.2% Global Coverage Sacrificed</h2>
+    <div class="bars">
+      <div class="bar"><div class="bl"><span>Popover API (Chrome 114+, Edge 114+, Firefox 125+, Safari 17.0+)</span><b>~93.96%</b></div><div class="track"><div class="fill green" style="width:93.96%"></div></div></div>
+      <div class="bar"><div class="bl"><span>Container Style Queries (Chrome 111+, Edge 111+, Safari 18.0+, Firefox 151+)</span><b>~93.30%</b></div><div class="track"><div class="fill blue" style="width:93.3%"></div></div></div>
+      <div class="bar"><div class="bl"><span><b>CSS Anchor Positioning</b> (Chrome/Edge 125+, <code>position-area</code> 129+, Safari 26.0+, Firefox 147+)</span><b>~87.95%</b></div><div class="track"><div class="fill orange" style="width:87.95%"></div></div></div>
+    </div>
+    <p class="note big-note"><b>Bottleneck:</b> the stack needs Chrome/Edge 129+, Safari/iOS 26.0+ and Firefox 151+ together, which is about <b>87.8%</b> of global users. It sacrifices <b>~12.2%</b>, mainly Safari/iOS &lt; 26, Firefox &lt; 151 and Chrome &lt; 129. All three engines now ship these features by default.</p>
+  </div>
+  <div class="ftr"><span>Part 3 · Thành Đạt</span><span>11 / 13</span></div>
+</section>
+
+<section class="slide ">
+  <div class="hdr"><span>7. RECOMMENDATIONS &amp; LIMITATIONS</span><span>WHEN TO USE &amp; WHEN NOT TO USE</span></div>
+  <div class="content">
+    <h2>Practical Decision Guide</h2>
+    <div class="cards2">
+      <div class="card blue"><div class="lbl blue">WHEN TO USE NATIVE CSS</div><ul>
+        <li>Modern-only targets (Chrome/Edge 129+, Safari 26+, Firefox 151+, Electron/PWA).</li>
+        <li>Simple popovers and menus where removing <b>7.21 KB</b> of JS (89 lines) matters.</li></ul></div>
+      <div class="card warn"><div class="lbl orange">WHEN NOT TO USE NATIVE CSS</div><ul>
+        <li>Public sites that need Safari/iOS &lt; 26, Firefox &lt; 151 or Chrome &lt; 129 without polyfills.</li>
+        <li>Complex positioning (<code>arrow</code>, <code>size</code>, virtual elements).</li>
+        <li>Goal is lower INP: no p95 gain, and Anchor Positioning adds ~1.9 ms and ~2x layouts.</li></ul></div>
+    </div>
+    <p class="note"><b>Limitations:</b> 1 Windows machine (4 independent sessions), headless Chromium 159 with 4x throttle, synthetic 60-interaction script, 8 ms Event Timing quantization, noAnchor is not behaviour-equivalent, no WebKit/Gecko or real-device runs, memory = JS heap only.</p>
+  </div>
+  <div class="ftr"><span>Part 3 · Thành Đạt</span><span>12 / 13</span></div>
+</section>
+
+<section class="slide ">
+  <div class="hdr"><span>8. CONCLUSION &amp; SOURCES</span><span>READ DATE: 2026-12-09</span></div>
+  <div class="content">
+    <h2>Key Takeaway</h2>
+    <div class="quote">Native CSS eliminates <b>100% of shipped JS (-17.89 KB raw / -7.21 KB gzip, 89 lines)</b>, but does <b>not</b> improve p95 INP (32 ms vs 32 ms; mean +1.09 ms, caused by Anchor Positioning), and sacrifices <b>~12.2% browser coverage</b>.</div>
+    <div class="card wide"><div class="lbl">OFFICIAL SOURCES (ACCESSED 2026-12-09)</div><ul class="src">
+      <li>MDN Web Docs + <code>mdn/browser-compat-data</code> (popover, anchor positioning, <code>position-area</code>, style queries)</li>
+      <li>Release notes: Firefox <code>125.0.1</code> / <code>147.0</code> / <code>151.0</code> · WebKit blog Safari <code>18.0</code> / <code>26.0</code> · Chrome for Developers (anchor positioning)</li>
+      <li>W3C Event Timing API <code>w3c.github.io/event-timing/</code> · GitHub releases: Floating UI <code>1.8.0</code>, Vite <code>6.4.6</code>, Playwright <code>1.65.2</code></li>
+      <li>Can I use (% of users only, secondary): <code>caniuse.com/mdn-html_global_attributes_popover</code>, <code>css-anchor-positioning</code>, <code>css-container-queries-style</code></li>
+    </ul></div>
+  </div>
+  <div class="ftr"><span>Thank you! · github.com/dorayakiiiiz/AWAD-Seminar</span><span>13 / 13</span></div>
+</section>
 </body>
 </html>

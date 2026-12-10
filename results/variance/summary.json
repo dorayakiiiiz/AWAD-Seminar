@@ -1,0 +1,190 @@
+{
+  "generatedAt": "2026-12-10T05:52:52.884Z",
+  "envelope": {
+    "sessions": 4,
+    "baselinePerRunP95Median": {
+      "min": 32,
+      "max": 72
+    },
+    "baselinePerRunP95Range": {
+      "min": 32,
+      "max": 120
+    },
+    "changePerRunP95Median": {
+      "min": 32,
+      "max": 56
+    },
+    "baselineMeanMs": {
+      "min": 24.99,
+      "max": 43.39
+    },
+    "changeMeanMs": {
+      "min": 25.86,
+      "max": 39.31
+    },
+    "changeMinusBaselineMeanMs": {
+      "min": -4.08,
+      "max": 1.09
+    },
+    "aaMinusBaselineMeanMs": {
+      "min": -0.07,
+      "max": 0.07
+    },
+    "changeMinusBaselinePooledP95Ms": {
+      "min": -8,
+      "max": 8
+    },
+    "qualityStatuses": [
+      "session-1: NOISY",
+      "session-2: GOOD",
+      "session-3: GOOD",
+      "session-4: GOOD"
+    ]
+  },
+  "sessions": [
+    {
+      "session": "session-1",
+      "generatedAt": "2026-12-10T05:11:14.176Z",
+      "runs": 12,
+      "warmupPassesDiscarded": 1,
+      "quality": "NOISY",
+      "baselinePerRunP95": {
+        "median": 72,
+        "min": 32,
+        "max": 120
+      },
+      "changePerRunP95": {
+        "median": 56,
+        "min": 32,
+        "max": 96
+      },
+      "aaPerRunP95": {
+        "median": 72,
+        "min": 32,
+        "max": 112
+      },
+      "baselineMeanMs": 43.39,
+      "changeMeanMs": 39.31,
+      "changeMinusBaselineMeanMs": -4.08,
+      "changeMinusBaselineMeanCi95": {
+        "low": -12.7,
+        "high": 3.33
+      },
+      "changeMinusBaselinePooledP95Ms": -8,
+      "changeMinusBaselinePooledP95Ci95": {
+        "low": -24,
+        "high": 8
+      },
+      "aaMinusBaselineMeanMs": -0.07,
+      "pooledSwitchDiffMs": -4.19
+    },
+    {
+      "session": "session-2",
+      "generatedAt": "2026-12-10T05:24:35.397Z",
+      "runs": 12,
+      "warmupPassesDiscarded": 1,
+      "quality": "GOOD",
+      "baselinePerRunP95": {
+        "median": 32,
+        "min": 32,
+        "max": 32
+      },
+      "changePerRunP95": {
+        "median": 32,
+        "min": 32,
+        "max": 40
+      },
+      "aaPerRunP95": {
+        "median": 32,
+        "min": 32,
+        "max": 32
+      },
+      "baselineMeanMs": 24.99,
+      "changeMeanMs": 26.08,
+      "changeMinusBaselineMeanMs": 1.09,
+      "changeMinusBaselineMeanCi95": {
+        "low": 0.6,
+        "high": 1.52
+      },
+      "changeMinusBaselinePooledP95Ms": 0,
+      "changeMinusBaselinePooledP95Ci95": {
+        "low": 0,
+        "high": 8
+      },
+      "aaMinusBaselineMeanMs": 0.02,
+      "pooledSwitchDiffMs": 1.83
+    },
+    {
+      "session": "session-3",
+      "generatedAt": "2026-12-10T05:44:17.472Z",
+      "runs": 12,
+      "warmupPassesDiscarded": 1,
+      "quality": "GOOD",
+      "baselinePerRunP95": {
+        "median": 32,
+        "min": 32,
+        "max": 32
+      },
+      "changePerRunP95": {
+        "median": 32,
+        "min": 32,
+        "max": 40
+      },
+      "aaPerRunP95": {
+        "median": 32,
+        "min": 32,
+        "max": 32
+      },
+      "baselineMeanMs": 25.16,
+      "changeMeanMs": 26.17,
+      "changeMinusBaselineMeanMs": 1.01,
+      "changeMinusBaselineMeanCi95": {
+        "low": 0.54,
+        "high": 1.54
+      },
+      "changeMinusBaselinePooledP95Ms": 8,
+      "changeMinusBaselinePooledP95Ci95": {
+        "low": 0,
+        "high": 8
+      },
+      "aaMinusBaselineMeanMs": 0.07,
+      "pooledSwitchDiffMs": 1.43
+    },
+    {
+      "session": "session-4",
+      "generatedAt": "2026-12-10T05:52:40.598Z",
+      "runs": 12,
+      "warmupPassesDiscarded": 1,
+      "quality": "GOOD",
+      "baselinePerRunP95": {
+        "median": 32,
+        "min": 32,
+        "max": 32
+      },
+      "changePerRunP95": {
+        "median": 32,
+        "min": 32,
+        "max": 32
+      },
+      "aaPerRunP95": {
+        "median": 32,
+        "min": 32,
+        "max": 40
+      },
+      "baselineMeanMs": 25.03,
+      "changeMeanMs": 25.86,
+      "changeMinusBaselineMeanMs": 0.82,
+      "changeMinusBaselineMeanCi95": {
+        "low": 0.43,
+        "high": 1.22
+      },
+      "changeMinusBaselinePooledP95Ms": 0,
+      "changeMinusBaselinePooledP95Ci95": {
+        "low": 0,
+        "high": 0
+      },
+      "aaMinusBaselineMeanMs": -0.07,
+      "pooledSwitchDiffMs": 1.83
+    }
+  ]
+}
